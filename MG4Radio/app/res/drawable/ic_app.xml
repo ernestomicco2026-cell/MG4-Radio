@@ -1,10 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- stesso disegno delle icone MG4 (24×24, contorno 1.8, estremità arrotondate) -->
+<!-- icona sul modello di MG4 Energia (0.1.1): riquadro scuro arrotondato (pannello notte 15171B) con le stesse misure,
+     angoli e margini di Energia, radio bianca grande (testo notte F2F3F5), riga sotto nel blu della palette MG4 0B6BCB -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="24dp" android:height="24dp"
-    android:viewportWidth="24" android:viewportHeight="24">
-    <path android:pathData="M3.5 9.5h17a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 19v-8a1.5 1.5 0 0 1 1.5-1.5z" android:fillColor="#00000000" android:strokeColor="#FFFFFFFF" android:strokeWidth="1.8" android:strokeLineCap="round" android:strokeLineJoin="round"/>
-    <path android:pathData="M6 9.5L17 3.5" android:fillColor="#00000000" android:strokeColor="#FFFFFFFF" android:strokeWidth="1.8" android:strokeLineCap="round" android:strokeLineJoin="round"/>
-    <path android:pathData="M16 12.8a2.2 2.2 0 1 0 0 4.4a2.2 2.2 0 1 0 0-4.4z" android:fillColor="#00000000" android:strokeColor="#FFFFFFFF" android:strokeWidth="1.8" android:strokeLineCap="round" android:strokeLineJoin="round"/>
-    <path android:pathData="M5.5 13h5M5.5 17h5" android:fillColor="#00000000" android:strokeColor="#FFFFFFFF" android:strokeWidth="1.8" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+    android:width="96dp" android:height="96dp" android:viewportWidth="96" android:viewportHeight="96">
+    <path android:fillColor="#FF15171B" android:pathData="M20,0h56a20,20 0 0 1 20,20v56a20,20 0 0 1 -20,20h-56a20,20 0 0 1 -20,-20v-56a20,20 0 0 1 20,-20z" />
+    <path android:strokeColor="#FFF2F3F5" android:strokeWidth="5" android:strokeLineCap="round" android:pathData="M30,32 L62,15" />
+    <path android:fillColor="#FFF2F3F5" android:pathData="M23,31h50a7,7 0 0 1 7,7v30a7,7 0 0 1 -7,7h-50a7,7 0 0 1 -7,-7v-30a7,7 0 0 1 7,-7z" />
+    <path android:fillColor="#FF15171B" android:pathData="M60,42a11,11 0 1 0 0,22a11,11 0 1 0 0,-22z" />
+    <path android:fillColor="#FFF2F3F5" android:pathData="M60,50a3,3 0 1 0 0,6a3,3 0 1 0 0,-6z" />
+    <path android:fillColor="#FF15171B" android:pathData="M25,44h17a2,2 0 0 1 0,4h-17a2,2 0 0 1 0,-4z M25,58h17a2,2 0 0 1 0,4h-17a2,2 0 0 1 0,-4z" />
+    <path android:fillColor="#FF0B6BCB" android:pathData="M20,86h56v4h-56z" />
 </vector>

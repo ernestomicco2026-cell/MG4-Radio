@@ -129,6 +129,11 @@ abstract class Radio {
     /** Segnale leggibile su questo modello. */
     abstract boolean signalSupported();
 
+    /** Radio vecchia (RadioService.*, R40-R59): solo letture prudenti, nessun codice nuovo dal 21. */
+    boolean oldProfile() {
+        return false;
+    }
+
     /** Copertina DAB leggibile su questo modello. */
     abstract boolean coverSupported();
 
@@ -210,6 +215,7 @@ abstract class Radio {
             String err = null;
             int why = last.why;
             if (why != OK) err = "radio non pronta (" + whyText(why) + ")";
+            else if (RadioVecchia.blocked(ctx)) err = "comandi fermi fino al prossimo avvio: " + RadioVecchia.reason();   // 0.1.1
             else {
                 try {
                     c.run();

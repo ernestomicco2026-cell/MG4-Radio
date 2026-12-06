@@ -18,7 +18,7 @@ final class Controlli {
     static String[][] all(Context c) {
         Radio r = Radio.get(c);
         Radio.Stato s = r.state();
-        String[][] out = new String[13][];
+        String[][] out = new String[16][];
         int i = 0;
         out[i++] = new String[]{"radio.servizio", s.why == Radio.OK ? SI + " collegato" : s.why == Radio.OLD_WAIT
                 ? WAIT + " radio vecchia: attesa dei 30 s (" + s.waitS + " s)" : s.why == Radio.NOT_LINKED
@@ -35,11 +35,16 @@ final class Controlli {
         }
         out[i++] = new String[]{"radio.impostazioni", n == 0 ? ND + " (le cambia solo l'app originale)"
                 : ok == n ? SI + " " + ok + "/" + n + " lette" : WAIT + " " + ok + "/" + n + " lette"};
-        out[i++] = new String[]{"radio.segnale", !r.signalSupported() ? ND : s.current == null ? WAIT
+        out[i++] = new String[]{"radio.segnale", !r.signalSupported() ? ND + " (il servizio radio non passa il segnale: rssi sempre 0)" : s.current == null ? WAIT
                 : s.current.signal >= 0 ? SI + " livello " + s.current.signal : WAIT + " non ancora letto"};
         out[i++] = new String[]{"radio.condivisa.permesso", Condivisa.state(c)};
         out[i++] = new String[]{"loghi", Loghi.get(c).installed().isEmpty() ? WAIT + " nessun pacchetto ancora (" + Loghi.get(c).status() + ")"
                 : SI + " " + Loghi.get(c).installed().keySet() + " · paese automatico " + Loghi.get(c).autoCountry()};
+        out[i++] = new String[]{"loghi.indice", Loghi.get(c).indexLine()};
+        Updater u = Updater.get(c);
+        out[i++] = new String[]{"aggiornamenti", u.autoOk == null ? WAIT + " non ancora controllati (" + u.autoState() + ")"
+                : u.autoOk ? SI + " " + u.autoState() : NO + " " + u.autoState()};
+        out[i++] = new String[]{"log.invio", LogSend.stateLine()};
         boolean active = Guardiano.active(c);
         out[i++] = new String[]{"sostituzione", !Guardiano.hasOriginal(c) ? NO + " schermata originale non trovata"
                 : !r.tableKnown() ? NO + " tabella dei codici non nota: resta l'originale"
@@ -86,7 +91,7 @@ final class Controlli {
             r.refreshNow(true);
             Guardiano.updateKey(ctx, "controllo funzioni");
             int[] sc = score(ctx);
-            Store.event(ctx, "controllo funzioni: " + sc[0] + "/" + sc[1] + " riusciti\n" + lines(ctx));
+            Store.event(ctx, "controllo funzioni: " + sc[0] + "/" + sc[1] + " riusciti (righe in == CONTROLLI ==)");   // 0.1.1: una volta sola
             LogSend.send(ctx, "controllo", null);
             if (done != null) new android.os.Handler(android.os.Looper.getMainLooper()).post(() -> done.accept(sc));
         }, "mg4-radio-controlli").start();

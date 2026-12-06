@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-<a href="releases/MG4Radio-0.1.0.apk"><img alt="Scarica / Download 0.1.0 ALPHA" src="https://img.shields.io/badge/Scarica%20%2F%20Download-0.1.0%20ALPHA-E5484D?style=for-the-badge&logo=android&logoColor=white"></a>
+<a href="releases/MG4Radio-0.1.1.apk"><img alt="Scarica / Download 0.1.1 ALPHA" src="https://img.shields.io/badge/Scarica%20%2F%20Download-0.1.1%20ALPHA-0B6BCB?style=for-the-badge&logo=android&logoColor=white"></a>
 <a href="https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT"><img alt="Sostieni il progetto con PayPal · Support the project with PayPal" src="https://img.shields.io/badge/Sostieni%20%2F%20Support-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white"></a>
 </p>
 
@@ -18,11 +18,11 @@
 </p>
 
 > [!WARNING]
-> **Versione ALPHA, molto acerba.** La 0.1.0 è la prima versione: è stata studiata sui firmware originali e non è ancora
-> stata provata in auto. Installala solo se sai come toglierla e se ti va di mandare i log.
+> **Versione ALPHA, molto acerba.** Provata finora su poche auto SWI68 (R40, R67, R69). Installala solo se sai come
+> toglierla e se ti va di mandare i log.
 >
-> **ALPHA version, very early.** 0.1.0 is the first version: it was built from the original firmware and has not been
-> tested in the car yet. Install it only if you know how to remove it and are happy to send logs.
+> **ALPHA version, very early.** Tested so far on a few SWI68 cars (R40, R67, R69). Install it only if you know how to
+> remove it and are happy to send logs.
 
 > ⚠️ **Compatibilità / Compatibility:** **un unico APK** per **SWI68 SAIC 1.0+** (anche DBI68), **SWI69 Color Radio**,
 > **SWI132** e **SWI133**: il software dell'auto si riconosce da solo · **one APK** for **SWI68 SAIC 1.0+** (DBI68 too),
@@ -128,7 +128,7 @@ così anche il launcher MG4 sa che può aprirla.
 ### Installazione
 
 ```bash
-adb install -r -f MG4Radio-0.1.0.apk
+adb install -r -f MG4Radio-0.1.1.apk
 ```
 
 L'APK è firmato con la chiave di piattaforma, come le altre app MG4. Alla prima apertura MG4 Radio attiva da sola il suo
@@ -168,6 +168,20 @@ Anche solo **2 €** sono un aiuto prezioso per continuare a sviluppare e provar
 [![Offrimi un caffè con PayPal](https://img.shields.io/badge/Offrimi%20un%20caff%C3%A8-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT)
 
 ### Versioni
+
+#### 0.1.1 (ALPHA, molto acerba)
+- **Aggiornamenti che funzionano**: il controllo trova di nuovo `latest.json` (prima rispondeva HTTP 404); prima di
+  installare si controlla sempre lo SHA-256; un errore o la rete assente scrivono una riga sola al giorno.
+- **Loghi non più scaricati due volte**: MG4 Radio legge l'indice dei loghi nello stesso formato del launcher; se il
+  pacchetto è già nella cartella `MG4` non lo riscarica, e se manca solo l'indice lo ricostruisce.
+- **Segnale della stazione**: nessun servizio radio SWI68 passa il segnale alle altre app, quindi la tacca si vede solo
+  dove il valore arriva davvero; altrove il controllo dice «non disponibile».
+- **Log più corti**: i controlli compaiono una volta sola, i log a mano e giornalieri hanno solo gli eventi nuovi;
+  «Invia» manda un log alla volta e per 30 secondi dice «Inviato».
+- Radio vecchie (R40-R59): verifica solo con il servizio radio attivo da almeno 60 secondi; dopo un crash del promemoria
+  DAB in quell'avvio niente comandi e niente verifica fino all'accensione successiva.
+- Preferiti AM del launcher (SWI69/SWI132) conservati nella cartella comune.
+- Icona nuova come le altre app MG4.
 
 #### 0.1.0 (ALPHA, molto acerba)
 - Prima versione: radio FM e DAB con la grafica MG4, stazione in onda a sinistra ed elenco sempre a destra con
@@ -241,7 +255,7 @@ knows it can open it.
 ### Installation
 
 ```bash
-adb install -r -f MG4Radio-0.1.0.apk
+adb install -r -f MG4Radio-0.1.1.apk
 ```
 
 The APK is signed with the platform key, like the other MG4 apps. On first opening MG4 Radio turns on its accessibility
@@ -281,6 +295,20 @@ Even just **€2** is a real help to keep developing and testing new versions in
 [![Buy me a coffee with PayPal](https://img.shields.io/badge/Buy%20me%20a%20coffee-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT)
 
 ### Changelog
+
+#### 0.1.1 (ALPHA, very early)
+- **Updates that work**: the check finds `latest.json` again (it answered HTTP 404 before); the SHA-256 is always
+  checked before installing; an error or no network writes a single line per day.
+- **Logos no longer downloaded twice**: MG4 Radio reads the logo index in the same format as the launcher; if the pack is
+  already in the `MG4` folder it is not downloaded again, and if only the index is missing it is rebuilt.
+- **Station signal**: no SWI68 radio service passes the signal to other apps, so the bars only show where the value
+  really arrives; elsewhere the check says «not available».
+- **Shorter logs**: checks appear once, manual and daily logs only carry new events; «Send» sends one log at a time and
+  says «Sent» for 30 seconds.
+- Old radios (R40-R59): the check runs only with the radio service up for at least 60 seconds; after a DAB reminder crash
+  in that start-up, no commands and no check until the next start-up.
+- AM favourites of the launcher (SWI69/SWI132) are kept in the shared folder.
+- New icon like the other MG4 apps.
 
 #### 0.1.0 (ALPHA, very early)
 - First version: FM and DAB radio with the MG4 look, now playing on the left and the list always on the right with

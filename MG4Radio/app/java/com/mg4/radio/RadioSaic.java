@@ -124,9 +124,20 @@ final class RadioSaic extends Radio {
     }
 
     @Override
-    boolean signalSupported() {
-        return true;
+    boolean oldProfile() {
+        return old;
     }
+
+    @Override
+    boolean signalSupported() {
+        // 0.1.1: nessuna versione del servizio SAIC studiata (R40-R73, 35301, 48071, TUR, my24) scrive il segnale nel
+        // RadioBean: setRssi non è mai chiamato e onSignalInfoChanged finisce solo nel log del servizio. Quindi la tacca
+        // si mostra solo se il servizio passa davvero un valore (rssi diverso da 0 almeno una volta); altrimenti è
+        // "non disponibile". Nessun codice nuovo: è lo stesso campo letto con il codice 19.
+        return rssiSeen;
+    }
+
+    private volatile boolean rssiSeen;
 
     @Override
     boolean coverSupported() {
@@ -178,6 +189,10 @@ final class RadioSaic extends Radio {
                 s.cover = (Bitmap) cur[2];
                 rawRssi = (Integer) cur[3];
                 st.signal = level(rawRssi);
+                if (rawRssi != 0 && rawRssi != Integer.MIN_VALUE && !rssiSeen) {
+                    rssiSeen = true;
+                    Diag.put("radio.segnale.fonte", "campo rssi del RadioBean (codice 19): " + rawRssi);
+                }
                 lastRead = "ok " + st.logText() + " · stato " + cur[1] + " · rssi " + rawRssi;
             } else {
                 lastRead = "nessuna stazione";

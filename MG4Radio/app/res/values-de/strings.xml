@@ -99,6 +99,7 @@
     <string name="s_replace_unknown" formatted="false">Radioversion noch unbekannt: Das Original bleibt</string>
     <string name="s_replace_wait" formatted="false">Startet nach der automatischen Prüfung bei stehendem Auto</string>
     <string name="s_send_short" formatted="false">Senden</string>
+    <string name="s_sent" formatted="false">Gesendet</string>
     <string name="s_ta" formatted="false">Verkehrsfunk (TA)</string>
     <string name="s_ta_sub" formatted="false">Unterbricht für Verkehrsmeldungen</string>
     <string name="s_theme" formatted="false">Design</string>

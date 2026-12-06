@@ -99,6 +99,7 @@
     <string name="s_replace_unknown" formatted="false">Radio version not known yet: the original stays</string>
     <string name="s_replace_wait" formatted="false">Starts after the automatic check with the car stopped</string>
     <string name="s_send_short" formatted="false">Send</string>
+    <string name="s_sent" formatted="false">Sent</string>
     <string name="s_ta" formatted="false">Traffic announcements (TA)</string>
     <string name="s_ta_sub" formatted="false">Interrupts listening for traffic news</string>
     <string name="s_theme" formatted="false">Theme</string>

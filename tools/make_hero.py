@@ -19,7 +19,7 @@ PANEL = (21, 23, 27)
 TRACK = (38, 42, 48)
 TEXT = (242, 243, 245)
 SUB = (155, 161, 169)
-WARM = (255, 122, 61)
+BLUE = (11, 107, 203)   # colore di MG4 Radio (riga dell'icona)
 
 FONT_DIRS = ["/usr/share/fonts", "/usr/local/share/fonts", os.path.expanduser("~/.fonts"), "/System/Library/Fonts",
              "/Library/Fonts"]
@@ -98,8 +98,15 @@ def main():
     d = ImageDraw.Draw(hero)
     x = 96
     d.text((x, 150), "MG4 Radio", font=medium(86), fill=TEXT)
+    # versione ALPHA (richiesta di Ernesto, 06/12): etichetta accanto al nome
+    tw = d.textlength("MG4 Radio", font=medium(86))
+    lab = "ALPHA"
+    lw = d.textlength(lab, font=medium(34))
+    px, py = x + tw + 28, 178
+    d.rounded_rectangle((px, py, px + lw + 40, py + 56), radius=28, fill=BLUE)
+    d.text((px + 20, py + 7), lab, font=medium(34), fill=(255, 255, 255))
     d.text((x, 258), "SWI68 · SWI69 · SWI132 · SWI133", font=regular(40), fill=SUB)
-    d.rounded_rectangle((x, 330, x + 64, 336), radius=3, fill=WARM)
+    d.rounded_rectangle((x, 330, x + 64, 336), radius=3, fill=BLUE)
     d.text((x, 372), "Radio FM e DAB", font=regular(38), fill=TEXT)
     d.text((x, 420), "con la grafica MG4", font=regular(38), fill=TEXT)
     d.text((x, 488), "FM and DAB radio", font=italic(32), fill=SUB)

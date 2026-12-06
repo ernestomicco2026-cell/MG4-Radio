@@ -99,6 +99,7 @@
     <string name="s_replace_unknown" formatted="false">Radyo sürümü henüz bilinmiyor: orijinal kalır</string>
     <string name="s_replace_wait" formatted="false">Araç dururken otomatik kontrolden sonra başlar</string>
     <string name="s_send_short" formatted="false">Gönder</string>
+    <string name="s_sent" formatted="false">Gönderildi</string>
     <string name="s_ta" formatted="false">Trafik duyuruları (TA)</string>
     <string name="s_ta_sub" formatted="false">Trafik haberleri için yayını keser</string>
     <string name="s_theme" formatted="false">Tema</string>

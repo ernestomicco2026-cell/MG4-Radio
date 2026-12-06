@@ -69,8 +69,32 @@ public final class LogSend {
         return new SimpleDateFormat("yyyy-MM-dd", Locale.US).format(new Date());
     }
 
+    /** 0.1.1: un invio alla volta; "Invia" ignora i tocchi per 30 s dopo l'invio (i tocchi ripetuti mandavano 3 log uguali). */
+    private static volatile boolean sending;
+    private static volatile long manualAt = -60_000;
+    private static volatile long sentSeq;
+    private static volatile String lastResult = "";
+    static final long MANUAL_GAP_MS = 30_000;
+
+    /** "Invia" appena usato (per 30 s il pulsante dice "Inviato"). */
+    static boolean recentlySent() {
+        return sending || android.os.SystemClock.elapsedRealtime() - manualAt < MANUAL_GAP_MS;
+    }
+
+    static String stateLine() {
+        return lastResult.isEmpty() ? "… nessun invio in questa accensione" : lastResult.startsWith("ok") ? "✓ " + lastResult : "✗ " + lastResult;
+    }
+
     public static void send(Context c, String why, java.util.function.Consumer<String> done) {
         Context ctx = c.getApplicationContext();
+        if ("a-mano".equals(why)) {
+            if (recentlySent()) {
+                Store.event(ctx, "log: tocco ripetuto su Invia ignorato");
+                if (done != null) done.accept("già inviato");
+                return;
+            }
+            manualAt = android.os.SystemClock.elapsedRealtime();
+        }
         boolean auto = !"a-mano".equals(why) && !"controllo".equals(why);   // i due invii chiesti a mano partono sempre
         if (auto) {
             String skip = null;
@@ -83,7 +107,11 @@ public final class LogSend {
             }
             lastAuto = android.os.SystemClock.elapsedRealtime();
         }
-        String text = Store.text(ctx);
+        boolean shortLog = "a-mano".equals(why) || "giornaliero".equals(why);
+        long upTo = Store.lastSeq();
+        String text = Store.text(ctx, shortLog ? sentSeq : 0);
+        boolean manual = "a-mano".equals(why);
+        if (manual) sending = true;   // solo l'invio a mano blocca il pulsante
         new Thread(() -> {
             String r;
             if (!configured()) r = "invio log non configurato in questa versione";
@@ -119,6 +147,12 @@ public final class LogSend {
                     r = "non inviato (" + e.getMessage() + "), riprovo al prossimo invio";
                     enqueue(ctx, path, data);
                 }
+            }
+            if ("ok".equals(r)) sentSeq = Math.max(sentSeq, upTo);
+            lastResult = r + " · " + why + " alle " + new SimpleDateFormat("HH:mm:ss", Locale.US).format(new Date());
+            if (manual) {
+                sending = false;
+                manualAt = android.os.SystemClock.elapsedRealtime();   // i 30 s partono dalla fine dell'invio
             }
             android.util.Log.i("MG4Radio", "log: " + r);
             if (done != null) done.accept(r);

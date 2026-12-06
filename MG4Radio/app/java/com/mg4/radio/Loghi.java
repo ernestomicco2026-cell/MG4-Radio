@@ -401,25 +401,94 @@ final class Loghi {
         return p;
     }
 
-    /** indice.json locale della cartella comune: {"versione":1,"paesi":{"IT":{"versione":2,"sha256":"…"}}}. */
-    private JSONObject localIndex() {
+    /*
+     * 0.1.1: indice.json nello STESSO formato del launcher (SharedMg4 1.3.3 / 0.6.3):
+     *   {"formato":1,"pacchetti":{"IT":{"versione":2,"sha256":"…","fonte":"internet","app":"…","data":"2026-12-06"}}}
+     * La 0.1.0 scriveva {"versione":1,"paesi":{…}} e così non vedeva il pacchetto messo dal launcher (pacchetto scaricato
+     * due volte). Le voci vecchie "paesi" si leggono ancora e alla prima scrittura passano in "pacchetti".
+     */
+    private File indexFile() {
+        return new File(root(), "indice.json");
+    }
+
+    /** 0.1.1: indice scritto dalla 0.1.0 ({"versione":1,"paesi":…}): passa al formato comune, senza rete né download. */
+    private void migrateIndex() {
         try {
-            byte[] b = Condivisa.read(new File(root(), "indice.json"));
-            if (b != null) {
-                JSONObject o = new JSONObject(new String(b, "UTF-8")).optJSONObject("paesi");
-                if (o != null) return o;
+            if (!indexAll().has("paesi")) return;
+            Condivisa.locked(ctx, () -> {
+                JSONObject all = indexAll();
+                if (!all.has("paesi")) return;
+                JSONObject p = localIndex();
+                all.remove("paesi");
+                all.remove("versione");
+                all.put("formato", 1);
+                all.put("pacchetti", p);
+                Condivisa.writeAtomic(indexFile(), all.toString(1).getBytes("UTF-8"));
+            });
+            Diag.put("loghi.indice", "indice della 0.1.0 passato al formato comune del launcher");
+        } catch (Throwable e) {
+            Diag.error("loghi.indice", "passaggio al formato comune non riuscito: " + e.getClass().getSimpleName());
+        }
+    }
+
+    /** Riga per i Controlli: l'indice comune e i pacchetti presenti hanno le loro voci? Solo lettura di file. */
+    String indexLine() {
+        JSONObject all = indexAll();
+        if (packs.isEmpty()) return "… nessun pacchetto ancora";
+        JSONObject p = all.optJSONObject("pacchetti");
+        StringBuilder sb = new StringBuilder();
+        boolean ok = p != null && !all.has("paesi");
+        for (String cc : packs.keySet()) {
+            JSONObject e = p == null ? null : p.optJSONObject(cc);
+            if (e == null) ok = false;
+            sb.append(sb.length() == 0 ? "" : ", ").append(cc).append(e == null ? " senza voce"
+                    : " v" + e.optInt("versione", 0) + " (" + e.optString("app", "?") + ", " + e.optString("fonte", "?") + ")");
+        }
+        return (ok ? "✓ formato comune · " : "… da sistemare al prossimo controllo · ") + sb;
+    }
+
+    /** Tutto il file (con l'ultima copia buona .bak se il file è rotto), oggetto vuoto se non c'è niente. */
+    private JSONObject indexAll() {
+        for (File f : new File[]{indexFile(), new File(root(), "indice.json.bak")}) {
+            try {
+                byte[] b = Condivisa.read(f);
+                if (b != null) return new JSONObject(new String(b, "UTF-8"));
+            } catch (Throwable ignored) {
             }
-        } catch (Throwable ignored) {
         }
         return new JSONObject();
     }
 
-    private void saveIndex(String cc, int version, String sha) {
+    /** Voci per paese: "pacchetti" (formato comune) più le vecchie "paesi" della 0.1.0 che mancano. */
+    private JSONObject localIndex() {
+        JSONObject all = indexAll(), out = new JSONObject();
         try {
-            JSONObject paesi = localIndex();
-            paesi.put(cc, new JSONObject().put("versione", version).put("sha256", sha).put("da", "com.mg4.radio"));
-            Condivisa.writeAtomic(new File(root(), "indice.json"),
-                    new JSONObject().put("versione", 1).put("paesi", paesi).toString(1).getBytes("UTF-8"));
+            JSONObject old = all.optJSONObject("paesi"), cur = all.optJSONObject("pacchetti");
+            if (old != null) for (java.util.Iterator<String> it = old.keys(); it.hasNext(); ) {
+                String k = it.next();
+                out.put(k, old.get(k));
+            }
+            if (cur != null) for (java.util.Iterator<String> it = cur.keys(); it.hasNext(); ) {
+                String k = it.next();
+                out.put(k, cur.get(k));
+            }
+        } catch (Throwable ignored) {
+        }
+        return out;
+    }
+
+    /** Scrive la voce del paese nel formato comune. Da chiamare dentro Condivisa.locked (rilettura, modifica, scrittura). */
+    private void saveIndex(String cc, int version, String sha, String source) {
+        try {
+            JSONObject all = indexAll();
+            JSONObject p = localIndex();   // comprende le voci vecchie da passare in "pacchetti"
+            p.put(cc, new JSONObject().put("versione", version).put("sha256", sha).put("fonte", source)
+                    .put("app", "com.mg4.radio").put("data", new java.text.SimpleDateFormat("yyyy-MM-dd", Locale.US).format(new java.util.Date())));
+            all.remove("paesi");       // formato della 0.1.0
+            all.remove("versione");
+            all.put("formato", 1);
+            all.put("pacchetti", p);
+            Condivisa.writeAtomic(indexFile(), all.toString(1).getBytes("UTF-8"));   // il file vecchio resta come .bak
         } catch (Throwable e) {
             Diag.error("loghi.indice", e.getClass().getSimpleName());
         }
@@ -430,8 +499,10 @@ final class Loghi {
     /** Controllo: subito se manca il paese, altrimenti al massimo una volta alla settimana; force = "Aggiorna" a mano. */
     void tick(boolean force) {
         bg.post(() -> {
+            migrateIndex();
             boolean missing = false;
-            for (String cc : chosen()) if (!packs.containsKey(cc)) missing = true;
+            JSONObject idx = localIndex();
+            for (String cc : chosen()) if (!packs.containsKey(cc) || !idx.has(cc)) missing = true;   // 0.1.1: anche voce mancante
             long lastCheck = sp.getLong("controllo", 0);
             if (force || (missing || System.currentTimeMillis() - lastCheck > WEEK_MS) && System.currentTimeMillis() >= nextTry) check(force);
         });
@@ -459,27 +530,53 @@ final class Loghi {
                     continue;
                 }
                 String sha = o.optString("sha256", "");
+                int ver = o.optInt("versione", 1);
                 JSONObject have = local.optJSONObject(cc);
-                if (packs.containsKey(cc) && have != null && sha.equalsIgnoreCase(have.optString("sha256"))) {
-                    res.append(cc).append(": aggiornato; ");
+                Pack present = packs.get(cc);
+                String why;
+                if (present != null && have == null) {
+                    // 0.1.1: pacchetto già nella cartella comune (messo dal launcher) ma senza voce nell'indice:
+                    // si ricostruisce l'indice, non si riscarica
+                    Condivisa.locked(ctx, () -> saveIndex(cc, ver, sha, "ricostruito"));
+                    Diag.put("loghi.giaPresente", cc + ": " + present.logos + " loghi già nella cartella comune, indice ricostruito (v" + ver + ")");
+                    res.append(cc).append(": già presente, indice ricostruito; ");
                     continue;
                 }
+                if (present != null) {
+                    int haveVer = have.optInt("versione", 0);
+                    if (ver <= haveVer) {
+                        Diag.put("loghi.giaPresente", cc + ": v" + haveVer + " già nella cartella comune (" + have.optString("app", "?")
+                                + "), nella fonte v" + ver + (sha.equalsIgnoreCase(have.optString("sha256", "")) ? "" : " con SHA-256 diverso")
+                                + ": niente download");
+                        res.append(cc).append(": aggiornato; ");
+                        continue;
+                    }
+                    why = "più nuovo (v" + haveVer + " → v" + ver + ")";
+                } else {
+                    why = "mancante";
+                }
+                if (force) why += ", controllo a mano";
                 long size = o.optLong("dimensione", -1);
                 if (Rete.kind(ctx) != Rete.WIFI) {
                     // connessione dati: si chiede sempre prima (col peso); se nessuna schermata è aperta si riprova più tardi
                     Ask a = asker;
+                    String w = why;
                     if (a != null) main.post(() -> a.ask(cc, size, () -> bg.post(() -> {
-                        Diag.put("loghi.download", download(cc, o) + "(con la connessione dati, dopo l'ok)");
+                        Diag.put("loghi.download", download(cc, o) + "motivo " + w + " · connessione dati, dopo l'ok · " + Rete.mb(size) + " MB");
                     })));
                     res.append(cc).append(": in attesa dell'ok (connessione dati, ").append(Rete.mb(size)).append(" MB); ");
                     continue;
                 }
-                res.append(download(cc, o));
+                res.append(download(cc, o)).append("motivo ").append(why).append(" · Wi-Fi · ").append(Rete.mb(size)).append(" MB; ");
             }
             sp.edit().putLong("controllo", System.currentTimeMillis()).apply();
             status = "controllati " + new java.text.SimpleDateFormat("dd/MM HH:mm", Locale.US).format(new java.util.Date());
             Diag.put("loghi.download", res.toString().trim());
-            nextTry = 0;
+            // 0.1.1: in attesa dell'ok con la connessione dati: niente indice riletto ogni minuto (MB dell'auto)
+            // e niente giro ogni minuto se un paese non ha pacchetto nella fonte o il download non è riuscito
+            String r0 = res.toString();
+            nextTry = r0.contains("in attesa dell'ok") || r0.contains("nessun pacchetto") || r0.contains("non riuscito")
+                    || r0.contains("SHA-256 diverso") ? System.currentTimeMillis() + 30 * 60_000L : 0;
         } catch (Exception e) {
             nextTry = System.currentTimeMillis() + RETRY_MS;
             status = "controllo non riuscito (" + e.getClass().getSimpleName() + ")";
@@ -502,7 +599,7 @@ final class Loghi {
             int[] n = {0};
             Condivisa.locked(ctx, () -> {   // la cartella dei loghi è anche del launcher: scambio sotto MG4/.lock
                 n[0] = install(cc, zip);
-                saveIndex(cc, o.optInt("versione", 1), got);
+                saveIndex(cc, o.optInt("versione", 1), got, "internet");
             });
             loadAll();
             return cc + ": scaricato (" + n[0] + " loghi); ";

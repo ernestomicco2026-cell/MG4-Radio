@@ -169,6 +169,9 @@ public final class Store {
     // ---- diagnostica ---------------------------------------------------------------------------------------------
 
     private static final ArrayDeque<String> EVENTS = new ArrayDeque<>();
+    /** 0.1.1: numero progressivo degli eventi (per mandare solo quelli dall'ultimo invio). */
+    private static final ArrayDeque<Long> SEQ = new ArrayDeque<>();
+    private static long seq;
     private static long lastWrite;
 
     public static void event(Context c, String what) {
@@ -176,14 +179,31 @@ public final class Store {
         synchronized (Store.class) {
             line = new SimpleDateFormat("HH:mm:ss", Locale.US).format(new Date()) + "  " + what;
             EVENTS.addLast(line);
-            while (EVENTS.size() > 400) EVENTS.removeFirst();
+            SEQ.addLast(++seq);
+            while (EVENTS.size() > 400) {
+                EVENTS.removeFirst();
+                SEQ.removeFirst();
+            }
         }
         Log.i(TAG, what);
         write(c, true);
     }
 
+    /** Numero dell'ultimo evento (per LogSend). */
+    static synchronized long lastSeq() {
+        return seq;
+    }
+
     /** Testo completo della diagnostica (quello che va nei log). */
     public static String text(Context c) {
+        return text(c, 0);
+    }
+
+    /**
+     * 0.1.1: log più corti. In cima il riepilogo (stato e controlli, una volta sola), poi gli eventi dopo il numero
+     * since (0 = tutti); quelli già mandati si contano soltanto.
+     */
+    public static String text(Context c, long since) {
         StringBuilder sb = new StringBuilder();
         sb.append("MG4 Radio ").append(BuildInfo.version(c)).append(" · ")
                 .append(new SimpleDateFormat("dd/MM/yyyy HH:mm:ss", Locale.US).format(new Date())).append('\n');
@@ -200,9 +220,20 @@ public final class Store {
         sb.append("loghi: ").append(Loghi.get(c).stateLine()).append('\n');
         sb.append("aggiornamenti: ").append(Updater.get(c).autoState()).append('\n');
         sb.append("\n== CONTROLLI ==\n").append(Controlli.lines(c)).append('\n');
-        sb.append("\n== EVENTI ==\n");
         synchronized (Store.class) {
-            for (String e : EVENTS) sb.append(e).append('\n');
+            int old = 0, n = 0;
+            java.util.Iterator<Long> it = SEQ.iterator();
+            StringBuilder ev = new StringBuilder();
+            for (String e : EVENTS) {
+                long k = it.next();
+                if (k <= since) old++;
+                else {
+                    ev.append(e).append('\n');
+                    n++;
+                }
+            }
+            sb.append("\n== EVENTI").append(since > 0 ? " dall'ultimo invio (" + n + "; " + old + " già mandati prima)" : "").append(" ==\n");
+            sb.append(ev);
         }
         return sb.toString();
     }

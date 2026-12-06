@@ -99,6 +99,7 @@
     <string name="s_replace_unknown" formatted="false">Wersja radia jeszcze nieznana: zostaje oryginał</string>
     <string name="s_replace_wait" formatted="false">Zacznie działać po automatycznym sprawdzeniu na postoju</string>
     <string name="s_send_short" formatted="false">Wyślij</string>
+    <string name="s_sent" formatted="false">Wysłano</string>
     <string name="s_ta" formatted="false">Komunikaty drogowe (TA)</string>
     <string name="s_ta_sub" formatted="false">Przerywa słuchanie dla komunikatów drogowych</string>
     <string name="s_theme" formatted="false">Motyw</string>

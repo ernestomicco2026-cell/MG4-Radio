@@ -73,6 +73,10 @@ final class Verifica {
         // mai nei primi 60 s (il launcher riprende la sorgente) e mai con MG4 Voice attivo, nemmeno a mano
         if (SystemClock.elapsedRealtime() < 60_000) return later(c, who, "meno di 60 s dall'accensione", manual);
         if (SystemClock.uptimeMillis() - Guardiano.voiceSeenAt < VOICE_MS) return later(c, who, "MG4 Voice attivo", manual);
+        // 0.1.1: mai dopo un crash del promemoria DAB in questo avvio, e solo con il servizio radio attivo da almeno 60 s
+        if (RadioVecchia.blocked(c)) return later(c, who, RadioVecchia.reason() + ": niente verifica fino al prossimo avvio", manual);
+        long up = RadioVecchia.serviceUpSeconds(c);
+        if (Model.saic(c) && up >= 0 && up < 60) return later(c, who, "servizio radio attivo da " + up + " s (ne servono 60)", manual);
         Radio.Stato s = null;
         for (int i = 0; i < 40; i++) {   // radio vecchie: fino a 60 s di attesa dei 30 s dopo l'avvio del servizio
             s = r.read(true);
@@ -153,7 +157,10 @@ final class Verifica {
 
     private static String[] later(Context c, String who, String why, boolean manual) {
         String txt = "rinviata (" + who + "): " + why;
-        Diag.put("verifica.esito", "… " + txt);
+        // 0.1.1: nella diagnostica il motivo senza i numeri che cambiano (velocità, secondi): una riga sola, non una al minuto
+        String brief = "rinviata (" + who + "): " + why.replaceAll(" \\(.*$", "").replaceAll("\\d+ s", "pochi s");
+        Diag.put("verifica.esito", "… " + brief);
+        if (Radio.get(c).oldProfile()) Diag.put("radio.vecchia", "verifica " + brief);   // motivo per la radio vecchia
         if (manual) Store.setVerifyResult(c, txt);
         return new String[]{"rinviata", txt};
     }

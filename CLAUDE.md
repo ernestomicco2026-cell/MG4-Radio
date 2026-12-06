@@ -9,13 +9,17 @@
     codici dal 21 e niente sostituzione). Studio completo in `ProgettiMG4/Radio/Occorrente/studio/STUDIO.md`.
   - SWI69 e SWI132: `RadioCar.java`, IRadioManager dentro `com.saicmotor.radio` + sessione RadioMBService. Il servizio
     non dà preferiti né elenco DAB: stanno nella cartella comune (`Condivisa.java`).
-- Versione **ALPHA, molto acerba** (0.1.0): va scritto nel README e nei resoconti finché Ernesto non dice altro.
+- Versione **ALPHA, molto acerba** (0.1.x): va scritto nel README e nei resoconti finché Ernesto non dice altro.
 
 ## Regole che non si toccano
 - MAI orderProgram / cancelOrderProgram (23/24 tabella standard, 22/23 spostata): scrivono i promemoria DAB e fanno
   cadere il servizio. Mai cancellare dati del servizio radio (le riparazioni le fa solo il launcher).
 - Radio vecchie (versione "RadioService.…" o apk RadioService_eh32): collegamento senza avvio (`setAutoCreate(false)`),
   nessuna chiamata nei primi 30 s dal collegamento, protezione del servizio fragile (3 morti in 60 s).
+- Crash del promemoria DAB (ProgramAlarm) nel buffer crash di logcat in questo avvio (`RadioVecchia`, READ_LOGS): niente
+  comandi e niente verifica fino al prossimo avvio. La verifica parte solo con il servizio radio attivo da 60 s.
+- Segnale: nessun servizio SWI68 studiato scrive `rssi` nel RadioBean; la tacca si mostra solo se arriva un valore
+  diverso da 0, altrimenti «non disponibile».
 - Comandi solo da un tocco dell'utente o dalla `Verifica`; nessun comando in risposta ai cambi di altre app (niente
   doppie riparazioni né comandi incrociati con launcher e MG4 Voice). Letture solo a schermata aperta o in verifica.
 - Su SWI69/SWI132 la ricerca FM (codice 8) ferma la musica: solo su richiesta, con conferma.
@@ -32,7 +36,12 @@
 
 ## Cartella comune `/sdcard/MG4/` (condivisa con i launcher)
 - `loghi/<CC>/`, `loghi/indice.json`, `loghi/_stazioni/` (loghi DAB trasmessi), `radio/preferiti.json`,
-  `radio/dab-elenco.json`. Formato `{"versione":1,"app":"com.mg4.radio","stazioni":[...]}`.
+  `radio/dab-elenco.json`. Formati UGUALI a quelli del launcher (`SharedMg4` del launcher SWI68 1.3.3 / SWI69 0.6.3):
+  - elenchi `{"formato":1,"app":"com.mg4.radio","stazioni":[{"band":1|4,"khz","sid","eid","index","pty","type","channel","name","ensemble"}]}`;
+    le voci che MG4 Radio non usa (AM, band 0) si riscrivono tali e quali;
+  - `indice.json` `{"formato":1,"pacchetti":{"IT":{"versione","sha256","fonte","app","data"}}}` (la 0.1.0 scriveva
+    `{"versione":1,"paesi":…}`: si legge ancora e si converte). Si scarica un pacchetto solo se manca o se la fonte ha
+    una versione più nuova; pacchetto presente senza voce = indice ricostruito, niente download.
 - Scritture sotto `.lock` (FileLock), file temporaneo poi rename, copia `.bak`, unione invece di sovrascrittura.
 - Permesso di scrittura concesso dall'app stessa (`grantRuntimePermission`); esito nel log come
   `radio.condivisa.permesso` ✓/✗. Se non si può scrivere, tutto resta nella memoria dell'app.

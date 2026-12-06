@@ -211,7 +211,7 @@ final class Condivisa {
         if (!changed) return;
         fmCache = l;
         try {
-            writeAtomic(new File(c.getFilesDir(), "fm-elenco.json"), toJson(l));
+            writeAtomic(new File(c.getFilesDir(), "fm-elenco.json"), toJson(l, new ArrayList<>()));
         } catch (Throwable e) {
             Diag.error("radio.elencoFm", e.getClass().getSimpleName());
         }
@@ -249,6 +249,8 @@ final class Condivisa {
             if (a == null) return null;
             List<Stazione> out = new ArrayList<>();
             for (int i = 0; i < a.length(); i++) {
+                int band = a.getJSONObject(i).optInt("band", 1);
+                if (band != 1 && band != 4) continue;   // 0.1.1: AM del launcher SWI69/132: non nostra, si conserva (others)
                 Stazione s = Stazione.fromJson(a.getJSONObject(i));
                 if (s.valid() || s.dab() && !s.name.isEmpty()) out.add(s);
             }
@@ -258,10 +260,27 @@ final class Condivisa {
         }
     }
 
-    private static byte[] toJson(List<Stazione> l) throws Exception {
+    /** Voci che MG4 Radio non usa (AM del launcher): si riscrivono tali e quali, mai perse. */
+    private static List<JSONObject> others(byte[] b) {
+        List<JSONObject> out = new ArrayList<>();
+        if (b == null) return out;
+        try {
+            JSONArray a = new JSONObject(new String(b, "UTF-8")).optJSONArray("stazioni");
+            if (a != null) for (int i = 0; i < a.length(); i++) {
+                JSONObject o = a.optJSONObject(i);
+                if (o != null && o.optInt("band", 1) != 1 && o.optInt("band", 1) != 4) out.add(o);
+            }
+        } catch (Throwable ignored) {
+        }
+        return out;
+    }
+
+    /** 0.1.1: stesso involucro del launcher ({"formato":1,"stazioni":[…]}), più l'app che ha scritto. */
+    private static byte[] toJson(List<Stazione> l, List<JSONObject> keep) throws Exception {
         JSONArray a = new JSONArray();
+        for (JSONObject o : keep) a.put(o);
         for (Stazione s : l) a.put(s.toJson());
-        return new JSONObject().put("versione", FORMAT).put("app", "com.mg4.radio").put("stazioni", a).toString(1).getBytes("UTF-8");
+        return new JSONObject().put("formato", FORMAT).put("app", "com.mg4.radio").put("stazioni", a).toString(1).getBytes("UTF-8");
     }
 
     interface Work {
@@ -299,8 +318,9 @@ final class Condivisa {
             if (lock == null) throw new IllegalStateException("cartella comune occupata");
             try {
                 List<Stazione> list = loadFile(f);
+                List<JSONObject> keep = others(read(f));
                 if (!ch.apply(list)) return true;
-                writeAtomic(f, toJson(list));
+                writeAtomic(f, toJson(list, keep));
             } finally {
                 lock.release();
             }

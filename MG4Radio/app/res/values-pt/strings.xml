@@ -99,6 +99,7 @@
     <string name="s_replace_unknown" formatted="false">Versão do rádio ainda desconhecida: fica o original</string>
     <string name="s_replace_wait" formatted="false">Começa depois da verificação automática com o carro parado</string>
     <string name="s_send_short" formatted="false">Enviar</string>
+    <string name="s_sent" formatted="false">Enviado</string>
     <string name="s_ta" formatted="false">Avisos de trânsito (TA)</string>
     <string name="s_ta_sub" formatted="false">Interrompe para as notícias de trânsito</string>
     <string name="s_theme" formatted="false">Tema</string>

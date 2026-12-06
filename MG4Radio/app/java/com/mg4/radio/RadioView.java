@@ -554,7 +554,9 @@ final class RadioView extends View {
         rowButton(top, 96, L.s(newer ? R.string.s_install_btn : R.string.s_check_btn), Z_UPDATE, 0, !u.busy(), false);
         line2(top + 96, 96, L.s(R.string.s_log_row), L.f(R.string.s_model, Model.label(Model.get(ctx)))
                 + (Model.software().isEmpty() ? "" : " · " + Model.software()), 1000);
-        rowButton(top + 96, 96, L.s(R.string.s_send_short), Z_LOG, 0, true, false);
+        boolean sent = LogSend.recentlySent();   // 0.1.1: un invio alla volta, poi "Inviato" per 30 s
+        rowButton(top + 96, 96, L.s(sent ? R.string.s_sent : R.string.s_send_short), Z_LOG, 0, !sent, false);
+        if (sent) zones.add(new Zone(RR - 260, top + 96, RR, top + 192, Z_LOG, 0));   // il tocco arriva, LogSend lo ignora e lo scrive
         float t2 = group(top + 192 + 14, R.string.g_checks, 1, 96);
         int[] sc = Controlli.score(ctx);
         line2(t2, 96, L.s(R.string.s_checks), checksBusy ? L.s(R.string.s_checks_running) : L.f(R.string.s_checks_result, sc[0], sc[1]), 1000);
@@ -791,8 +793,12 @@ final class RadioView extends View {
                 break;
             }
             case Z_LOG:
-                LogSend.send(ctx, "a-mano", res -> post(() -> showBanner("ok".equals(res) ? L.s(R.string.s_log_sent)
-                        : L.f(R.string.s_log_failed, res))));
+                LogSend.send(ctx, "a-mano", res -> post(() -> {
+                    if (!"già inviato".equals(res)) showBanner("ok".equals(res) ? L.s(R.string.s_log_sent) : L.f(R.string.s_log_failed, res));
+                    invalidate();
+                    postDelayed(this::invalidate, LogSend.MANUAL_GAP_MS + 200);
+                }));
+                invalidate();
                 break;
             case Z_CHECKS:
                 checksBusy = true;

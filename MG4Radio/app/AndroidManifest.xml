@@ -27,6 +27,8 @@
     <!-- X per chiudere, come MG4 Clima: si torna all'app di prima -->
     <uses-permission android:name="android.permission.REAL_GET_TASKS" />
     <uses-permission android:name="android.permission.REORDER_TASKS" />
+    <!-- 0.1.1: buffer dei crash di logcat (crash del promemoria DAB del servizio radio), come il launcher -->
+    <uses-permission android:name="android.permission.READ_LOGS" />
 
     <application
         android:label="@string/app_name"

@@ -133,8 +133,16 @@ final class Updater {
     private void autoCheck() {
         autoAt = System.currentTimeMillis();
         String when = new java.text.SimpleDateFormat("dd/MM HH:mm", java.util.Locale.US).format(new java.util.Date(autoAt));
+        int net0 = Rete.kind(ctx);
+        Diag.put("aggiornamento.rete", Rete.name(net0));
+        if (net0 == Rete.NONE) {   // 0.1.1: senza rete niente richiesta e niente errore ripetuto
+            autoState = "controllo alle " + when + " rinviato: senza rete";
+            errorOncePerDay();
+            return;
+        }
         try {
             Release r = latest();
+            autoOk = true;
             String mine = BuildInfo.version(ctx);
             boolean forced = !r.minima.isEmpty() && compare(mine, r.minima) < 0;
             String base = "controllato alle " + when + " · installata " + mine + " · ultima " + (r.version.isEmpty() ? "-" : r.version)
@@ -146,6 +154,8 @@ final class Updater {
             }
             if (!busy) last = r;
             int net = Rete.kind(ctx);
+            Diag.put("aggiornamento.rete", Rete.name(net) + " · nuova " + r.version + " (" + Rete.mb(r.size) + " MB) · "
+                    + (net == Rete.WIFI ? "si installa da sola a schermata chiusa" : "si chiede prima, col peso"));
             if (net == Rete.WIFI) {
                 if (screenOpen || Verifica.running() || busy) {
                     autoState = base + " · nuova versione in Wi-Fi: la installo a schermata chiusa (riprovo tra 10 minuti)";
@@ -171,12 +181,21 @@ final class Updater {
                 if (onNewer != null) onNewer.run();
             });
         } catch (Exception e) {
+            autoOk = false;
             autoState = "controllo alle " + when + " non riuscito: " + msg(e);
-            String day = new java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US).format(new java.util.Date(autoAt));
-            if (!day.equals(Store.updateErrorDay(ctx))) {
-                Store.setUpdateErrorDay(ctx, day);
-                Store.event(ctx, "aggiornamenti: " + autoState + " (prossima riga domani)");
-            }
+            errorOncePerDay();
+        }
+    }
+
+    /** Ultimo controllo automatico riuscito (null = non ancora fatto). Per i Controlli. */
+    volatile Boolean autoOk;
+
+    /** Errore (404, rete assente, …): una riga al giorno nel log, niente ripetizioni. */
+    private void errorOncePerDay() {
+        String day = new java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US).format(new java.util.Date(autoAt));
+        if (!day.equals(Store.updateErrorDay(ctx))) {
+            Store.setUpdateErrorDay(ctx, day);
+            Store.event(ctx, "aggiornamenti: " + autoState + " (prossima riga domani)");
         }
     }
 
@@ -186,8 +205,10 @@ final class Updater {
         status(L.s(R.string.u_checking), null, true);
         bg.post(() -> {
             try {
+                Diag.put("aggiornamento.rete", Rete.name(Rete.kind(ctx)) + " (controllo a mano)");
                 Release r = latest();
                 last = r;
+                autoOk = true;
                 autoAt = System.currentTimeMillis();
                 if (r.apk.isEmpty()) status(L.s(R.string.u_none), r, false);
                 else if (r.newer) status(L.f(R.string.u_available, r.version), r, false);
@@ -233,7 +254,7 @@ final class Updater {
     private static boolean good(File f, Release r) {
         if (f.length() < 1024) return false;
         if (r.size > 0 && f.length() != r.size) return false;
-        return r.sha256.isEmpty() || r.sha256.equalsIgnoreCase(sha256(f));
+        return !r.sha256.isEmpty() && r.sha256.equalsIgnoreCase(sha256(f));   // 0.1.1: SHA-256 sempre obbligatorio
     }
 
     static String sha256(File f) {
