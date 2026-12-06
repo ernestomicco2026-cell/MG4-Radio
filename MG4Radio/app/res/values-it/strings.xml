@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- generato da i18n.py: non modificare a mano -->
+<resources>
+    <string name="a11y_desc" formatted="false">Apre MG4 Radio quando si apre l\'app radio originale, solo dopo la verifica riuscita. Legge solo quale app è in primo piano.</string>
+    <string name="app_name" formatted="false">MG4 Radio</string>
+    <string name="b_failed" formatted="false">La radio non ha eseguito il comando</string>
+    <string name="b_fav_added" formatted="false">Aggiunta ai preferiti</string>
+    <string name="b_fav_removed" formatted="false">Tolta dai preferiti</string>
+    <string name="b_logos_check" formatted="false">Controllo i pacchetti dei loghi</string>
+    <string name="b_moving" formatted="false">Si fa ad auto ferma</string>
+    <string name="b_moving_settings" formatted="false">Le impostazioni si aprono ad auto ferma</string>
+    <string name="b_not_ready" formatted="false">La radio non è ancora pronta</string>
+    <string name="b_refreshing" formatted="false">Chiedo l\'elenco alla radio</string>
+    <string name="b_setting_failed" formatted="false">La radio non ha tenuto l\'impostazione</string>
+    <string name="b_verify_no" formatted="false">Verifica non riuscita o rinviata: vedi Apertura</string>
+    <string name="b_verify_ok" formatted="false">Verifica riuscita</string>
+    <string name="b_verify_started" formatted="false">Verifica avviata: si fa ad auto ferma in P</string>
+    <string name="d_cancel" formatted="false">Annulla</string>
+    <string name="d_confirm" formatted="false">Conferma</string>
+    <string name="f_dab" formatted="false">DAB</string>
+    <string name="f_fav" formatted="false">Preferiti</string>
+    <string name="f_fm" formatted="false">FM</string>
+    <string name="g_checks" formatted="false">Controlli</string>
+    <string name="g_lang" formatted="false">Lingua</string>
+    <string name="g_lists" formatted="false">Preferiti ed elenchi</string>
+    <string name="g_logos" formatted="false">Loghi delle stazioni</string>
+    <string name="g_open" formatted="false">App radio originale</string>
+    <string name="g_rds" formatted="false">RDS e DAB</string>
+    <string name="g_theme" formatted="false">Tema</string>
+    <string name="g_uninstall" formatted="false">Disinstalla</string>
+    <string name="g_upd_log" formatted="false">Aggiornamenti e log</string>
+    <string name="l_dab">Stazioni DAB · %1$d</string>
+    <string name="l_empty_fav" formatted="false">Nessun preferito. Tocca la stella accanto a una stazione per aggiungerla: i preferiti sono gli stessi del launcher MG4.</string>
+    <string name="l_empty_list" formatted="false">Elenco vuoto. Tocca Aggiorna per chiederlo alla radio.</string>
+    <string name="l_empty_wait" formatted="false">Le stazioni compaiono appena la radio risponde.</string>
+    <string name="l_fav" formatted="false">Preferiti</string>
+    <string name="l_fav_waiting" formatted="false">IN ATTESA DELLA RADIO</string>
+    <string name="l_fm">Stazioni FM · %1$d</string>
+    <string name="l_refresh" formatted="false">Aggiorna</string>
+    <string name="l_searching" formatted="false">Ricerca…</string>
+    <string name="lg_q_data">Con la connessione dati dell\'auto: il pacchetto pesa %1$s MB e l\'auto ha pochi MB a disposizione. In Wi-Fi si scarica da solo.</string>
+    <string name="lg_q_title">Scaricare i loghi delle stazioni (%1$s)?</string>
+    <string name="q_scan" formatted="false">Cercare le stazioni FM?</string>
+    <string name="q_scan_text" formatted="false">Su quest\'auto la ricerca è quella della radio originale: la musica si ferma finché non finisce, di solito meno di un minuto.</string>
+    <string name="q_uninstall" formatted="false">Disinstallare MG4 Radio?</string>
+    <string name="r_none_text" formatted="false">Scegli una stazione dall\'elenco a destra oppure tocca FM o DAB.</string>
+    <string name="r_none_title" formatted="false">Nessuna stazione in onda</string>
+    <string name="r_off_absent" formatted="false">Servizio radio non trovato</string>
+    <string name="r_off_absent_text" formatted="false">Su quest\'auto MG4 Radio non trova il servizio radio.\nUsa l\'app radio originale e manda i log.</string>
+    <string name="r_off_fragile" formatted="false">Servizio radio instabile</string>
+    <string name="r_off_fragile_text" formatted="false">Il servizio radio si è riavviato più volte: MG4 Radio\nnon lo usa fino alla prossima accensione dell\'auto.</string>
+    <string name="r_off_text" formatted="false">Il servizio radio dell\'auto si sta avviando:\nMG4 Radio riprova da sola fra pochi secondi.</string>
+    <string name="r_off_title" formatted="false">La radio non risponde ancora</string>
+    <string name="r_off_wait_text">Su questa radio i comandi partono 30 secondi\ndopo l\'avvio del servizio: mancano %1$d s.</string>
+    <string name="r_original" formatted="false">Radio originale</string>
+    <string name="r_paused" formatted="false">in pausa</string>
+    <string name="r_retry" formatted="false">Riprova</string>
+    <string name="s_absent" formatted="false">non presente</string>
+    <string name="s_af" formatted="false">Frequenze alternative (AF)</string>
+    <string name="s_af_sub" formatted="false">Segue la stazione quando cambia frequenza in viaggio</string>
+    <string name="s_auto" formatted="false">Automatico</string>
+    <string name="s_check_btn" formatted="false">Controlla</string>
+    <string name="s_checks" formatted="false">Controllo funzioni</string>
+    <string name="s_checks_btn" formatted="false">Esegui e invia</string>
+    <string name="s_checks_result">Riusciti %1$d su %2$d</string>
+    <string name="s_checks_running" formatted="false">In corso…</string>
+    <string name="s_dark" formatted="false">Scuro</string>
+    <string name="s_eon" formatted="false">Altre reti (EON)</string>
+    <string name="s_eon_sub" formatted="false">Notizie sul traffico anche dalle stazioni collegate</string>
+    <string name="s_install_btn" formatted="false">Installa</string>
+    <string name="s_lang" formatted="false">Lingua</string>
+    <string name="s_lang_auto" formatted="false">Come l\'auto</string>
+    <string name="s_light" formatted="false">Chiaro</string>
+    <string name="s_link" formatted="false">Collegamento DAB-FM</string>
+    <string name="s_link_sub" formatted="false">Passa all\'FM della stessa stazione quando il DAB si perde</string>
+    <string name="s_lists">%1$d preferiti · %2$d FM · %3$d DAB</string>
+    <string name="s_lists_local" formatted="false">Cartella MG4 non scrivibile: salvati solo in MG4 Radio</string>
+    <string name="s_lists_shared" formatted="false">Condivisi con il launcher MG4 nella cartella MG4</string>
+    <string name="s_log_failed">Log non inviato: %1$s</string>
+    <string name="s_log_row" formatted="false">Invia i log</string>
+    <string name="s_log_sent" formatted="false">Log inviato</string>
+    <string name="s_logos_busy" formatted="false">In corso…</string>
+    <string name="s_logos_check" formatted="false">Controlla ora</string>
+    <string name="s_logos_country">Paese: %1$s</string>
+    <string name="s_logos_have">Pacchetti presenti: %1$s</string>
+    <string name="s_logos_local_sub" formatted="false">Cartella MG4 non scrivibile: loghi salvati solo in MG4 Radio</string>
+    <string name="s_logos_none" formatted="false">Nessun pacchetto ancora: in Wi-Fi si scarica da solo</string>
+    <string name="s_logos_shared" formatted="false">Condivisi con il launcher MG4</string>
+    <string name="s_logos_shared_sub" formatted="false">Stessa cartella MG4/loghi: quelli mancanti o vecchi si aggiornano in Wi-Fi</string>
+    <string name="s_model">Modello: %1$s</string>
+    <string name="s_never_checked" formatted="false">Non ancora controllato</string>
+    <string name="s_not_read" formatted="false">Non ancora letta dalla radio</string>
+    <string name="s_open" formatted="false">Apri</string>
+    <string name="s_orig_app" formatted="false">App radio originale</string>
+    <string name="s_reg" formatted="false">RDS regionale</string>
+    <string name="s_reg_sub" formatted="false">Resta sulla versione regionale della stazione</string>
+    <string name="s_replace" formatted="false">Apri MG4 Radio al posto dell\'originale</string>
+    <string name="s_replace_ok" formatted="false">Attiva: la verifica su questa radio è riuscita</string>
+    <string name="s_replace_unknown" formatted="false">Versione della radio non ancora conosciuta: resta l\'originale</string>
+    <string name="s_replace_wait" formatted="false">Parte dopo la verifica automatica ad auto ferma</string>
+    <string name="s_send_short" formatted="false">Invia</string>
+    <string name="s_ta" formatted="false">Notizie sul traffico (TA)</string>
+    <string name="s_ta_sub" formatted="false">Interrompe l\'ascolto per i notiziari sul traffico</string>
+    <string name="s_theme" formatted="false">Tema</string>
+    <string name="s_theme_sub" formatted="false">Automatico: come il launcher MG4</string>
+    <string name="s_uninstall" formatted="false">Disinstalla MG4 Radio</string>
+    <string name="s_uninstall_btn" formatted="false">Disinstalla</string>
+    <string name="s_uninstall_sub" formatted="false">L\'app radio originale resta e torna subito come prima</string>
+    <string name="s_up_to_date" formatted="false">Versione aggiornata</string>
+    <string name="s_verify" formatted="false">Verifica</string>
+    <string name="s_verify_btn" formatted="false">Verifica ora</string>
+    <string name="s_verify_fail">Non riuscita (%1$d su 3): resta l\'app originale</string>
+    <string name="s_verify_later" formatted="false">Rinviata: serve l\'auto ferma in P con la radio in onda</string>
+    <string name="s_verify_never" formatted="false">Non ancora fatta</string>
+    <string name="s_verify_ok" formatted="false">Riuscita su questa versione della radio</string>
+    <string name="s_verify_running" formatted="false">In corso…</string>
+    <string name="s_version">MG4 Radio %1$s</string>
+    <string name="sec_logos" formatted="false">Loghi</string>
+    <string name="sec_logos_sub" formatted="false">Pacchetti del paese</string>
+    <string name="sec_look" formatted="false">Aspetto e lingua</string>
+    <string name="sec_look_sub" formatted="false">Tema, lingua</string>
+    <string name="sec_open" formatted="false">Apertura</string>
+    <string name="sec_open_sub" formatted="false">Al posto della radio originale</string>
+    <string name="sec_radio" formatted="false">Radio</string>
+    <string name="sec_radio_sub" formatted="false">Elenchi, RDS e DAB</string>
+    <string name="sec_system" formatted="false">Sistema</string>
+    <string name="sec_system_sub" formatted="false">Aggiornamenti, log, disinstalla</string>
+    <string name="set_title" formatted="false">Impostazioni</string>
+    <string name="u_apk_missing" formatted="false">APK non trovato su GitHub</string>
+    <string name="u_available">Disponibile la %1$s</string>
+    <string name="u_bad_file" formatted="false">il file scaricato non è quello giusto</string>
+    <string name="u_bad_sign" formatted="false">firma diversa: non installato</string>
+    <string name="u_check_failed">Controllo non riuscito: %1$s</string>
+    <string name="u_checking" formatted="false">Controllo…</string>
+    <string name="u_download_pct">Download %1$d%%</string>
+    <string name="u_downloading" formatted="false">Download…</string>
+    <string name="u_failed">Non riuscito: %1$s</string>
+    <string name="u_install_failed">Installazione non riuscita: %1$s</string>
+    <string name="u_installing">Installazione della %1$s…</string>
+    <string name="u_latest">Hai l\'ultima versione (%1$s)</string>
+    <string name="u_none" formatted="false">Nessuna versione pubblicata</string>
+    <string name="u_not_app" formatted="false">non è MG4 Radio</string>
+    <string name="u_q_data">L\'auto è collegata con la connessione dati: l\'aggiornamento pesa %1$s MB e l\'auto ha pochi MB a disposizione. In Wi-Fi si installa da solo.</string>
+    <string name="u_q_title">È disponibile MG4 Radio %1$s</string>
+    <string name="u_updated" formatted="false">Aggiornata</string>
+</resources>

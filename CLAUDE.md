@@ -1,0 +1,83 @@
+# MG4 Radio: regole del progetto
+
+## Che cos'è
+- MG4 Radio (`com.mg4.radio`) è un'**unica app** per SWI68, SWI69, SWI132 e SWI133 (DBI68 si riconosce come SWI68):
+  radio FM e DAB con la grafica MG4. Il modello si riconosce da solo (`Model.java`, come MG4 Clima ed Energia).
+- Parla con il **servizio radio ORIGINALE**, che non si modifica mai:
+  - SWI68 e SWI133: `RadioSaic.java`, servizio `com.saicmotor.service.radio` (AIDL `IRadioAppService`), codici fino al 20
+    uguali ovunque, dal 21 per versione del servizio (tabella standard, spostata 3A111/35301, sconosciuta = niente
+    codici dal 21 e niente sostituzione). Studio completo in `ProgettiMG4/Radio/Occorrente/studio/STUDIO.md`.
+  - SWI69 e SWI132: `RadioCar.java`, IRadioManager dentro `com.saicmotor.radio` + sessione RadioMBService. Il servizio
+    non dà preferiti né elenco DAB: stanno nella cartella comune (`Condivisa.java`).
+- Versione **ALPHA, molto acerba** (0.1.0): va scritto nel README e nei resoconti finché Ernesto non dice altro.
+
+## Regole che non si toccano
+- MAI orderProgram / cancelOrderProgram (23/24 tabella standard, 22/23 spostata): scrivono i promemoria DAB e fanno
+  cadere il servizio. Mai cancellare dati del servizio radio (le riparazioni le fa solo il launcher).
+- Radio vecchie (versione "RadioService.…" o apk RadioService_eh32): collegamento senza avvio (`setAutoCreate(false)`),
+  nessuna chiamata nei primi 30 s dal collegamento, protezione del servizio fragile (3 morti in 60 s).
+- Comandi solo da un tocco dell'utente o dalla `Verifica`; nessun comando in risposta ai cambi di altre app (niente
+  doppie riparazioni né comandi incrociati con launcher e MG4 Voice). Letture solo a schermata aperta o in verifica.
+- Su SWI69/SWI132 la ricerca FM (codice 8) ferma la musica: solo su richiesta, con conferma.
+
+## Sostituzione dell'app originale
+- `Guardiano.java` (accessibilità, solo cambi di finestra) apre MG4 Radio al posto di
+  `com.saicmotor.hmi.radio/.app.RadioHomeActivity` (SWI68/133) o `com.saicmotor.radio/.view.RadioMainActivity`
+  (SWI69/132) **solo dopo la verifica riuscita** su quella versione di app e servizio (`Store.isVerified`).
+- `Verifica.java`: auto ferma in P, radio già sorgente in onda, almeno 60 s dall'accensione (automatica: 180 s), mai con
+  MG4 Voice attivo; legge stazione ed elenco, successiva, ritorno alla partenza. Al massimo 3 tentativi automatici.
+- Chiave `Settings.Global mg4_radio_attiva` = 1 solo con verifica riuscita e interruttore acceso; a 0 prima di
+  disinstallare (`Guardiano.beforeUninstall`). Il launcher la legge per aprire MG4 Radio.
+- L'originale non si disattiva mai. Anti-ciclo e bypass di 2 minuti come ClimaGuard.
+
+## Cartella comune `/sdcard/MG4/` (condivisa con i launcher)
+- `loghi/<CC>/`, `loghi/indice.json`, `loghi/_stazioni/` (loghi DAB trasmessi), `radio/preferiti.json`,
+  `radio/dab-elenco.json`. Formato `{"versione":1,"app":"com.mg4.radio","stazioni":[...]}`.
+- Scritture sotto `.lock` (FileLock), file temporaneo poi rename, copia `.bak`, unione invece di sovrascrittura.
+- Permesso di scrittura concesso dall'app stessa (`grantRuntimePermission`); esito nel log come
+  `radio.condivisa.permesso` ✓/✗. Se non si può scrivere, tutto resta nella memoria dell'app.
+- Loghi: stessi pacchetti dei launcher (`Mg4-Launcher-<modello>/loghi/indice.json`); in Wi-Fi si scaricano da soli,
+  con la connessione dati dell'auto si chiede prima col peso.
+
+## Come rispondere
+- Rispondere sempre in italiano, in modo leggibile, con spiegazioni semplici.
+- Se manca qualcosa (firmware, APK, file, strumento), fermarsi e chiedere a Ernesto. Non inventare.
+
+## Git e GitHub
+- Niente su GitHub senza l'ok esplicito di Ernesto: prima l'APK da provare, poi commit e push.
+- Il repository `MG4-Radio` lo crea Ernesto quando serve.
+- Commit sempre `Aggiornamento`, autore `ernestomicco2026-cell <ernesto.micco@gmail.com>`. Dettagli solo nel changelog.
+- `releases/latest.json` (campi alla radice: `version`, `apk`, `size`, `sha256`, `notes`) solo dopo l'ok di Ernesto: la
+  Release la crea l'azione "Release automatica". Non toccare APK vecchi né Release.
+
+## File segreti ed esclusi da git
+- `tools/android.jar`, `tools/d8.jar`, `tools/apksig.jar`, `tools/log-token.txt`, `tools/log-relay.txt` e ogni token:
+  mai committati, mai stampati.
+- Log tramite il ponte Cloudflare, cartella `RADIO-<modello>` (`UNK00` se il modello non è riconosciuto). Finché il
+  ponte non accetta `RADIO-`, un rifiuto ferma gli invii automatici fino al giorno dopo (una riga al giorno, niente
+  coda); invii automatici al massimo uno ogni 10 minuti (`LogSend.java`).
+- Nei log nessun dato personale (mai la posizione). Log sempre in italiano. Date con `Locale.US`.
+
+## Testi, grafica, README
+- Testi tutti in `MG4Radio/i18n.py` (8 lingue: it, en, es, de, pt, fr, tr, pl), poi `python3 i18n.py` e
+  `python3 controlla-testi.py`. Nessun testo per l'utente scritto nel codice.
+- Palette MG4 fissa (`Ui.java`): nessun colore nuovo senza chiedere. Rosso `E5484D` (Confirm.DANGER del launcher SWI68)
+  solo per Disinstalla.
+- Grafica B2 scelta da Ernesto: in onda a sinistra (FM/DAB grandi), elenco sempre a destra con Preferiti/FM/DAB.
+  Impostazioni: Radio, Loghi, Apertura, Aspetto e lingua, Sistema; voci non permesse dall'auto nascoste.
+- Screenshot in `docs/` (Robolectric, 1920×720, giorno e notte) e `docs/hero.png` con `tools/make_hero.py`.
+- README: changelog IT + EN senza date, pulsante PayPal, nota ALPHA.
+
+## A ogni nuova versione
+- Alzare `VERSION_CODE` e `VERSION_NAME` in `MG4Radio/version.properties`.
+- Copione di collaudo in `copioni/com.mg4.radio/<versione>.json` (formato MG4 Collaudo).
+- Changelog del README (IT + EN).
+
+## Come compilare
+```bash
+cd MG4Radio && ./build.sh
+```
+- Serve Java (JDK 17+), `python3`, `zip`, `unzip`, `curl`. Gli strumenti mancanti li scarica da dl.google.com /
+  maven.google.com controllando lo SHA-256.
+- Passaggi: aapt2 → javac (bytecode 8) → D8 → firma v1+v2 con `keys/platform.p12`.
+- L'APK esce in `MG4Radio/build/MG4Radio-<VERSION_NAME>.apk` (cartella `build/` esclusa da git).

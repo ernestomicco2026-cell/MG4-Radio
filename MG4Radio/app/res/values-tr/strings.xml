@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- generato da i18n.py: non modificare a mano -->
+<resources>
+    <string name="a11y_desc" formatted="false">Orijinal radyo uygulaması açıldığında, yalnızca başarılı bir kontrolden sonra MG4 Radio\'yu açar. Yalnızca ön plandaki uygulamayı okur.</string>
+    <string name="app_name" formatted="false">MG4 Radio</string>
+    <string name="b_failed" formatted="false">Radyo komutu uygulamadı</string>
+    <string name="b_fav_added" formatted="false">Favorilere eklendi</string>
+    <string name="b_fav_removed" formatted="false">Favorilerden çıkarıldı</string>
+    <string name="b_logos_check" formatted="false">Logo paketleri denetleniyor</string>
+    <string name="b_moving" formatted="false">Yalnızca araç dururken</string>
+    <string name="b_moving_settings" formatted="false">Ayarlar araç dururken açılır</string>
+    <string name="b_not_ready" formatted="false">Radyo henüz hazır değil</string>
+    <string name="b_refreshing" formatted="false">Liste radyodan isteniyor</string>
+    <string name="b_setting_failed" formatted="false">Radyo ayarı korumadı</string>
+    <string name="b_verify_no" formatted="false">Kontrol başarısız veya ertelendi: Açılış\'a bak</string>
+    <string name="b_verify_ok" formatted="false">Kontrol başarılı</string>
+    <string name="b_verify_started" formatted="false">Kontrol başladı: araç P\'de dururken yapılır</string>
+    <string name="d_cancel" formatted="false">İptal</string>
+    <string name="d_confirm" formatted="false">Onayla</string>
+    <string name="f_dab" formatted="false">DAB</string>
+    <string name="f_fav" formatted="false">Favoriler</string>
+    <string name="f_fm" formatted="false">FM</string>
+    <string name="g_checks" formatted="false">Kontroller</string>
+    <string name="g_lang" formatted="false">Dil</string>
+    <string name="g_lists" formatted="false">Favoriler ve listeler</string>
+    <string name="g_logos" formatted="false">İstasyon logoları</string>
+    <string name="g_open" formatted="false">Orijinal radyo uygulaması</string>
+    <string name="g_rds" formatted="false">RDS ve DAB</string>
+    <string name="g_theme" formatted="false">Tema</string>
+    <string name="g_uninstall" formatted="false">Kaldır</string>
+    <string name="g_upd_log" formatted="false">Güncellemeler ve kayıtlar</string>
+    <string name="l_dab">DAB istasyonları · %1$d</string>
+    <string name="l_empty_fav" formatted="false">Favori yok. Eklemek için istasyonun yanındaki yıldıza dokun: favoriler MG4 launcher ile aynıdır.</string>
+    <string name="l_empty_list" formatted="false">Liste boş. Radyodan istemek için Yenile\'ye dokun.</string>
+    <string name="l_empty_wait" formatted="false">İstasyonlar radyo yanıt verir vermez görünür.</string>
+    <string name="l_fav" formatted="false">Favoriler</string>
+    <string name="l_fav_waiting" formatted="false">RADYO BEKLENİYOR</string>
+    <string name="l_fm">FM istasyonları · %1$d</string>
+    <string name="l_refresh" formatted="false">Yenile</string>
+    <string name="l_searching" formatted="false">Aranıyor…</string>
+    <string name="lg_q_data">Aracın mobil verisiyle: paket %1$s MB ve aracın az MB\'ı var. Wi-Fi\'da kendiliğinden iner.</string>
+    <string name="lg_q_title">İstasyon logoları indirilsin mi (%1$s)?</string>
+    <string name="q_scan" formatted="false">FM istasyonları aransın mı?</string>
+    <string name="q_scan_text" formatted="false">Bu araçta arama orijinal radyonunkidir: bitene kadar müzik durur, genelde bir dakikadan az.</string>
+    <string name="q_uninstall" formatted="false">MG4 Radio kaldırılsın mı?</string>
+    <string name="r_none_text" formatted="false">Sağdaki listeden bir istasyon seç ya da FM veya DAB\'a dokun.</string>
+    <string name="r_none_title" formatted="false">Çalan istasyon yok</string>
+    <string name="r_off_absent" formatted="false">Radyo hizmeti bulunamadı</string>
+    <string name="r_off_absent_text" formatted="false">MG4 Radio bu araçta radyo hizmetini bulamıyor.\nOrijinal radyo uygulamasını kullan ve günlükleri gönder.</string>
+    <string name="r_off_fragile" formatted="false">Radyo hizmeti kararsız</string>
+    <string name="r_off_fragile_text" formatted="false">Radyo hizmeti birkaç kez yeniden başladı: MG4 Radio\naraç yeniden açılana kadar onu kullanmaz.</string>
+    <string name="r_off_text" formatted="false">Aracın radyo hizmeti başlıyor:\nMG4 Radio birkaç saniye içinde kendisi yeniden dener.</string>
+    <string name="r_off_title" formatted="false">Radyo henüz yanıt vermiyor</string>
+    <string name="r_off_wait_text">Bu radyoda komutlar hizmet başladıktan\n30 saniye sonra çalışır: %1$d sn kaldı.</string>
+    <string name="r_original" formatted="false">Orijinal radyo</string>
+    <string name="r_paused" formatted="false">duraklatıldı</string>
+    <string name="r_retry" formatted="false">Yeniden dene</string>
+    <string name="s_absent" formatted="false">yok</string>
+    <string name="s_af" formatted="false">Alternatif frekanslar (AF)</string>
+    <string name="s_af_sub" formatted="false">Yolda frekans değişince istasyonu izler</string>
+    <string name="s_auto" formatted="false">Otomatik</string>
+    <string name="s_check_btn" formatted="false">Kontrol et</string>
+    <string name="s_checks" formatted="false">İşlev kontrolü</string>
+    <string name="s_checks_btn" formatted="false">Çalıştır ve gönder</string>
+    <string name="s_checks_result">%2$d kontrolün %1$d tanesi başarılı</string>
+    <string name="s_checks_running" formatted="false">Sürüyor…</string>
+    <string name="s_dark" formatted="false">Koyu</string>
+    <string name="s_eon" formatted="false">Diğer ağlar (EON)</string>
+    <string name="s_eon_sub" formatted="false">Bağlı istasyonlardan da trafik haberleri</string>
+    <string name="s_install_btn" formatted="false">Yükle</string>
+    <string name="s_lang" formatted="false">Dil</string>
+    <string name="s_lang_auto" formatted="false">Araçla aynı</string>
+    <string name="s_light" formatted="false">Açık</string>
+    <string name="s_link" formatted="false">DAB-FM bağlantısı</string>
+    <string name="s_link_sub" formatted="false">DAB kesilince aynı istasyonun FM\'ine geçer</string>
+    <string name="s_lists">%1$d favori · %2$d FM · %3$d DAB</string>
+    <string name="s_lists_local" formatted="false">MG4 klasörüne yazılamıyor: yalnızca MG4 Radio\'da saklanır</string>
+    <string name="s_lists_shared" formatted="false">MG4 klasöründe MG4 launcher ile paylaşılır</string>
+    <string name="s_log_failed">Günlük gönderilemedi: %1$s</string>
+    <string name="s_log_row" formatted="false">Günlükleri gönder</string>
+    <string name="s_log_sent" formatted="false">Günlük gönderildi</string>
+    <string name="s_logos_busy" formatted="false">Sürüyor…</string>
+    <string name="s_logos_check" formatted="false">Şimdi denetle</string>
+    <string name="s_logos_country">Ülke: %1$s</string>
+    <string name="s_logos_have">Yüklü paketler: %1$s</string>
+    <string name="s_logos_local_sub" formatted="false">MG4 klasörüne yazılamıyor: logolar yalnızca MG4 Radio\'da</string>
+    <string name="s_logos_none" formatted="false">Henüz paket yok: Wi-Fi\'da kendiliğinden iner</string>
+    <string name="s_logos_shared" formatted="false">MG4 launcher ile paylaşılır</string>
+    <string name="s_logos_shared_sub" formatted="false">Aynı MG4/loghi klasörü: eksik veya eskiler Wi-Fi\'da güncellenir</string>
+    <string name="s_model">Model: %1$s</string>
+    <string name="s_never_checked" formatted="false">Henüz kontrol edilmedi</string>
+    <string name="s_not_read" formatted="false">Radyodan henüz okunmadı</string>
+    <string name="s_open" formatted="false">Aç</string>
+    <string name="s_orig_app" formatted="false">Orijinal radyo uygulaması</string>
+    <string name="s_reg" formatted="false">Bölgesel RDS</string>
+    <string name="s_reg_sub" formatted="false">İstasyonun bölgesel yayınında kalır</string>
+    <string name="s_replace" formatted="false">Orijinal yerine MG4 Radio\'yu aç</string>
+    <string name="s_replace_ok" formatted="false">Etkin: bu radyodaki kontrol başarılı</string>
+    <string name="s_replace_unknown" formatted="false">Radyo sürümü henüz bilinmiyor: orijinal kalır</string>
+    <string name="s_replace_wait" formatted="false">Araç dururken otomatik kontrolden sonra başlar</string>
+    <string name="s_send_short" formatted="false">Gönder</string>
+    <string name="s_ta" formatted="false">Trafik duyuruları (TA)</string>
+    <string name="s_ta_sub" formatted="false">Trafik haberleri için yayını keser</string>
+    <string name="s_theme" formatted="false">Tema</string>
+    <string name="s_theme_sub" formatted="false">Otomatik: MG4 launcher gibi</string>
+    <string name="s_uninstall" formatted="false">MG4 Radio\'yi kaldır</string>
+    <string name="s_uninstall_btn" formatted="false">Kaldır</string>
+    <string name="s_uninstall_sub" formatted="false">Orijinal radyo uygulaması kalır ve hemen geri gelir</string>
+    <string name="s_up_to_date" formatted="false">Güncel sürüm</string>
+    <string name="s_verify" formatted="false">Kontrol</string>
+    <string name="s_verify_btn" formatted="false">Şimdi kontrol et</string>
+    <string name="s_verify_fail">Başarısız (3\'te %1$d): orijinal uygulama kalır</string>
+    <string name="s_verify_later" formatted="false">Ertelendi: araç P\'de durmalı ve radyo çalmalı</string>
+    <string name="s_verify_never" formatted="false">Henüz yapılmadı</string>
+    <string name="s_verify_ok" formatted="false">Bu radyo sürümünde başarılı</string>
+    <string name="s_verify_running" formatted="false">Sürüyor…</string>
+    <string name="s_version">MG4 Radio %1$s</string>
+    <string name="sec_logos" formatted="false">Logolar</string>
+    <string name="sec_logos_sub" formatted="false">Ülke paketleri</string>
+    <string name="sec_look" formatted="false">Görünüm ve dil</string>
+    <string name="sec_look_sub" formatted="false">Tema, dil</string>
+    <string name="sec_open" formatted="false">Açılış</string>
+    <string name="sec_open_sub" formatted="false">Orijinal radyo yerine</string>
+    <string name="sec_radio" formatted="false">Radyo</string>
+    <string name="sec_radio_sub" formatted="false">Listeler, RDS ve DAB</string>
+    <string name="sec_system" formatted="false">Sistem</string>
+    <string name="sec_system_sub" formatted="false">Güncellemeler, günlükler, kaldır</string>
+    <string name="set_title" formatted="false">Ayarlar</string>
+    <string name="u_apk_missing" formatted="false">APK GitHub\'da bulunamadı</string>
+    <string name="u_available">Mevcut: %1$s</string>
+    <string name="u_bad_file" formatted="false">indirilen dosya doğru değil</string>
+    <string name="u_bad_sign" formatted="false">farklı imza: yüklenmedi</string>
+    <string name="u_check_failed">Denetim başarısız: %1$s</string>
+    <string name="u_checking" formatted="false">Denetleniyor…</string>
+    <string name="u_download_pct">İndiriliyor %%%1$d</string>
+    <string name="u_downloading" formatted="false">İndiriliyor…</string>
+    <string name="u_failed">Başarısız: %1$s</string>
+    <string name="u_install_failed">Yükleme başarısız: %1$s</string>
+    <string name="u_installing">%1$s yükleniyor…</string>
+    <string name="u_latest">En son sürüm sende (%1$s)</string>
+    <string name="u_none" formatted="false">Yayımlanmış sürüm yok</string>
+    <string name="u_not_app" formatted="false">MG4 Radio değil</string>
+    <string name="u_q_data">Araç mobil veri bağlantısında: güncelleme %1$s MB ve aracın az MB\'ı var. Wi-Fi\'da kendiliğinden yüklenir.</string>
+    <string name="u_q_title">MG4 Radio %1$s hazır</string>
+    <string name="u_updated" formatted="false">Güncellendi</string>
+</resources>
