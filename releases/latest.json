@@ -1,7 +1,7 @@
 {
-  "version": "0.1.1",
-  "apk": "releases/MG4Radio-0.1.1.apk",
+  "version": "0.1.2",
+  "apk": "releases/MG4Radio-0.1.2.apk",
   "size": 194260,
-  "sha256": "c5f5ac45a7e2c1e91fb523af1cf42d272405ffb4ef2c73c8f50cbd84bef95624",
-  "notes": "Versione ALPHA, molto acerba. Aggiornamenti che funzionano, loghi non più scaricati due volte, segnale della stazione solo dove il servizio lo passa, log più corti, più protezioni per le radio vecchie, icona nuova."
+  "sha256": "92e812e9b322c4d0fb643d294662d51ef078597657f42eba4a9b708f6bef4f96",
+  "notes": "Versione ALPHA, molto acerba. La sostituzione funziona anche su SWI69 e SWI132: velocità letta come nel launcher, e con la marcia in P l'auto si considera ferma anche se la velocità non arriva."
 }

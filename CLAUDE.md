@@ -18,6 +18,8 @@
   nessuna chiamata nei primi 30 s dal collegamento, protezione del servizio fragile (3 morti in 60 s).
 - Crash del promemoria DAB (ProgramAlarm) nel buffer crash di logcat in questo avvio (`RadioVecchia`, READ_LOGS): niente
   comandi e niente verifica fino al prossimo avvio. La verifica parte solo con il servizio radio attivo da 60 s.
+- Auto ferma per la verifica (`Veicolo.stopped`): marcia P letta e velocità sotto 1 km/h; se la velocità non arriva
+  (SWI69/SWI132 senza CAR_SPEED) la P basta. CAR_SPEED e CAR_POWERTRAIN l'app se li concede da sola come il launcher.
 - Segnale: nessun servizio SWI68 studiato scrive `rssi` nel RadioBean; la tacca si mostra solo se arriva un valore
   diverso da 0, altrimenti «non disponibile».
 - Comandi solo da un tocco dell'utente o dalla `Verifica`; nessun comando in risposta ai cambi di altre app (niente

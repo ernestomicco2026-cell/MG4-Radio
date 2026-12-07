@@ -18,7 +18,7 @@ final class Controlli {
     static String[][] all(Context c) {
         Radio r = Radio.get(c);
         Radio.Stato s = r.state();
-        String[][] out = new String[16][];
+        String[][] out = new String[17][];
         int i = 0;
         out[i++] = new String[]{"radio.servizio", s.why == Radio.OK ? SI + " collegato" : s.why == Radio.OLD_WAIT
                 ? WAIT + " radio vecchia: attesa dei 30 s (" + s.waitS + " s)" : s.why == Radio.NOT_LINKED
@@ -58,6 +58,7 @@ final class Controlli {
                 && c.checkSelfPermission("android.permission.REORDER_TASKS") == PackageManager.PERMISSION_GRANTED;
         out[i++] = new String[]{"chiusura.x", tasks ? SI + " X in alto a destra, ritorno all'app di prima · " + Ritorno.last()
                 : NO + " mancano i permessi dei task: solo chiusura semplice"};
+        out[i++] = new String[]{"verifica.fermo", Veicolo.get(c).stopLine()};   // 0.1.2
         out[i] = new String[]{"veicolo", Veicolo.get(c).line()};
         return out;
     }
@@ -72,7 +73,7 @@ final class Controlli {
     static int[] score(Context c) {
         int ok = 0, tot = 0;
         for (String[] l : all(c)) {
-            if (l[1].startsWith(ND) || l[0].equals("veicolo")) continue;
+            if (l[1].startsWith(ND) || l[0].equals("veicolo") || l[0].equals("verifica.fermo")) continue;   // stato dell'auto, non funzioni
             tot++;
             if (l[1].startsWith(SI)) ok++;
         }

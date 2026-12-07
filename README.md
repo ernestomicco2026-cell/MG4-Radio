@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-<a href="releases/MG4Radio-0.1.1.apk"><img alt="Scarica / Download 0.1.1 ALPHA" src="https://img.shields.io/badge/Scarica%20%2F%20Download-0.1.1%20ALPHA-0B6BCB?style=for-the-badge&logo=android&logoColor=white"></a>
+<a href="releases/MG4Radio-0.1.2.apk"><img alt="Scarica / Download 0.1.2 ALPHA" src="https://img.shields.io/badge/Scarica%20%2F%20Download-0.1.2%20ALPHA-0B6BCB?style=for-the-badge&logo=android&logoColor=white"></a>
 <a href="https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT"><img alt="Sostieni il progetto con PayPal · Support the project with PayPal" src="https://img.shields.io/badge/Sostieni%20%2F%20Support-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white"></a>
 </p>
 
@@ -18,10 +18,10 @@
 </p>
 
 > [!WARNING]
-> **Versione ALPHA, molto acerba.** Provata finora su poche auto SWI68 (R40, R67, R69). Installala solo se sai come
+> **Versione ALPHA, molto acerba.** Provata finora su poche auto SWI68, SWI69 e SWI133. Installala solo se sai come
 > toglierla e se ti va di mandare i log.
 >
-> **ALPHA version, very early.** Tested so far on a few SWI68 cars (R40, R67, R69). Install it only if you know how to
+> **ALPHA version, very early.** Tested so far on a few SWI68, SWI69 and SWI133 cars. Install it only if you know how to
 > remove it and are happy to send logs.
 
 > ⚠️ **Compatibilità / Compatibility:** **un unico APK** per **SWI68 SAIC 1.0+** (anche DBI68), **SWI69 Color Radio**,
@@ -128,7 +128,7 @@ così anche il launcher MG4 sa che può aprirla.
 ### Installazione
 
 ```bash
-adb install -r -f MG4Radio-0.1.1.apk
+adb install -r -f MG4Radio-0.1.2.apk
 ```
 
 L'APK è firmato con la chiave di piattaforma, come le altre app MG4. Alla prima apertura MG4 Radio attiva da sola il suo
@@ -168,6 +168,10 @@ Anche solo **2 €** sono un aiuto prezioso per continuare a sviluppare e provar
 [![Offrimi un caffè con PayPal](https://img.shields.io/badge/Offrimi%20un%20caff%C3%A8-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT)
 
 ### Versioni
+
+#### 0.1.2 (ALPHA, molto acerba)
+- **La sostituzione funziona anche su SWI69 e SWI132**: la velocità ora si legge come nel launcher; se l'auto non la
+  dà, con la marcia in P l'auto si considera ferma e la verifica può partire.
 
 #### 0.1.1 (ALPHA, molto acerba)
 - **Aggiornamenti che funzionano**: il controllo trova di nuovo `latest.json` (prima rispondeva HTTP 404); prima di
@@ -255,7 +259,7 @@ knows it can open it.
 ### Installation
 
 ```bash
-adb install -r -f MG4Radio-0.1.1.apk
+adb install -r -f MG4Radio-0.1.2.apk
 ```
 
 The APK is signed with the platform key, like the other MG4 apps. On first opening MG4 Radio turns on its accessibility
@@ -295,6 +299,10 @@ Even just **€2** is a real help to keep developing and testing new versions in
 [![Buy me a coffee with PayPal](https://img.shields.io/badge/Buy%20me%20a%20coffee-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT)
 
 ### Changelog
+
+#### 0.1.2 (ALPHA, very early)
+- **Replacement works on SWI69 and SWI132 too**: the speed is now read as in the launcher; if the car does not provide it,
+  with the gear in P the car counts as stopped and the check can run.
 
 #### 0.1.1 (ALPHA, very early)
 - **Updates that work**: the check finds `latest.json` again (it answered HTTP 404 before); the SHA-256 is always
