@@ -31,7 +31,7 @@ final class RadioView extends View {
     static final int F_FAV = 0, F_FM = 1, F_DAB = 2;
 
     private static final int Z_BAND = 1, Z_PREV = 2, Z_PLAY = 3, Z_NEXT = 4, Z_STAR = 5, Z_FILTER = 6, Z_GEAR = 7, Z_CLOSE = 8,
-            Z_ROW = 9, Z_ROW_STAR = 10, Z_REFRESH = 11, Z_RETRY = 12, Z_ORIGINAL = 13, Z_LIST = 14,
+            Z_ROW = 9, Z_ROW_STAR = 10, Z_REFRESH = 11, Z_RETRY = 12, Z_ORIGINAL = 13, Z_LIST = 14, Z_STRIP = 15,
             Z_SEC = 20, Z_SET_CLOSE = 21, Z_SETTING = 22, Z_REPLACE = 23, Z_VERIFY = 24, Z_LOGOS = 25, Z_THEME = 26,
             Z_LANG = 27, Z_UPDATE = 28, Z_LOG = 29, Z_CHECKS = 30, Z_UNINSTALL = 31,
             Z_DLG_OK = 40, Z_DLG_CANCEL = 41, Z_BLOCK = 42;
@@ -68,7 +68,7 @@ final class RadioView extends View {
     private long bannerUntil;
     // tocchi
     private Zone down;
-    private float downX, downY, downScroll;
+    private float downX, downY, downScroll, downStrip;
     private boolean dragging;
     // aggiornamenti
     private String updText;
@@ -100,6 +100,7 @@ final class RadioView extends View {
 
     void onState(Radio.Stato s) {
         st = s;
+        if (s.why == Radio.OK) Ascolti.seen(ctx, s.current, s.playing);   // 0.1.3: per le più ascoltate
         if (settingsOpen && Radio.get(ctx).moving) {   // in marcia niente schermate complicate
             settingsOpen = false;
             showBanner(L.s(R.string.b_moving_settings));
@@ -203,9 +204,10 @@ final class RadioView extends View {
             notReady();
             return;
         }
-        // FM / DAB grandi, come il selettore del riquadro radio del launcher
+        // 0.1.3, grafica A: FM / DAB in alto, poi il "palco" (logo, nome, etichette, testo, comandi) e in basso la
+        // striscia dei preferiti (o delle più ascoltate).
         int band = band();
-        float pad = 6, bw = 170, bh = 78;
+        float pad = 6, bw = 130, bh = 60;
         ui.rect(56, 52, 56 + pad * 2 + bw * 2, 52 + bh + pad * 2, 20, ui.chip);
         String[] names = {"FM", "DAB"};
         int[] bands = {Stazione.FM, Stazione.DAB};
@@ -213,47 +215,189 @@ final class RadioView extends View {
             float bx = 56 + pad + i * bw;
             boolean on = bands[i] == band;
             if (on) ui.rect(bx, 52 + pad, bx + bw, 52 + pad + bh, 16, ui.text);
-            ui.textC(names[i], bx + bw / 2, 52 + pad + bh / 2 + 12, 32, on ? ui.panel : ui.sub, Ui.MED);
-            zones.add(new Zone(bx, 52, bx + bw, 52 + bh + pad * 2, Z_BAND, bands[i]));
+            ui.textC(names[i], bx + bw / 2, 52 + pad + bh / 2 + 10, 26, on ? ui.panel : ui.sub, Ui.MED);
+            zones.add(new Zone(bx, 46, bx + bw, 52 + bh + pad * 2 + 6, Z_BAND, bands[i]));
         }
         Stazione cur = st.current;
         Radio r = radio();
-        if (cur != null && r.signalSupported()) ui.signal(1140, 112, cur.signal, ui.text, ui.track);
+        if (cur != null && r.signalSupported()) ui.signal(940, 112, cur.signal, ui.text, ui.track);
 
+        float x = 292, maxW = 1188 - 200 - 24 - x;
         if (cur == null) {
-            ui.rect(56, 196, 306, 446, 50, ui.chip);
-            ui.icon("radio", 181, 321, 110, ui.sub);
-            ui.textFit(L.s(R.string.r_none_title), 346, 280, 44, 820, ui.text, Ui.MED);
-            ui.wrap(L.s(R.string.r_none_text), 346, 330, 24, 820, 34, ui.sub, Ui.REG);
+            ui.rect(56, 150, 256, 350, 40, ui.chip);
+            ui.icon("radio", 156, 250, 90, ui.sub);
+            ui.textFit(L.s(R.string.r_none_title), x, 206, 44, maxW, ui.text, Ui.MED);
+            ui.wrap(L.s(R.string.r_none_text), x, 262, 24, maxW, 34, ui.sub, Ui.REG);
         } else {
-            logoTile(cur, 56, 196, 250, true);
-            boolean cover = r.coverSupported() && cur.dab() && st.cover != null;
-            float maxW = cover ? 1000 - 346 - 24 : 1180 - 346;
-            ui.textFit(cur.detail() + (st.playing ? "" : " · " + L.s(R.string.r_paused)), 346, 232, 22, maxW, ui.sub, Ui.MED);
-            ui.textFit(cur.label(), 346, 300, 60, maxW, ui.text, Ui.MED);
-            if (!cur.text.isEmpty()) ui.wrap(cur.text, 346, 352, 24, maxW, 34, ui.sub, Ui.REG);
-            if (cover) ui.bitmapRound(st.cover, 1010, 140, 180, 180, 22);
+            logoTile(cur, 56, 150, 200, true);
+            ui.textFit(cur.label(), x, 206, 64, maxW, ui.text, Ui.BOLD);
+            chips(cur, x, 234, 1188 - x);
+            if (!cur.text.isEmpty()) {
+                ui.c.save();
+                ui.c.clipRect(x, 286, 1190, 370);
+                ui.wrap(cur.text, x, 316, 24, 1188 - x, 34, ui.text, Ui.MED);
+                ui.c.restore();
+            }
+            corner(cur, r);
         }
 
-        // comandi tondi: precedente, play/pausa, successiva, preferito
-        float cx = 430, cy = 590, big = 78, small = 58, gap = 34;
-        ui.circle(cx, cy, big, ui.text);
-        ui.icon(st.playing ? "pause" : "play", cx, cy, 44, ui.panel);
-        zones.add(new Zone(cx - big, cy - big, cx + big, cy + big, Z_PLAY, 0));
-        float px = cx - (big + gap + small), nx = cx + (big + gap + small);
-        ui.circle(px, cy, small, ui.chip);
-        ui.icon("prev", px, cy, 30, ui.text);
-        zones.add(new Zone(px - small, cy - small, px + small, cy + small, Z_PREV, 0));
-        ui.circle(nx, cy, small, ui.chip);
-        ui.icon("next", nx, cy, 30, ui.text);
-        zones.add(new Zone(nx - small, cy - small, nx + small, cy + small, Z_NEXT, 0));
+        // comandi tondi in fila: preferito, precedente, play/pausa, successiva, aggiorna elenco
+        float cy = 428, small = 48, big = 66;
+        float sx = x + small, px = sx + 120, cx = px + 132, nx = cx + 132, ax = nx + 132;
         if (cur != null) {
-            float sx = cx + big + gap + small * 3 + gap;
             boolean fav = r.isFavorite(cur);
             ui.circle(sx, cy, small, ui.chip);
-            ui.icon(fav ? "starf" : "star", sx, cy, 34, fav ? ui.warm : ui.text);
+            ui.icon(fav ? "starf" : "star", sx, cy, 32, fav ? ui.warm : ui.text);
             zones.add(new Zone(sx - small, cy - small, sx + small, cy + small, Z_STAR, 0));
         }
+        ui.circle(px, cy, small, ui.chip);
+        ui.icon("prev", px, cy, 28, ui.text);
+        zones.add(new Zone(px - small, cy - small, px + small, cy + small, Z_PREV, 0));
+        ui.circle(cx, cy, big, ui.text);
+        ui.icon(st.playing ? "pause" : "play", cx, cy, 40, ui.panel);
+        zones.add(new Zone(cx - big, cy - big, cx + big, cy + big, Z_PLAY, 0));
+        ui.circle(nx, cy, small, ui.chip);
+        ui.icon("next", nx, cy, 28, ui.text);
+        zones.add(new Zone(nx - small, cy - small, nx + small, cy + small, Z_NEXT, 0));
+        ui.circle(ax, cy, small, ui.chip);
+        ui.icon("refresh", ax, cy, 30, st.scanning ? ui.sub : ui.text);
+        if (!st.scanning) zones.add(new Zone(ax - small, cy - small, ax + small, cy + small, Z_REFRESH, 1));
+
+        ui.line(56, 511, 1188, ui.track);
+        if (notSource()) notSourceBox();
+        else strip(cur);
+    }
+
+    /** Etichette sotto il nome: banda e canale/frequenza, multiplex DAB, genere (se la stazione lo manda), pausa. */
+    private void chips(Stazione cur, float x, float y, float maxW) {
+        List<String> l = new ArrayList<>();
+        if (cur.dab()) {
+            String ch = cur.channelName();
+            l.add("DAB+" + (ch.isEmpty() ? "" : " " + ch));
+            if (!cur.ensemble.isEmpty()) l.add(cur.ensemble);
+        } else {
+            l.add("FM " + cur.freq() + " MHz");
+        }
+        int g = cur.genre();
+        if (g != Stazione.G_NONE) l.add(genreName(g));
+        if (!st.playing) l.add(L.s(R.string.r_paused));
+        float end = x + maxW;
+        for (int i = 0; i < l.size(); i++) {
+            String t = l.get(i);
+            float w = ui.width(t, 20, Ui.MED) + 32;
+            if (x + w > end) break;
+            boolean soft = i > 0 && (i == l.size() - 1 && !st.playing || g != Stazione.G_NONE && t.equals(genreName(g)));
+            ui.rect(x, y, x + w, y + 40, 12, ui.chip);
+            ui.text(t, x + 16, y + 27, 20, soft ? ui.sub : ui.text, Ui.MED);
+            x += w + 10;
+        }
+    }
+
+    private static String genreName(int g) {
+        int[] ids = {R.string.gen_0, R.string.gen_1, R.string.gen_2, R.string.gen_3, R.string.gen_4, R.string.gen_5,
+                R.string.gen_6, R.string.gen_7, R.string.gen_8};
+        return g >= 0 && g < ids.length ? L.s(ids[g]) : "";
+    }
+
+    /**
+     * Riquadro in alto a destra: l'immagine DAB se c'è; altrimenti un'icona del genere della stazione (notizie, sport,
+     * musica...) con il nome del genere; se la stazione non manda il genere, l'icona radio con frequenza o canale.
+     */
+    private void corner(Stazione cur, Radio r) {
+        float l = 1000, t = 52, n = 188;
+        if (r.coverSupported() && cur.dab() && st.cover != null) {
+            ui.bitmapRound(st.cover, l, t, n, n, 22);
+            return;
+        }
+        int g = cur.genre();
+        ui.rect(l, t, l + n, t + n, 22, ui.chip);
+        ui.icon(Stazione.genreIcon(g), l + n / 2, t + 78, 76, g == Stazione.G_NONE ? ui.sub : ui.text);
+        String lab = g != Stazione.G_NONE ? genreName(g) : cur.dab() ? ("DAB+ " + cur.channelName()).trim() : cur.freq() + " MHz";
+        ui.c.save();
+        ui.c.clipRect(l + 8, t, l + n - 8, t + n);
+        ui.textC(lab, l + n / 2, t + 158, 20, ui.sub, Ui.MED);
+        ui.c.restore();
+    }
+
+    // ---- 0.1.3: striscia in basso ----------------------------------------------------------------------------------
+
+    private static final float SL = 40, SR = 1204, STEP = 143;
+    private final List<Stazione> strip = new ArrayList<>();
+    private float stripScroll;
+    private boolean stripRecent;
+
+    private void strip(Stazione cur) {
+        strip.clear();
+        stripRecent = st.favorites.isEmpty();
+        strip.addAll(stripRecent ? Ascolti.top(ctx, 12) : st.favorites);
+        String head = stripRecent ? L.s(R.string.st_recent) : L.s(R.string.l_fav);
+        ui.text(head.toUpperCase(L.locale()), 56, 541, 18, ui.sub, Ui.MED);
+        if (strip.isEmpty()) {
+            ui.text(L.s(R.string.st_empty), 56, 612, 22, ui.sub, Ui.REG);
+            return;
+        }
+        float max = Math.max(0, strip.size() * STEP - (SR - SL - 16));
+        stripScroll = Math.max(0, Math.min(max, stripScroll));
+        if (max > 0) ui.textR(L.s(R.string.st_more) + " ›", 1188, 541, 18, ui.sub, Ui.REG);
+        zones.add(new Zone(SL, 548, SR, 690, Z_STRIP, -1));
+        ui.c.save();
+        ui.c.clipRect(SL, 544, SR, 690);
+        for (int i = 0; i < strip.size(); i++) {
+            float bx = 56 + i * STEP - stripScroll;
+            if (bx + STEP < SL || bx > SR) continue;
+            Stazione s = strip.get(i);
+            float tx = bx + 16, n = 90;
+            boolean on = cur != null && s.same(cur);
+            if (on) {
+                ui.rect(tx - 5, 552 - 5, tx + n + 5, 552 + n + 5, n * .2f + 5, ui.text);
+                ui.rect(tx - 2, 552 - 2, tx + n + 2, 552 + n + 2, n * .2f + 2, ui.panel);
+            }
+            logoTile(s, tx, 552, n, false);
+            ui.textC(cut(s.label(), 17, STEP - 14), bx + 16 + n / 2, 670, 17, ui.text, Ui.MED);
+            zones.add(new Zone(Math.max(SL, bx), 548, Math.min(SR, bx + STEP), 690, Z_STRIP, i));
+        }
+        ui.c.restore();
+    }
+
+    /** Testo accorciato con "…" finché non entra nella larghezza. */
+    private String cut(String t, float size, float maxW) {
+        if (ui.width(t, size, Ui.MED) <= maxW) return t;
+        String s = t;
+        while (s.length() > 1 && ui.width(s + "…", size, Ui.MED) > maxW) s = s.substring(0, s.length() - 1);
+        return s.trim() + "…";
+    }
+
+    // ---- 0.1.3: radio che rifiuta i comandi (Result::NOT_INITIALIZED) ----------------------------------------------
+
+    private static final long NS_SHOW_MS = 45_000, NS_PAUSE_MS = 4_000;
+    private long nsAt;
+    private boolean nsLogged;
+
+    private boolean notSource() {
+        return nsAt != 0 && SystemClock.uptimeMillis() - nsAt < NS_SHOW_MS;
+    }
+
+    /** Pausa sui comandi subito dopo un rifiuto, per non accumulare tocchi a vuoto. */
+    private boolean pausedByRefusal() {
+        if (nsAt != 0 && SystemClock.uptimeMillis() - nsAt < NS_PAUSE_MS) {
+            showBanner(L.s(R.string.b_wait_radio));
+            return true;
+        }
+        return false;
+    }
+
+    static boolean refusedNotSource(String err) {
+        return err != null && err.contains("NOT_INITIALIZED");
+    }
+
+    private void notSourceBox() {
+        ui.rect(56, 532, 1188, 680, 20, ui.chip);
+        ui.icon("info", 108, 584, 40, ui.text);
+        ui.textFit(L.s(R.string.ns_title), 152, 596, 28, 640, ui.text, Ui.MED);
+        ui.wrap(L.s(R.string.ns_text), 152, 636, 20, 640, 28, ui.sub, Ui.REG);
+        boolean has = Guardiano.hasOriginal(ctx);
+        ui.button(L.s(R.string.r_original), 832, 566, 320, 80, true, has);
+        if (has) zones.add(new Zone(832, 566, 1152, 646, Z_ORIGINAL, 0));
     }
 
     /** Radio non pronta: perché, Riprova e Radio originale (bozza B2 "non disponibile"). */
@@ -339,15 +483,7 @@ final class RadioView extends View {
         else if (filter == F_FAV) head = L.s(R.string.l_fav).toUpperCase(L.locale()) + " · " + rows.size();
         else head = L.f(filter == F_FM ? R.string.l_fm : R.string.l_dab, rows.size()).toUpperCase(L.locale());
         ui.textFit(head, 1276, 158, 20, 400, ui.sub, Ui.MED);
-        if (ok && filter != F_FAV) {
-            boolean busy = st.scanning;
-            String lab = L.s(busy ? R.string.l_searching : R.string.l_refresh);
-            float w = ui.width(lab, 20, Ui.MED) + 70;
-            ui.rect(1864 - w, 128, 1864, 172, 14, ui.chip);
-            ui.icon("refresh", 1864 - w + 26, 150, 22, busy ? ui.sub : ui.text);
-            ui.text(lab, 1864 - w + 48, 157, 20, busy ? ui.sub : ui.text, Ui.MED);
-            if (!busy) zones.add(new Zone(1864 - w - 8, 120, 1872, 176, Z_REFRESH, 0));
-        }
+        if (ok && st.scanning) ui.textR(L.s(R.string.l_searching), 1864, 158, 20, ui.sub, Ui.MED);   // 0.1.3: Aggiorna è fra i comandi
         if (rows.isEmpty()) {
             int msg = !ok ? R.string.l_empty_wait : filter == F_FAV ? R.string.l_empty_fav : R.string.l_empty_list;
             ui.wrap(L.s(msg), 1284, 240, 24, 570, 34, ui.sub, Ui.REG);
@@ -606,7 +742,18 @@ final class RadioView extends View {
 
     /** Esito di un comando: messaggio solo se non è riuscito. */
     private void result(String err) {
-        if (err != null) showBanner(L.s(R.string.b_failed));
+        if (refusedNotSource(err)) {   // 0.1.3: la radio non è la sorgente attiva o il DAB non è pronto
+            nsAt = SystemClock.uptimeMillis();
+            if (!nsLogged) {
+                nsLogged = true;
+                Store.event(ctx, "radio.sorgente: comandi rifiutati (NOT_INITIALIZED), mostrato l'avviso con la radio originale");
+            }
+            postDelayed(this::invalidate, NS_SHOW_MS + 100);
+        } else if (err != null) {
+            showBanner(L.s(R.string.b_failed));
+        } else {
+            nsAt = 0;
+        }
         invalidate();
     }
 
@@ -621,10 +768,17 @@ final class RadioView extends View {
                 downX = x;
                 downY = y;
                 downScroll = scroll;
+                downStrip = stripScroll;
                 dragging = false;
                 return true;
             case MotionEvent.ACTION_MOVE:
-                if (down != null && (down.id == Z_ROW || down.id == Z_ROW_STAR || down.id == Z_LIST)) {
+                if (down != null && down.id == Z_STRIP) {   // 0.1.3: striscia in basso, scorre in orizzontale
+                    if (!dragging && Math.abs(x - downX) > 18) dragging = true;
+                    if (dragging) {
+                        stripScroll = downStrip - (x - downX);
+                        invalidate();
+                    }
+                } else if (down != null && (down.id == Z_ROW || down.id == Z_ROW_STAR || down.id == Z_LIST)) {
                     if (!dragging && Math.abs(y - downY) > 18) dragging = true;
                     if (dragging) {
                         scroll = downScroll - (y - downY);
@@ -658,7 +812,7 @@ final class RadioView extends View {
         Radio r = radio();
         switch (z.id) {
             case Z_BAND:
-                if (!ready()) break;
+                if (!ready() || pausedByRefusal()) break;
                 if (z.arg != band() || st.current == null) r.band(z.arg, this::result);
                 filter = z.arg == Stazione.DAB ? F_DAB : F_FM;
                 Store.setListFilter(ctx, filter);
@@ -667,10 +821,10 @@ final class RadioView extends View {
                 break;
             case Z_PREV:
             case Z_NEXT:
-                if (ready()) r.step(z.id == Z_NEXT, this::result);
+                if (ready() && !pausedByRefusal()) r.step(z.id == Z_NEXT, this::result);
                 break;
             case Z_PLAY:
-                if (ready()) {
+                if (ready() && !pausedByRefusal()) {
                     r.playPause(this::result);
                     invalidate();
                 }
@@ -690,16 +844,29 @@ final class RadioView extends View {
                     showBanner(L.s(R.string.b_not_ready));
                     break;
                 }
+                if (pausedByRefusal()) break;
                 Stazione s = rows.get(z.arg);
                 if (st.current != null && s.same(st.current)) {
                     if (!st.playing) r.playPause(this::result);
                 } else r.tune(s, this::result);
                 break;
+            case Z_STRIP: {
+                if (z.arg < 0 || z.arg >= strip.size() || !ready() || pausedByRefusal()) break;
+                Stazione s2 = strip.get(z.arg);
+                if (st.current != null && s2.same(st.current)) {
+                    if (!st.playing) r.playPause(this::result);
+                } else r.tune(s2, this::result);
+                break;
+            }
             case Z_ROW_STAR:
                 if (ready() && z.arg >= 0 && z.arg < rows.size()) favorite(rows.get(z.arg));
                 break;
             case Z_REFRESH: {
-                int band = filter == F_DAB ? Stazione.DAB : Stazione.FM;
+                if (!ready() || pausedByRefusal()) break;
+                int band = band();   // 0.1.3: il pulsante tondo aggiorna l'elenco della banda in onda
+                filter = band == Stazione.DAB ? F_DAB : F_FM;
+                Store.setListFilter(ctx, filter);
+                scroll = 0;
                 if (r.refreshStopsMusic(band)) confirm(L.s(R.string.q_scan), L.s(R.string.q_scan_text), () -> r.refreshList(band, this::result));
                 else {
                     r.refreshList(band, this::result);

@@ -199,6 +199,15 @@ abstract class Radio {
         if (l != null) main.post(l::changed);
     }
 
+    /**
+     * 0.1.3: stato per i log. Prima della prima apertura della schermata il servizio non si collega apposta (letture solo
+     * a schermata aperta): nel log giornaliero si scrive così, invece di un "non collegato" che sembra un errore.
+     */
+    static String whyLog(Stato s) {
+        if (s.why == NOT_LINKED && s.at == 0) return "schermata non ancora aperta in questa accensione (normale: si collega all'apertura)";
+        return whyText(s.why);
+    }
+
     /** Schermata aperta (le letture automatiche e quelle chieste dagli eventi del servizio girano solo così). */
     boolean visible() {
         return visible;

@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-<a href="releases/MG4Radio-0.1.2.apk"><img alt="Scarica / Download 0.1.2 ALPHA" src="https://img.shields.io/badge/Scarica%20%2F%20Download-0.1.2%20ALPHA-0B6BCB?style=for-the-badge&logo=android&logoColor=white"></a>
+<a href="releases/MG4Radio-0.1.3.apk"><img alt="Scarica / Download 0.1.3 ALPHA" src="https://img.shields.io/badge/Scarica%20%2F%20Download-0.1.3%20ALPHA-0B6BCB?style=for-the-badge&logo=android&logoColor=white"></a>
 <a href="https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT"><img alt="Sostieni il progetto con PayPal · Support the project with PayPal" src="https://img.shields.io/badge/Sostieni%20%2F%20Support-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white"></a>
 </p>
 
@@ -128,7 +128,7 @@ così anche il launcher MG4 sa che può aprirla.
 ### Installazione
 
 ```bash
-adb install -r -f MG4Radio-0.1.2.apk
+adb install -r -f MG4Radio-0.1.3.apk
 ```
 
 L'APK è firmato con la chiave di piattaforma, come le altre app MG4. Alla prima apertura MG4 Radio attiva da sola il suo
@@ -168,6 +168,16 @@ Anche solo **2 €** sono un aiuto prezioso per continuare a sviluppare e provar
 [![Offrimi un caffè con PayPal](https://img.shields.io/badge/Offrimi%20un%20caff%C3%A8-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT)
 
 ### Versioni
+
+#### 0.1.3 (ALPHA, molto acerba)
+- **Grafica nuova, più piena**: nome della stazione più grande con le etichette sotto (canale o frequenza, multiplex,
+  genere); in alto a destra l'immagine DAB oppure un'icona del genere della stazione (notizie, sport, musica...), se la
+  stazione lo trasmette; in basso una striscia con i preferiti da toccare e scorrere.
+- **Più ascoltate**: senza preferiti, la striscia mostra le stazioni che ascolti di più.
+- **Aggiorna elenco** fra i comandi tondi (su SWI69 e SWI132 chiede prima conferma, perché la ricerca FM ferma la musica).
+- **Radio che rifiuta i comandi**: se in onda c'è un'altra sorgente o la radio non è pronta, compare un avviso con il
+  pulsante per aprire la radio originale, invece di tanti «comando non eseguito».
+- Log giornaliero più chiaro quando la schermata non è stata ancora aperta in quell'accensione.
 
 #### 0.1.2 (ALPHA, molto acerba)
 - **La sostituzione funziona anche su SWI69 e SWI132**: la velocità ora si legge come nel launcher; se l'auto non la
@@ -259,7 +269,7 @@ knows it can open it.
 ### Installation
 
 ```bash
-adb install -r -f MG4Radio-0.1.2.apk
+adb install -r -f MG4Radio-0.1.3.apk
 ```
 
 The APK is signed with the platform key, like the other MG4 apps. On first opening MG4 Radio turns on its accessibility
@@ -299,6 +309,16 @@ Even just **€2** is a real help to keep developing and testing new versions in
 [![Buy me a coffee with PayPal](https://img.shields.io/badge/Buy%20me%20a%20coffee-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT)
 
 ### Changelog
+
+#### 0.1.3 (ALPHA, very early)
+- **New, fuller layout**: bigger station name with labels below (channel or frequency, multiplex, genre); top right the
+  DAB image or an icon for the station's genre (news, sport, music...), when the station sends it; at the bottom a strip
+  of favourites to tap and scroll.
+- **Most played**: with no favourites, the strip shows the stations you listen to most.
+- **Refresh list** among the round controls (on SWI69 and SWI132 it asks first, because the FM scan stops the music).
+- **Radio refusing commands**: when another source is playing or the radio is not ready, a notice appears with a button
+  to open the original radio, instead of many «command not carried out».
+- Clearer daily log when the screen has not been opened yet since the car was switched on.
 
 #### 0.1.2 (ALPHA, very early)
 - **Replacement works on SWI69 and SWI132 too**: the speed is now read as in the launcher; if the car does not provide it,

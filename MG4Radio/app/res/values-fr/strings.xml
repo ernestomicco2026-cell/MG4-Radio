@@ -1,6 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- generato da i18n.py: non modificare a mano -->
 <resources>
+    <string name="gen_0" formatted="false">Infos</string>
+    <string name="gen_1" formatted="false">Sport</string>
+    <string name="gen_2" formatted="false">Parole et culture</string>
+    <string name="gen_3" formatted="false">Pop</string>
+    <string name="gen_4" formatted="false">Rock</string>
+    <string name="gen_5" formatted="false">Classique</string>
+    <string name="gen_6" formatted="false">Jazz</string>
+    <string name="gen_7" formatted="false">Musique</string>
+    <string name="gen_8" formatted="false">Trafic et météo</string>
+    <string name="st_recent" formatted="false">Les plus écoutées</string>
+    <string name="st_empty" formatted="false">Vos favoris et les stations les plus écoutées apparaîtront ici</string>
+    <string name="st_more" formatted="false">faites défiler</string>
+    <string name="ns_title" formatted="false">La radio n\'est pas la source active</string>
+    <string name="ns_text" formatted="false">Une autre source joue ou la radio n\'est pas prête. Ouvrez-la depuis l\'appli d\'origine, puis revenez ici.</string>
+    <string name="b_wait_radio" formatted="false">En attente de la radio : réessayez dans quelques secondes</string>
     <string name="a11y_desc" formatted="false">Ouvre MG4 Radio quand l\'appli radio d\'origine s\'ouvre, seulement après une vérification réussie. Lit seulement l\'appli au premier plan.</string>
     <string name="app_name" formatted="false">MG4 Radio</string>
     <string name="b_failed" formatted="false">La radio n\'a pas exécuté la commande</string>
@@ -36,7 +51,6 @@
     <string name="l_fav" formatted="false">Favoris</string>
     <string name="l_fav_waiting" formatted="false">EN ATTENTE DE LA RADIO</string>
     <string name="l_fm">Stations FM · %1$d</string>
-    <string name="l_refresh" formatted="false">Actualiser</string>
     <string name="l_searching" formatted="false">Recherche…</string>
     <string name="lg_q_data">Avec la connexion de données de la voiture : le pack fait %1$s Mo et la voiture a peu de Mo. En Wi-Fi il se télécharge seul.</string>
     <string name="lg_q_title">Télécharger les logos des stations (%1$s) ?</string>

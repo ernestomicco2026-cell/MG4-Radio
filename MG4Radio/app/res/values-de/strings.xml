@@ -1,6 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- generato da i18n.py: non modificare a mano -->
 <resources>
+    <string name="gen_0" formatted="false">Nachrichten</string>
+    <string name="gen_1" formatted="false">Sport</string>
+    <string name="gen_2" formatted="false">Wort und Kultur</string>
+    <string name="gen_3" formatted="false">Pop</string>
+    <string name="gen_4" formatted="false">Rock</string>
+    <string name="gen_5" formatted="false">Klassik</string>
+    <string name="gen_6" formatted="false">Jazz</string>
+    <string name="gen_7" formatted="false">Musik</string>
+    <string name="gen_8" formatted="false">Verkehr und Wetter</string>
+    <string name="st_recent" formatted="false">Meistgehört</string>
+    <string name="st_empty" formatted="false">Hier erscheinen deine Favoriten und meistgehörten Sender</string>
+    <string name="st_more" formatted="false">wischen</string>
+    <string name="ns_title" formatted="false">Das Radio ist nicht die aktive Quelle</string>
+    <string name="ns_text" formatted="false">Eine andere Quelle spielt oder das Radio ist noch nicht bereit. Öffne es in der Original-App und komm dann zurück.</string>
+    <string name="b_wait_radio" formatted="false">Warte auf das Radio: in ein paar Sekunden erneut versuchen</string>
     <string name="a11y_desc" formatted="false">Öffnet MG4 Radio, wenn die Original-Radio-App geöffnet wird, erst nach erfolgreicher Prüfung. Liest nur, welche App im Vordergrund ist.</string>
     <string name="app_name" formatted="false">MG4 Radio</string>
     <string name="b_failed" formatted="false">Das Radio hat den Befehl nicht ausgeführt</string>
@@ -36,7 +51,6 @@
     <string name="l_fav" formatted="false">Favoriten</string>
     <string name="l_fav_waiting" formatted="false">WARTE AUF DAS RADIO</string>
     <string name="l_fm">FM-Sender · %1$d</string>
-    <string name="l_refresh" formatted="false">Aktualisieren</string>
     <string name="l_searching" formatted="false">Suche…</string>
     <string name="lg_q_data">Über die Datenverbindung des Autos: Das Paket hat %1$s MB und das Auto hat wenig Datenvolumen. Im WLAN lädt es sich selbst.</string>
     <string name="lg_q_title">Senderlogos herunterladen (%1$s)?</string>

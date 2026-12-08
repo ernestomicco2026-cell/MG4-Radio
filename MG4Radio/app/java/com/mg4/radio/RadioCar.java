@@ -199,7 +199,7 @@ final class RadioCar extends Radio {
             s.current = f;
             Condivisa.rememberFm(ctx, f);
         }
-        lastRead = s.current == null ? "nessuna stazione" : "ok " + s.current.logText() + (s.playing ? " · in onda" : "");
+        lastRead = s.current == null ? "nessuna stazione" : "ok " + s.current.logText() + " · pty " + s.current.pty + (s.playing ? " · in onda" : "");
         if (scanning && SystemClock.uptimeMillis() > scanUntil) scanning = false;
         s.scanning = scanning;
         s.favorites = Condivisa.favorites(ctx);
@@ -438,7 +438,7 @@ final class RadioCar extends Radio {
         Stato s = last;
         return "radio: SWI69/SWI132 · app " + appVersion() + " · " + table() + '\n'
                 + "radio: collegamento " + link.state() + (link.fragile() ? " (fragile)" : "") + " · sessione "
-                + (controller != null ? "collegata" : "no") + " · stato " + whyText(s.why) + " · ultima lettura " + lastRead
+                + (controller != null ? "collegata" : "no") + " · stato " + whyLog(s) + " · ultima lettura " + lastRead
                 + " · preferiti " + s.favorites.size() + " · elenco FM " + s.fm.size() + " · DAB " + s.dab.size()
                 + " · callback " + (callbacks ? "sì" : "no") + " · ultimo comando " + lastCommand + '\n';
     }

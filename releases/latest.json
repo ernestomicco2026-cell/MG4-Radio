@@ -1,7 +1,7 @@
 {
-  "version": "0.1.2",
-  "apk": "releases/MG4Radio-0.1.2.apk",
-  "size": 194260,
-  "sha256": "92e812e9b322c4d0fb643d294662d51ef078597657f42eba4a9b708f6bef4f96",
-  "notes": "Versione ALPHA, molto acerba. La sostituzione funziona anche su SWI69 e SWI132: velocità letta come nel launcher, e con la marcia in P l'auto si considera ferma anche se la velocità non arriva."
+  "version": "0.1.3",
+  "apk": "releases/MG4Radio-0.1.3.apk",
+  "size": 206898,
+  "sha256": "2fee605c1f006b2d34ea11d7c6a55cb37aed06c40b7dc3a6949a1c608168e84a",
+  "notes": "Versione ALPHA, molto acerba. Grafica nuova più piena: etichette sotto il nome, immagine DAB o icona del genere in alto a destra, striscia dei preferiti (o delle più ascoltate) in basso, Aggiorna fra i comandi. Avviso con la radio originale quando la radio rifiuta i comandi. Log giornaliero più chiaro."
 }

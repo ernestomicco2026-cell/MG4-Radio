@@ -1,0 +1,921 @@
+{
+  "app": "com.mg4.radio",
+  "versione": "0.1.3",
+  "modelli": [
+    "SWI68",
+    "SWI69",
+    "SWI132",
+    "SWI133"
+  ],
+  "titolo": "MG4 Radio 0.1.3 (ALPHA): grafica A (striscia dei preferiti o delle più ascoltate, genere della stazione, Aggiorna fra i comandi), avviso quando la radio rifiuta i comandi, log giornaliero più chiaro; più le prove della 0.1.2",
+  "note": "Versione ALPHA, molto acerba. Schermata disegnata su canvas: i tocchi sono per coordinate relative (0-1) sullo schermo 1920x720, i controlli si fanno sulle righe di log. Coordinate 0.1.3 (grafica A): X di chiusura (0.9604, 0.1056); ingranaggio (0.9167, 0.1056); stella (0.1771, 0.5944); stazione precedente (0.2396, 0.5944); play/pausa (0.3083, 0.5944); successiva (0.3771, 0.5944); Aggiorna elenco (0.4458, 0.5944); primo riquadro della striscia in basso (0.0609, 0.8292); nelle impostazioni (invariate): sezione Apertura (0.125, 0.4875), sezione Sistema (0.125, 0.754), «Verifica ora» in Apertura (0.905, 0.425), «Esegui e invia» in Sistema (0.900, 0.633), «Controlla» (0.908, 0.2917), «Invia» (0.908, 0.425). Ogni prova lascia la radio com'era: dopo «successiva» si torna indietro, la stella si tocca due volte. Mai «Aggiorna elenco» né ricerca FM su SWI69/SWI132 (interrompe la musica).",
+  "prove": [
+    {
+      "id": "grafica-a",
+      "titolo": "Grafica A: palco, etichette, genere in alto a destra, striscia in basso",
+      "passi": [
+        {
+          "apri": {
+            "app": "com.mg4.radio",
+            "azione": "com.mg4.radio.APRI"
+          }
+        },
+        {
+          "attendi_fino": {
+            "app_davanti": "com.mg4.radio"
+          },
+          "max_s": 10
+        },
+        {
+          "attendi_s": 4
+        },
+        {
+          "screenshot": "grafica-a"
+        },
+        {
+          "chiedi": {
+            "it": "Guarda la schermata: in alto a destra l'immagine DAB o un'icona del genere; sotto il nome le etichette; in basso la striscia dei preferiti (o «Più ascoltate»). Tutto leggibile e niente sovrapposto? Poi premi Fatto.",
+            "en": "Look at the screen: top right the DAB image or a genre icon; labels under the name; at the bottom the favourites strip (or «Most played»). Everything readable and nothing overlapping? Then press Done.",
+            "es": "Mira la pantalla: arriba a la derecha la imagen DAB o un icono del género; etiquetas bajo el nombre; abajo la tira de favoritas (o «Más escuchadas»). ¿Todo legible y nada superpuesto? Luego pulsa Hecho.",
+            "de": "Sieh dir den Bildschirm an: oben rechts das DAB-Bild oder ein Genre-Symbol; Etiketten unter dem Namen; unten die Favoritenleiste (oder «Meistgehört»). Alles lesbar, nichts überlappt? Dann Fertig drücken.",
+            "pt": "Olha para o ecrã: em cima à direita a imagem DAB ou um ícone do género; etiquetas por baixo do nome; em baixo a faixa das favoritas (ou «Mais ouvidas»). Tudo legível e nada sobreposto? Depois prime Feito.",
+            "fr": "Regarde l'écran : en haut à droite l'image DAB ou une icône du genre ; des étiquettes sous le nom ; en bas la bande des favoris (ou «Les plus écoutées»). Tout lisible, rien ne se chevauche ? Puis appuie sur Terminé.",
+            "tr": "Ekrana bak: sağ üstte DAB görseli ya da tür simgesi; adın altında etiketler; altta favori şeridi (ya da «En çok dinlenenler»). Her şey okunuyor ve üst üste binen yok mu? Sonra Tamam'a bas.",
+            "pl": "Spójrz na ekran: w prawym górnym rogu obraz DAB albo ikona gatunku; pod nazwą etykiety; na dole pasek ulubionych (albo «Najczęściej słuchane»). Wszystko czytelne i nic na siebie nie nachodzi? Potem naciśnij Gotowe."
+          }
+        },
+        {
+          "manda_log": "a-mano"
+        },
+        {
+          "verifica_log": {
+            "chiave": "ultima lettura",
+            "contiene": "pty"
+          }
+        }
+      ]
+    },
+    {
+      "id": "striscia",
+      "titolo": "Striscia in basso: un tocco sul primo riquadro sintonizza quella stazione",
+      "passi": [
+        {
+          "apri": {
+            "app": "com.mg4.radio",
+            "azione": "com.mg4.radio.APRI"
+          }
+        },
+        {
+          "attendi_fino": {
+            "app_davanti": "com.mg4.radio"
+          },
+          "max_s": 10
+        },
+        {
+          "attendi_s": 4
+        },
+        {
+          "screenshot": "striscia-prima"
+        },
+        {
+          "tocca": {
+            "xy": [
+              0.0609,
+              0.8292
+            ]
+          }
+        },
+        {
+          "attendi_s": 4
+        },
+        {
+          "screenshot": "striscia-dopo"
+        },
+        {
+          "verifica_log": {
+            "chiave": "comando sintonia",
+            "contiene": "ok"
+          }
+        },
+        {
+          "chiedi": {
+            "it": "Se la radio ha cambiato stazione, rimetti quella di prima dall'elenco a destra. Poi premi Fatto.",
+            "en": "If the radio changed station, put the previous one back from the list on the right. Then press Done.",
+            "es": "Si la radio cambió de emisora, vuelve a poner la anterior desde la lista de la derecha. Luego pulsa Hecho.",
+            "de": "Wenn das Radio den Sender gewechselt hat, stelle den vorherigen über die Liste rechts wieder ein. Dann Fertig drücken.",
+            "pt": "Se o rádio mudou de estação, volta a pôr a anterior na lista à direita. Depois prime Feito.",
+            "fr": "Si la radio a changé de station, remets la précédente depuis la liste à droite. Puis appuie sur Terminé.",
+            "tr": "Radyo istasyon değiştirdiyse, sağdaki listeden öncekini geri aç. Sonra Tamam'a bas.",
+            "pl": "Jeśli radio zmieniło stację, przywróć poprzednią z listy po prawej. Potem naciśnij Gotowe."
+          }
+        }
+      ]
+    },
+    {
+      "id": "radio-non-sorgente",
+      "titolo": "Con un'altra sorgente in onda: avviso «La radio non è la sorgente attiva» e pulsante Radio originale, niente raffica di comandi",
+      "passi": [
+        {
+          "chiedi": {
+            "it": "Metti in onda un'altra sorgente (Bluetooth o USB), lasciando la radio ferma. Poi premi Fatto.",
+            "en": "Play another source (Bluetooth or USB), leaving the radio off. Then press Done.",
+            "es": "Pon otra fuente (Bluetooth o USB), dejando la radio parada. Luego pulsa Hecho.",
+            "de": "Spiele eine andere Quelle (Bluetooth oder USB) ab, das Radio bleibt aus. Dann Fertig drücken.",
+            "pt": "Põe a tocar outra fonte (Bluetooth ou USB), deixando o rádio parado. Depois prime Feito.",
+            "fr": "Lance une autre source (Bluetooth ou USB), la radio reste arrêtée. Puis appuie sur Terminé.",
+            "tr": "Başka bir kaynağı çal (Bluetooth ya da USB), radyo kapalı kalsın. Sonra Tamam'a bas.",
+            "pl": "Włącz inne źródło (Bluetooth albo USB), radio niech będzie wyłączone. Potem naciśnij Gotowe."
+          }
+        },
+        {
+          "apri": {
+            "app": "com.mg4.radio",
+            "azione": "com.mg4.radio.APRI"
+          }
+        },
+        {
+          "attendi_fino": {
+            "app_davanti": "com.mg4.radio"
+          },
+          "max_s": 10
+        },
+        {
+          "attendi_s": 4
+        },
+        {
+          "tocca": {
+            "xy": [
+              0.3083,
+              0.5944
+            ]
+          }
+        },
+        {
+          "attendi_s": 3
+        },
+        {
+          "screenshot": "non-sorgente"
+        },
+        {
+          "tocca": {
+            "xy": [
+              0.3083,
+              0.5944
+            ]
+          }
+        },
+        {
+          "attendi_s": 1
+        },
+        {
+          "tocca": {
+            "xy": [
+              0.3083,
+              0.5944
+            ]
+          }
+        },
+        {
+          "attendi_s": 2
+        },
+        {
+          "screenshot": "non-sorgente-pausa"
+        },
+        {
+          "manda_log": "a-mano"
+        },
+        {
+          "verifica_log": {
+            "chiave": "ultimo comando",
+            "contiene": "play"
+          }
+        },
+        {
+          "chiedi": {
+            "it": "Se la radio ha risposto con l'avviso «La radio non è la sorgente attiva», va bene così. Se invece è partita, va bene lo stesso. Rimetti la sorgente che avevi. Poi premi Fatto.",
+            "en": "If the radio answered with «The radio is not the active source», that's fine. If it started playing instead, that's fine too. Put back the source you had. Then press Done.",
+            "es": "Si la radio respondió con «La radio no es la fuente activa», está bien. Si en cambio empezó a sonar, también está bien. Vuelve a poner tu fuente. Luego pulsa Hecho.",
+            "de": "Wenn das Radio mit «Das Radio ist nicht die aktive Quelle» geantwortet hat, ist das in Ordnung. Wenn es stattdessen spielt, auch. Stelle deine Quelle wieder ein. Dann Fertig drücken.",
+            "pt": "Se o rádio respondeu com «O rádio não é a fonte ativa», está bem. Se em vez disso começou a tocar, também está bem. Volta a pôr a fonte que tinhas. Depois prime Feito.",
+            "fr": "Si la radio a répondu «La radio n'est pas la source active», c'est bon. Si elle s'est mise à jouer, c'est bon aussi. Remets ta source. Puis appuie sur Terminé.",
+            "tr": "Radyo «Radyo etkin kaynak değil» uyarısıyla yanıt verdiyse sorun yok. Bunun yerine çalmaya başladıysa da sorun yok. Önceki kaynağını geri aç. Sonra Tamam'a bas.",
+            "pl": "Jeśli radio odpowiedziało komunikatem «Radio nie jest aktywnym źródłem», jest dobrze. Jeśli zamiast tego zaczęło grać, też dobrze. Przywróć swoje źródło. Potem naciśnij Gotowe."
+          }
+        }
+      ]
+    },
+    {
+      "id": "fermo-in-p",
+      "titolo": "Auto in P: la verifica considera l'auto ferma anche se la velocità non arriva (SWI69/SWI132)",
+      "passi": [
+        {
+          "chiedi": {
+            "it": "Auto ferma in P, radio originale in onda. Poi premi Fatto.",
+            "en": "Car stopped in P, original radio playing. Then press Done.",
+            "es": "Coche parado en P, radio original sonando. Luego pulsa Hecho.",
+            "de": "Auto in P, Original-Radio läuft. Dann Fertig drücken.",
+            "pt": "Carro parado em P, rádio original a tocar. Depois prime Feito.",
+            "fr": "Voiture à l'arrêt en P, radio d'origine allumée. Puis appuie sur Terminé.",
+            "tr": "Araç P'de dursun, orijinal radyo çalsın. Sonra Tamam'a bas.",
+            "pl": "Auto stoi na P, oryginalne radio gra. Potem naciśnij Gotowe."
+          }
+        },
+        {
+          "apri": {
+            "app": "com.mg4.radio",
+            "azione": "com.mg4.radio.APRI"
+          }
+        },
+        {
+          "attendi_fino": {
+            "app_davanti": "com.mg4.radio"
+          },
+          "max_s": 10
+        },
+        {
+          "tocca": {
+            "xy": [
+              0.9167,
+              0.1056
+            ]
+          }
+        },
+        {
+          "attendi_s": 1
+        },
+        {
+          "tocca": {
+            "xy": [
+              0.125,
+              0.4875
+            ]
+          }
+        },
+        {
+          "attendi_s": 1
+        },
+        {
+          "tocca": {
+            "xy": [
+              0.905,
+              0.425
+            ]
+          }
+        },
+        {
+          "attendi_fino": {
+            "log": {
+              "chiave": "verifica.fermo",
+              "contiene": "P letta"
+            }
+          },
+          "max_s": 30
+        },
+        {
+          "attendi_fino": {
+            "log": {
+              "chiave": "verifica riuscita",
+              "contiene": "ritorno"
+            }
+          },
+          "max_s": 120
+        },
+        {
+          "screenshot": "apertura-dopo-verifica"
+        },
+        {
+          "manda_log": "com.mg4.radio"
+        },
+        {
+          "verifica_log": {
+            "chiave": "chiave mg4_radio_attiva = 1",
+            "contiene": "verifica riuscita"
+          }
+        },
+        {
+          "tasto_indietro": true
+        }
+      ],
+      "se_non_disponibile": "Su SWI68/SWI133 la velocità si legge: la riga dice «P letta · velocità 0 km/h». Se la marcia non si legge la verifica resta rinviata come prima (è il ripiego sicuro)."
+    },
+    {
+      "id": "aggiornamenti",
+      "titolo": "Sistema → Controlla: il controllo degli aggiornamenti risponde (niente HTTP 404)",
+      "passi": [
+        {
+          "apri": {
+            "app": "com.mg4.radio",
+            "azione": "com.mg4.radio.APRI"
+          }
+        },
+        {
+          "attendi_fino": {
+            "app_davanti": "com.mg4.radio"
+          },
+          "max_s": 10
+        },
+        {
+          "tocca": {
+            "xy": [
+              0.9167,
+              0.1056
+            ]
+          }
+        },
+        {
+          "attendi_s": 1
+        },
+        {
+          "tocca": {
+            "xy": [
+              0.125,
+              0.754
+            ]
+          }
+        },
+        {
+          "attendi_s": 1
+        },
+        {
+          "tocca": {
+            "xy": [
+              0.908,
+              0.2917
+            ]
+          }
+        },
+        {
+          "attendi_fino": {
+            "log": {
+              "chiave": "aggiornamenti: ultima",
+              "contiene": "0.1"
+            }
+          },
+          "max_s": 30
+        },
+        {
+          "screenshot": "aggiornamenti"
+        },
+        {
+          "verifica_log": {
+            "chiave": "aggiornamento.rete",
+            "non_contiene": "nessuna"
+          }
+        },
+        {
+          "tasto_indietro": true
+        }
+      ],
+      "se_non_disponibile": "Senza rete il controllo scrive «senza rete» una volta al giorno: non è un errore dell'app, si ripete con il Wi-Fi."
+    },
+    {
+      "id": "loghi-gia-presenti",
+      "titolo": "Loghi già nella cartella MG4: niente secondo download, indice nel formato del launcher",
+      "passi": [
+        {
+          "apri": {
+            "app": "com.mg4.radio",
+            "azione": "com.mg4.radio.APRI"
+          }
+        },
+        {
+          "attendi_fino": {
+            "app_davanti": "com.mg4.radio"
+          },
+          "max_s": 10
+        },
+        {
+          "attendi_s": 20
+        },
+        {
+          "manda_log": "com.mg4.radio"
+        },
+        {
+          "verifica_log": {
+            "chiave": "loghi.indice:",
+            "contiene": "formato comune"
+          }
+        },
+        {
+          "verifica_log": {
+            "chiave": "loghi.download",
+            "non_contiene": "scaricato ("
+          }
+        }
+      ],
+      "se_non_disponibile": "Se nell'auto non c'era ancora nessun pacchetto il primo download è giusto («motivo mancante»): si ripete la prova, al secondo giro deve comparire loghi.giaPresente."
+    },
+    {
+      "id": "segnale",
+      "titolo": "Segnale: tacca solo se il servizio lo passa, altrimenti «non disponibile» (non più «…»)",
+      "passi": [
+        {
+          "apri": {
+            "app": "com.mg4.radio",
+            "azione": "com.mg4.radio.APRI"
+          }
+        },
+        {
+          "attendi_fino": {
+            "app_davanti": "com.mg4.radio"
+          },
+          "max_s": 10
+        },
+        {
+          "attendi_s": 10
+        },
+        {
+          "screenshot": "segnale"
+        },
+        {
+          "manda_log": "com.mg4.radio"
+        },
+        {
+          "verifica_log": {
+            "chiave": "radio.segnale:",
+            "non_contiene": "…"
+          }
+        }
+      ]
+    },
+    {
+      "id": "un-solo-log",
+      "titolo": "Tre tocchi veloci su Invia: parte un solo log e il pulsante dice «Inviato»",
+      "passi": [
+        {
+          "apri": {
+            "app": "com.mg4.radio",
+            "azione": "com.mg4.radio.APRI"
+          }
+        },
+        {
+          "attendi_fino": {
+            "app_davanti": "com.mg4.radio"
+          },
+          "max_s": 10
+        },
+        {
+          "tocca": {
+            "xy": [
+              0.9167,
+              0.1056
+            ]
+          }
+        },
+        {
+          "attendi_s": 1
+        },
+        {
+          "tocca": {
+            "xy": [
+              0.125,
+              0.754
+            ]
+          }
+        },
+        {
+          "attendi_s": 1
+        },
+        {
+          "tocca": {
+            "xy": [
+              0.908,
+              0.425
+            ]
+          }
+        },
+        {
+          "tocca": {
+            "xy": [
+              0.908,
+              0.425
+            ]
+          }
+        },
+        {
+          "tocca": {
+            "xy": [
+              0.908,
+              0.425
+            ]
+          }
+        },
+        {
+          "attendi_s": 3
+        },
+        {
+          "screenshot": "inviato"
+        },
+        {
+          "verifica_log": {
+            "chiave": "log: tocco ripetuto su Invia ignorato",
+            "contiene": "ignorato"
+          }
+        },
+        {
+          "tasto_indietro": true
+        }
+      ],
+      "se_non_disponibile": "Se il ponte non accetta ancora la cartella RADIO- il log non arriva, ma la riga del tocco ignorato c'è lo stesso nel file della diagnostica."
+    },
+    {
+      "id": "apertura-e-servizio",
+      "titolo": "MG4 Radio si apre, si collega al servizio radio e la cartella MG4 è scrivibile",
+      "passi": [
+        {
+          "chiedi": {
+            "it": "Accendi la radio originale su una stazione FM o DAB e lasciala in onda. Poi premi Fatto.",
+            "en": "Turn on the original radio on an FM or DAB station and leave it playing. Then press Done.",
+            "es": "Enciende la radio original en una emisora FM o DAB y déjala sonando. Luego pulsa Hecho.",
+            "de": "Original-Radio auf einem FM- oder DAB-Sender einschalten und laufen lassen. Dann Fertig drücken.",
+            "pt": "Liga o rádio original numa estação FM ou DAB e deixa-o a tocar. Depois prime Feito.",
+            "fr": "Allume la radio d'origine sur une station FM ou DAB et laisse-la jouer. Puis appuie sur Terminé.",
+            "tr": "Orijinal radyoyu bir FM veya DAB istasyonunda aç ve çalsın. Sonra Tamam'a bas.",
+            "pl": "Włącz oryginalne radio na stacji FM lub DAB i zostaw grające. Potem naciśnij Gotowe."
+          }
+        },
+        {
+          "apri": {
+            "app": "com.mg4.radio",
+            "azione": "com.mg4.radio.APRI"
+          }
+        },
+        {
+          "attendi_fino": {
+            "app_davanti": "com.mg4.radio"
+          },
+          "max_s": 10
+        },
+        {
+          "attendi_s": 35
+        },
+        {
+          "screenshot": "in-onda"
+        },
+        {
+          "manda_log": "com.mg4.radio"
+        },
+        {
+          "verifica_log": {
+            "chiave": "radio.servizio:",
+            "contiene": "✓"
+          }
+        },
+        {
+          "verifica_log": {
+            "chiave": "radio.tabella:",
+            "contiene": "✓"
+          }
+        },
+        {
+          "verifica_log": {
+            "chiave": "radio.lettura:",
+            "contiene": "✓"
+          }
+        },
+        {
+          "verifica_log": {
+            "chiave": "radio.condivisa.permesso",
+            "contiene": "✓"
+          }
+        }
+      ],
+      "se_non_disponibile": "Sulle radio vecchie (R40-R59) i comandi partono 30 s dopo l'avvio del servizio: «… radio vecchia: attesa dei 30 s» non è un errore, si ripete la prova. «radio.tabella: ✗» vuol dire versione del servizio non ancora studiata: resta l'app originale, mandare il log a Ernesto."
+    },
+    {
+      "id": "cambio-stazione",
+      "titolo": "Successiva e precedente: la radio cambia e torna alla stazione di partenza",
+      "passi": [
+        {
+          "apri": {
+            "app": "com.mg4.radio",
+            "azione": "com.mg4.radio.APRI"
+          }
+        },
+        {
+          "attendi_fino": {
+            "app_davanti": "com.mg4.radio"
+          },
+          "max_s": 10
+        },
+        {
+          "attendi_s": 3
+        },
+        {
+          "tocca": {
+            "xy": [
+              0.3771,
+              0.5944
+            ]
+          }
+        },
+        {
+          "attendi_fino": {
+            "log": {
+              "chiave": "comando stazione successiva",
+              "contiene": "· ok"
+            }
+          },
+          "max_s": 10
+        },
+        {
+          "attendi_s": 4
+        },
+        {
+          "screenshot": "dopo-successiva"
+        },
+        {
+          "tocca": {
+            "xy": [
+              0.2396,
+              0.5944
+            ]
+          }
+        },
+        {
+          "attendi_fino": {
+            "log": {
+              "chiave": "comando stazione precedente",
+              "contiene": "· ok"
+            }
+          },
+          "max_s": 10
+        },
+        {
+          "attendi_s": 4
+        },
+        {
+          "screenshot": "dopo-precedente"
+        },
+        {
+          "verifica_log": {
+            "chiave": "comando stazione",
+            "non_contiene": "non riuscito"
+          }
+        }
+      ]
+    },
+    {
+      "id": "preferito",
+      "titolo": "La stella aggiunge e toglie il preferito (due tocchi: alla fine resta com'era)",
+      "passi": [
+        {
+          "apri": {
+            "app": "com.mg4.radio",
+            "azione": "com.mg4.radio.APRI"
+          }
+        },
+        {
+          "attendi_fino": {
+            "app_davanti": "com.mg4.radio"
+          },
+          "max_s": 10
+        },
+        {
+          "attendi_s": 3
+        },
+        {
+          "tocca": {
+            "xy": [
+              0.1771,
+              0.5944
+            ]
+          }
+        },
+        {
+          "attendi_fino": {
+            "log": {
+              "chiave": "comando preferito",
+              "contiene": "· ok"
+            }
+          },
+          "max_s": 10
+        },
+        {
+          "attendi_s": 3
+        },
+        {
+          "screenshot": "stella-1"
+        },
+        {
+          "tocca": {
+            "xy": [
+              0.1771,
+              0.5944
+            ]
+          }
+        },
+        {
+          "attendi_s": 5
+        },
+        {
+          "screenshot": "stella-2"
+        },
+        {
+          "verifica_log": {
+            "chiave": "comando preferito",
+            "non_contiene": "non riuscito"
+          }
+        }
+      ],
+      "se_non_disponibile": "Su SWI68/SWI133 il servizio radio accetta al massimo 50 preferiti: con l'elenco pieno compare il suo avviso, non è un errore dell'app."
+    },
+    {
+      "id": "controllo-funzioni",
+      "titolo": "Impostazioni → Sistema → Controllo funzioni: righe ✓ e log mandato",
+      "passi": [
+        {
+          "apri": {
+            "app": "com.mg4.radio",
+            "azione": "com.mg4.radio.APRI"
+          }
+        },
+        {
+          "attendi_fino": {
+            "app_davanti": "com.mg4.radio"
+          },
+          "max_s": 10
+        },
+        {
+          "tocca": {
+            "xy": [
+              0.9167,
+              0.1056
+            ]
+          }
+        },
+        {
+          "attendi_s": 1
+        },
+        {
+          "tocca": {
+            "xy": [
+              0.125,
+              0.754
+            ]
+          }
+        },
+        {
+          "attendi_s": 1
+        },
+        {
+          "screenshot": "impostazioni-sistema"
+        },
+        {
+          "tocca": {
+            "xy": [
+              0.9,
+              0.633
+            ]
+          }
+        },
+        {
+          "attendi_fino": {
+            "log": {
+              "chiave": "controllo funzioni:",
+              "contiene": "riusciti"
+            }
+          },
+          "max_s": 30
+        },
+        {
+          "verifica_log": {
+            "chiave": "chiave.mg4_radio_attiva:",
+            "contiene": "✓"
+          }
+        },
+        {
+          "verifica_log": {
+            "chiave": "accessibilità:",
+            "contiene": "✓"
+          }
+        },
+        {
+          "verifica_log": {
+            "chiave": "chiusura.x:",
+            "contiene": "✓"
+          }
+        },
+        {
+          "tasto_indietro": true
+        }
+      ],
+      "se_non_disponibile": "Su SWI69/SWI132 «radio.impostazioni» e «radio.segnale» sono «non disponibile su questa auto»: non contano come errori."
+    },
+    {
+      "id": "verifica-e-sostituzione",
+      "titolo": "Verifica ad auto ferma e poi MG4 Radio al posto dell'app radio originale",
+      "passi": [
+        {
+          "chiedi": {
+            "it": "Auto ferma in P, radio originale in onda su una stazione con almeno un'altra stazione nell'elenco. Poi premi Fatto.",
+            "en": "Car stopped in P, original radio playing a station with at least one other station in the list. Then press Done.",
+            "es": "Coche parado en P, radio original sonando en una emisora con al menos otra emisora en la lista. Luego pulsa Hecho.",
+            "de": "Auto in P, Original-Radio spielt einen Sender, mindestens ein weiterer Sender in der Liste. Dann Fertig drücken.",
+            "pt": "Carro parado em P, rádio original a tocar uma estação com pelo menos outra estação na lista. Depois prime Feito.",
+            "fr": "Voiture à l'arrêt en P, radio d'origine sur une station avec au moins une autre station dans la liste. Puis appuie sur Terminé.",
+            "tr": "Araç P'de dursun, orijinal radyo listede en az bir istasyon daha olan bir istasyonu çalsın. Sonra Tamam'a bas.",
+            "pl": "Auto stoi na P, oryginalne radio gra stację, a na liście jest co najmniej jedna inna. Potem naciśnij Gotowe."
+          }
+        },
+        {
+          "apri": {
+            "app": "com.mg4.radio",
+            "azione": "com.mg4.radio.APRI"
+          }
+        },
+        {
+          "attendi_fino": {
+            "app_davanti": "com.mg4.radio"
+          },
+          "max_s": 10
+        },
+        {
+          "tocca": {
+            "xy": [
+              0.9167,
+              0.1056
+            ]
+          }
+        },
+        {
+          "attendi_s": 1
+        },
+        {
+          "tocca": {
+            "xy": [
+              0.125,
+              0.4875
+            ]
+          }
+        },
+        {
+          "attendi_s": 1
+        },
+        {
+          "tocca": {
+            "xy": [
+              0.905,
+              0.425
+            ]
+          }
+        },
+        {
+          "attendi_fino": {
+            "log": {
+              "chiave": "verifica riuscita",
+              "contiene": "ritorno"
+            }
+          },
+          "max_s": 120
+        },
+        {
+          "screenshot": "impostazioni-apertura"
+        },
+        {
+          "verifica_log": {
+            "chiave": "chiave mg4_radio_attiva = 1",
+            "contiene": "verifica riuscita"
+          }
+        },
+        {
+          "tasto_indietro": true
+        },
+        {
+          "torna_home": true
+        },
+        {
+          "chiedi": {
+            "it": "Apri la radio dal launcher o dall'elenco delle app (quella originale). Deve comparire MG4 Radio. Poi premi Fatto.",
+            "en": "Open the radio from the launcher or the app list (the original one). MG4 Radio should appear. Then press Done.",
+            "es": "Abre la radio desde el launcher o la lista de apps (la original). Debe aparecer MG4 Radio. Luego pulsa Hecho.",
+            "de": "Radio über den Launcher oder die App-Liste öffnen (das Original). MG4 Radio sollte erscheinen. Dann Fertig drücken.",
+            "pt": "Abre o rádio pelo launcher ou pela lista de apps (o original). Deve aparecer o MG4 Radio. Depois prime Feito.",
+            "fr": "Ouvre la radio depuis le launcher ou la liste des applis (celle d'origine). MG4 Radio doit apparaître. Puis appuie sur Terminé.",
+            "tr": "Radyoyu launcher'dan veya uygulama listesinden aç (orijinal olanı). MG4 Radio görünmeli. Sonra Tamam'a bas.",
+            "pl": "Otwórz radio z launchera lub listy aplikacji (oryginalne). Powinno pojawić się MG4 Radio. Potem naciśnij Gotowe."
+          }
+        },
+        {
+          "attendi_fino": {
+            "app_davanti": "com.mg4.radio"
+          },
+          "max_s": 10
+        },
+        {
+          "screenshot": "al-posto-dell-originale"
+        },
+        {
+          "manda_log": "com.mg4.radio"
+        },
+        {
+          "verifica_log": {
+            "chiave": "sostituzione: ✓",
+            "contiene": "attiva"
+          }
+        }
+      ],
+      "se_non_disponibile": "«verifica rinviata» (auto non in P, radio non in onda, MG4 Voice attivo) non è un errore: si ripete la prova. Se il launcher apre già MG4 Radio da solo (chiave mg4_radio_attiva = 1) la sostituzione dal Guardiano non serve: va bene lo stesso."
+    }
+  ]
+}

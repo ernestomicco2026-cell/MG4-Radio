@@ -74,7 +74,12 @@
   `python3 controlla-testi.py`. Nessun testo per l'utente scritto nel codice.
 - Palette MG4 fissa (`Ui.java`): nessun colore nuovo senza chiedere. Rosso `E5484D` (Confirm.DANGER del launcher SWI68)
   solo per Disinstalla.
-- Grafica B2 scelta da Ernesto: in onda a sinistra (FM/DAB grandi), elenco sempre a destra con Preferiti/FM/DAB.
+- Grafica A scelta da Ernesto (0.1.3, al posto della B2): a sinistra il "palco" (FM/DAB, logo, nome grande, etichette
+  canale/multiplex/genere, testo della stazione, comandi stella/indietro/play/avanti/Aggiorna, in alto a destra immagine
+  DAB o icona del genere PTY) e in basso la striscia dei preferiti (senza preferiti: più ascoltate, `Ascolti.java`, solo
+  nella memoria dell'app); elenco sempre a destra con Preferiti/FM/DAB.
+- `Result::NOT_INITIALIZED` (radio non sorgente attiva o DAB non pronto): avviso con pulsante Radio originale al posto
+  della striscia per 45 s e 4 s di pausa sui comandi. Nessun comando automatico per far partire la radio.
   Impostazioni: Radio, Loghi, Apertura, Aspetto e lingua, Sistema; voci non permesse dall'auto nascoste.
 - Screenshot in `docs/` (Robolectric, 1920×720, giorno e notte) e `docs/hero.png` con `tools/make_hero.py`.
 - README: changelog IT + EN senza date, pulsante PayPal, nota ALPHA.

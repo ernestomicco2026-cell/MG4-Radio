@@ -193,7 +193,7 @@ final class RadioSaic extends Radio {
                     rssiSeen = true;
                     Diag.put("radio.segnale.fonte", "campo rssi del RadioBean (codice 19): " + rawRssi);
                 }
-                lastRead = "ok " + st.logText() + " · stato " + cur[1] + " · rssi " + rawRssi;
+                lastRead = "ok " + st.logText() + " · stato " + cur[1] + " · rssi " + rawRssi + " · pty " + st.pty;
             } else {
                 lastRead = "nessuna stazione";
             }
@@ -514,7 +514,7 @@ final class RadioSaic extends Radio {
         Stato s = last;
         return "radio: SWI68/SWI133 · servizio " + serviceVersion() + " (" + (svcApk.isEmpty() ? "?" : svcApk) + ") · app "
                 + appVersion() + " · tabella " + tableName + " · profilo " + (old ? "vecchio" : "normale") + '\n'
-                + "radio: collegamento " + link.state() + (link.fragile() ? " (fragile)" : "") + " · stato " + whyText(s.why)
+                + "radio: collegamento " + link.state() + (link.fragile() ? " (fragile)" : "") + " · stato " + whyLog(s)
                 + (s.why == OLD_WAIT ? " (" + s.waitS + " s)" : "") + " · ultima lettura " + lastRead
                 + " · preferiti " + s.favorites.size() + " · elenco FM " + s.fm.size() + " · DAB " + s.dab.size()
                 + " · ascolto " + (listening ? "sì" : "no") + " · ultimo comando " + lastCommand + '\n';

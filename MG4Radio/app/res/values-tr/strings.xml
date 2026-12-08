@@ -1,6 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- generato da i18n.py: non modificare a mano -->
 <resources>
+    <string name="gen_0" formatted="false">Haber</string>
+    <string name="gen_1" formatted="false">Spor</string>
+    <string name="gen_2" formatted="false">Söyleşi ve kültür</string>
+    <string name="gen_3" formatted="false">Pop</string>
+    <string name="gen_4" formatted="false">Rock</string>
+    <string name="gen_5" formatted="false">Klasik</string>
+    <string name="gen_6" formatted="false">Caz</string>
+    <string name="gen_7" formatted="false">Müzik</string>
+    <string name="gen_8" formatted="false">Trafik ve hava</string>
+    <string name="st_recent" formatted="false">En çok dinlenenler</string>
+    <string name="st_empty" formatted="false">Favorilerin ve en çok dinlediğin istasyonlar burada görünecek</string>
+    <string name="st_more" formatted="false">kaydır</string>
+    <string name="ns_title" formatted="false">Radyo etkin kaynak değil</string>
+    <string name="ns_text" formatted="false">Başka bir kaynak çalıyor ya da radyo henüz hazır değil. Orijinal uygulamadan aç, sonra buraya dön.</string>
+    <string name="b_wait_radio" formatted="false">Radyo bekleniyor: birkaç saniye sonra yeniden dene</string>
     <string name="a11y_desc" formatted="false">Orijinal radyo uygulaması açıldığında, yalnızca başarılı bir kontrolden sonra MG4 Radio\'yu açar. Yalnızca ön plandaki uygulamayı okur.</string>
     <string name="app_name" formatted="false">MG4 Radio</string>
     <string name="b_failed" formatted="false">Radyo komutu uygulamadı</string>
@@ -36,7 +51,6 @@
     <string name="l_fav" formatted="false">Favoriler</string>
     <string name="l_fav_waiting" formatted="false">RADYO BEKLENİYOR</string>
     <string name="l_fm">FM istasyonları · %1$d</string>
-    <string name="l_refresh" formatted="false">Yenile</string>
     <string name="l_searching" formatted="false">Aranıyor…</string>
     <string name="lg_q_data">Aracın mobil verisiyle: paket %1$s MB ve aracın az MB\'ı var. Wi-Fi\'da kendiliğinden iner.</string>
     <string name="lg_q_title">İstasyon logoları indirilsin mi (%1$s)?</string>

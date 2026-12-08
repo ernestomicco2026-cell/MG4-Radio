@@ -163,6 +163,39 @@ final class Stazione {
         return s;
     }
 
+    // ---- 0.1.3: genere dal codice PTY (tabella RDS europea, la stessa del DAB) ---------------------------------------
+
+    static final int G_NONE = -1, G_NEWS = 0, G_SPORT = 1, G_TALK = 2, G_POP = 3, G_ROCK = 4, G_CLASSIC = 5, G_JAZZ = 6,
+            G_MUSIC = 7, G_TRAFFIC = 8;
+
+    /** Genere della stazione, G_NONE se la stazione non lo manda (PTY 0 o fuori tabella). */
+    int genre() {
+        switch (pty) {
+            case 1: case 2: case 3: case 17: return G_NEWS;
+            case 4: return G_SPORT;
+            case 5: case 6: case 7: case 8: case 9: case 18: case 19: case 20: case 21: case 23: case 29: return G_TALK;
+            case 10: case 12: case 27: return G_POP;
+            case 11: return G_ROCK;
+            case 13: case 14: return G_CLASSIC;
+            case 24: return G_JAZZ;
+            case 15: case 25: case 26: case 28: return G_MUSIC;
+            case 16: case 22: return G_TRAFFIC;
+            default: return G_NONE;
+        }
+    }
+
+    /** Icona del genere (Ui.icon). */
+    static String genreIcon(int g) {
+        switch (g) {
+            case G_NEWS: return "news";
+            case G_SPORT: return "ball";
+            case G_TALK: return "talk";
+            case G_TRAFFIC: return "road";
+            case G_NONE: return "radio";
+            default: return "note";
+        }
+    }
+
     /** Per i log: banda e frequenza/servizio, mai altro. */
     String logText() {
         return dab() ? "DAB " + (name.isEmpty() ? "?" : name) + " (sid " + Long.toHexString(sid) + ")"

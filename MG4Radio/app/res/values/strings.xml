@@ -1,6 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- generato da i18n.py: non modificare a mano -->
 <resources>
+    <string name="gen_0" formatted="false">News</string>
+    <string name="gen_1" formatted="false">Sport</string>
+    <string name="gen_2" formatted="false">Talk and culture</string>
+    <string name="gen_3" formatted="false">Pop</string>
+    <string name="gen_4" formatted="false">Rock</string>
+    <string name="gen_5" formatted="false">Classical</string>
+    <string name="gen_6" formatted="false">Jazz</string>
+    <string name="gen_7" formatted="false">Music</string>
+    <string name="gen_8" formatted="false">Traffic and weather</string>
+    <string name="st_recent" formatted="false">Most played</string>
+    <string name="st_empty" formatted="false">Your favourites and most played stations will appear here</string>
+    <string name="st_more" formatted="false">scroll</string>
+    <string name="ns_title" formatted="false">The radio is not the active source</string>
+    <string name="ns_text" formatted="false">Another source is playing or the radio is not ready yet. Open it from the original app, then come back here.</string>
+    <string name="b_wait_radio" formatted="false">Waiting for the radio: try again in a few seconds</string>
     <string name="a11y_desc" formatted="false">Opens MG4 Radio when the original radio app is opened, only after a successful check. It only reads which app is in the foreground.</string>
     <string name="app_name" formatted="false">MG4 Radio</string>
     <string name="b_failed" formatted="false">The radio did not carry out the command</string>
@@ -36,7 +51,6 @@
     <string name="l_fav" formatted="false">Favourites</string>
     <string name="l_fav_waiting" formatted="false">WAITING FOR THE RADIO</string>
     <string name="l_fm">FM stations · %1$d</string>
-    <string name="l_refresh" formatted="false">Refresh</string>
     <string name="l_searching" formatted="false">Searching…</string>
     <string name="lg_q_data">Over the car\'s data connection: the pack is %1$s MB and the car has few MB available. On Wi-Fi it downloads by itself.</string>
     <string name="lg_q_title">Download the station logos (%1$s)?</string>

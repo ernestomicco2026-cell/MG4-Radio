@@ -268,6 +268,11 @@ final class Ui {
             case "palette": id = R.drawable.ic_palette; break;
             case "swap": id = R.drawable.ic_swap; break;
             case "x": id = R.drawable.ic_x; break;
+            case "note": id = R.drawable.ic_note; break;
+            case "news": id = R.drawable.ic_news; break;
+            case "ball": id = R.drawable.ic_ball; break;
+            case "talk": id = R.drawable.ic_talk; break;
+            case "road": id = R.drawable.ic_road; break;
             default: return null;
         }
         try {

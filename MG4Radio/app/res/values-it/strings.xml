@@ -1,6 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- generato da i18n.py: non modificare a mano -->
 <resources>
+    <string name="gen_0" formatted="false">Notizie</string>
+    <string name="gen_1" formatted="false">Sport</string>
+    <string name="gen_2" formatted="false">Parlato e cultura</string>
+    <string name="gen_3" formatted="false">Pop</string>
+    <string name="gen_4" formatted="false">Rock</string>
+    <string name="gen_5" formatted="false">Classica</string>
+    <string name="gen_6" formatted="false">Jazz</string>
+    <string name="gen_7" formatted="false">Musica</string>
+    <string name="gen_8" formatted="false">Traffico e meteo</string>
+    <string name="st_recent" formatted="false">Più ascoltate</string>
+    <string name="st_empty" formatted="false">Qui compariranno i preferiti e le stazioni che ascolti di più</string>
+    <string name="st_more" formatted="false">scorri</string>
+    <string name="ns_title" formatted="false">La radio non è la sorgente attiva</string>
+    <string name="ns_text" formatted="false">Sta suonando un\'altra sorgente o la radio non è ancora pronta. Aprila dall\'app originale, poi torna qui.</string>
+    <string name="b_wait_radio" formatted="false">Aspetto la radio: riprova fra qualche secondo</string>
     <string name="a11y_desc" formatted="false">Apre MG4 Radio quando si apre l\'app radio originale, solo dopo la verifica riuscita. Legge solo quale app è in primo piano.</string>
     <string name="app_name" formatted="false">MG4 Radio</string>
     <string name="b_failed" formatted="false">La radio non ha eseguito il comando</string>
@@ -36,7 +51,6 @@
     <string name="l_fav" formatted="false">Preferiti</string>
     <string name="l_fav_waiting" formatted="false">IN ATTESA DELLA RADIO</string>
     <string name="l_fm">Stazioni FM · %1$d</string>
-    <string name="l_refresh" formatted="false">Aggiorna</string>
     <string name="l_searching" formatted="false">Ricerca…</string>
     <string name="lg_q_data">Con la connessione dati dell\'auto: il pacchetto pesa %1$s MB e l\'auto ha pochi MB a disposizione. In Wi-Fi si scarica da solo.</string>
     <string name="lg_q_title">Scaricare i loghi delle stazioni (%1$s)?</string>

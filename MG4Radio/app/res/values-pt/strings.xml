@@ -1,6 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- generato da i18n.py: non modificare a mano -->
 <resources>
+    <string name="gen_0" formatted="false">Notícias</string>
+    <string name="gen_1" formatted="false">Desporto</string>
+    <string name="gen_2" formatted="false">Conversa e cultura</string>
+    <string name="gen_3" formatted="false">Pop</string>
+    <string name="gen_4" formatted="false">Rock</string>
+    <string name="gen_5" formatted="false">Clássica</string>
+    <string name="gen_6" formatted="false">Jazz</string>
+    <string name="gen_7" formatted="false">Música</string>
+    <string name="gen_8" formatted="false">Trânsito e tempo</string>
+    <string name="st_recent" formatted="false">Mais ouvidas</string>
+    <string name="st_empty" formatted="false">Aqui vão aparecer as favoritas e as estações que mais ouves</string>
+    <string name="st_more" formatted="false">desliza</string>
+    <string name="ns_title" formatted="false">O rádio não é a fonte ativa</string>
+    <string name="ns_text" formatted="false">Está a tocar outra fonte ou o rádio ainda não está pronto. Abre-o na app original e volta aqui.</string>
+    <string name="b_wait_radio" formatted="false">À espera do rádio: tenta daqui a uns segundos</string>
     <string name="a11y_desc" formatted="false">Abre o MG4 Radio quando se abre a app de rádio original, só depois de uma verificação bem-sucedida. Lê apenas qual app está em primeiro plano.</string>
     <string name="app_name" formatted="false">MG4 Radio</string>
     <string name="b_failed" formatted="false">O rádio não executou o comando</string>
@@ -36,7 +51,6 @@
     <string name="l_fav" formatted="false">Favoritas</string>
     <string name="l_fav_waiting" formatted="false">À ESPERA DO RÁDIO</string>
     <string name="l_fm">Estações FM · %1$d</string>
-    <string name="l_refresh" formatted="false">Atualizar</string>
     <string name="l_searching" formatted="false">A procurar…</string>
     <string name="lg_q_data">Pela ligação de dados do carro: o pacote tem %1$s MB e o carro tem poucos MB. Em Wi-Fi transfere-se sozinho.</string>
     <string name="lg_q_title">Transferir os logótipos das estações (%1$s)?</string>

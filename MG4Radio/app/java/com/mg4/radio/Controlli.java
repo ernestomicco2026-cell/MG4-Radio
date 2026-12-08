@@ -22,10 +22,10 @@ final class Controlli {
         int i = 0;
         out[i++] = new String[]{"radio.servizio", s.why == Radio.OK ? SI + " collegato" : s.why == Radio.OLD_WAIT
                 ? WAIT + " radio vecchia: attesa dei 30 s (" + s.waitS + " s)" : s.why == Radio.NOT_LINKED
-                ? WAIT + " non ancora collegato (si collega a schermata aperta)" : NO + " " + Radio.whyText(s.why)};
+                ? WAIT + (s.at == 0 ? " schermata non ancora aperta in questa accensione (normale)" : " non ancora collegato (si collega a schermata aperta)") : NO + " " + Radio.whyText(s.why)};
         out[i++] = new String[]{"radio.tabella", (r.tableKnown() ? SI + " nota: " : NO + " ") + r.table() + " · " + r.verifyKey()};
         out[i++] = new String[]{"radio.lettura", s.current != null ? SI + " " + s.current.logText() + (s.playing ? " · in onda" : " · in pausa")
-                : s.at == 0 ? WAIT + " nessuna lettura ancora" : WAIT + " nessuna stazione in onda"};
+                : s.at == 0 ? WAIT + " nessuna lettura (schermata non ancora aperta)" : WAIT + " nessuna stazione in onda"};
         out[i++] = new String[]{"radio.elenchi", s.at == 0 ? WAIT : SI + " preferiti " + s.favorites.size() + " · FM " + s.fm.size()
                 + " · DAB " + s.dab.size()};
         int n = 0, ok = 0;

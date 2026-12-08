@@ -1,6 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- generato da i18n.py: non modificare a mano -->
 <resources>
+    <string name="gen_0" formatted="false">Noticias</string>
+    <string name="gen_1" formatted="false">Deportes</string>
+    <string name="gen_2" formatted="false">Palabra y cultura</string>
+    <string name="gen_3" formatted="false">Pop</string>
+    <string name="gen_4" formatted="false">Rock</string>
+    <string name="gen_5" formatted="false">Clásica</string>
+    <string name="gen_6" formatted="false">Jazz</string>
+    <string name="gen_7" formatted="false">Música</string>
+    <string name="gen_8" formatted="false">Tráfico y tiempo</string>
+    <string name="st_recent" formatted="false">Más escuchadas</string>
+    <string name="st_empty" formatted="false">Aquí aparecerán tus favoritas y las emisoras que más escuchas</string>
+    <string name="st_more" formatted="false">desliza</string>
+    <string name="ns_title" formatted="false">La radio no es la fuente activa</string>
+    <string name="ns_text" formatted="false">Suena otra fuente o la radio aún no está lista. Ábrela desde la app original y vuelve aquí.</string>
+    <string name="b_wait_radio" formatted="false">Esperando a la radio: inténtalo en unos segundos</string>
     <string name="a11y_desc" formatted="false">Abre MG4 Radio cuando se abre la app de radio original, solo tras una verificación correcta. Solo lee qué app está en primer plano.</string>
     <string name="app_name" formatted="false">MG4 Radio</string>
     <string name="b_failed" formatted="false">La radio no ejecutó la orden</string>
@@ -36,7 +51,6 @@
     <string name="l_fav" formatted="false">Favoritas</string>
     <string name="l_fav_waiting" formatted="false">ESPERANDO LA RADIO</string>
     <string name="l_fm">Emisoras FM · %1$d</string>
-    <string name="l_refresh" formatted="false">Actualizar</string>
     <string name="l_searching" formatted="false">Buscando…</string>
     <string name="lg_q_data">Con la conexión de datos del coche: el paquete ocupa %1$s MB y el coche tiene pocos MB. Con Wi-Fi se descarga solo.</string>
     <string name="lg_q_title">¿Descargar los logos de las emisoras (%1$s)?</string>

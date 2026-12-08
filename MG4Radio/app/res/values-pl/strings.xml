@@ -1,6 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- generato da i18n.py: non modificare a mano -->
 <resources>
+    <string name="gen_0" formatted="false">Wiadomości</string>
+    <string name="gen_1" formatted="false">Sport</string>
+    <string name="gen_2" formatted="false">Rozmowy i kultura</string>
+    <string name="gen_3" formatted="false">Pop</string>
+    <string name="gen_4" formatted="false">Rock</string>
+    <string name="gen_5" formatted="false">Klasyka</string>
+    <string name="gen_6" formatted="false">Jazz</string>
+    <string name="gen_7" formatted="false">Muzyka</string>
+    <string name="gen_8" formatted="false">Ruch i pogoda</string>
+    <string name="st_recent" formatted="false">Najczęściej słuchane</string>
+    <string name="st_empty" formatted="false">Tu pojawią się ulubione i najczęściej słuchane stacje</string>
+    <string name="st_more" formatted="false">przewiń</string>
+    <string name="ns_title" formatted="false">Radio nie jest aktywnym źródłem</string>
+    <string name="ns_text" formatted="false">Gra inne źródło albo radio nie jest jeszcze gotowe. Otwórz je w oryginalnej aplikacji i wróć tutaj.</string>
+    <string name="b_wait_radio" formatted="false">Czekam na radio: spróbuj za kilka sekund</string>
     <string name="a11y_desc" formatted="false">Otwiera MG4 Radio, gdy otwierana jest oryginalna aplikacja radia, tylko po udanym sprawdzeniu. Odczytuje tylko, która aplikacja jest na wierzchu.</string>
     <string name="app_name" formatted="false">MG4 Radio</string>
     <string name="b_failed" formatted="false">Radio nie wykonało polecenia</string>
@@ -36,7 +51,6 @@
     <string name="l_fav" formatted="false">Ulubione</string>
     <string name="l_fav_waiting" formatted="false">CZEKAM NA RADIO</string>
     <string name="l_fm">Stacje FM · %1$d</string>
-    <string name="l_refresh" formatted="false">Odśwież</string>
     <string name="l_searching" formatted="false">Szukam…</string>
     <string name="lg_q_data">Przez transmisję danych auta: pakiet ma %1$s MB, a auto ma mało MB. Przez Wi-Fi pobierze się sam.</string>
     <string name="lg_q_title">Pobrać loga stacji (%1$s)?</string>
