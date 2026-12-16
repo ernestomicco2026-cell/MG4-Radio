@@ -3,5 +3,5 @@
   "apk": "releases/MG4Radio-0.1.4.apk",
   "size": 211069,
   "sha256": "704e5aed1492191231d304602c548ec55526823df3e499e7ff158186e12616bd",
-  "notes": "Versione ALPHA, molto acerba. Cartella comune più robusta: se all'avvio non si può scrivere, MG4 Radio riprova da sola e poi unisce preferiti ed elenco DAB salvati nell'app. Icona per tema chiaro e scuro. Chiave comune delle app MG4 nel repository."
+  "notes": "Versione ALPHA, molto acerba. Cartella comune più robusta: se all'avvio non si può scrivere, MG4 Radio riprova da sola e poi unisce preferiti ed elenco DAB salvati nell'app. Icona per tema chiaro e scuro."
 }
