@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-<a href="releases/MG4Radio-0.1.3.apk"><img alt="Scarica / Download 0.1.3 ALPHA" src="https://img.shields.io/badge/Scarica%20%2F%20Download-0.1.3%20ALPHA-0B6BCB?style=for-the-badge&logo=android&logoColor=white"></a>
+<a href="releases/MG4Radio-0.1.4.apk"><img alt="Scarica / Download 0.1.4 ALPHA" src="https://img.shields.io/badge/Scarica%20%2F%20Download-0.1.4%20ALPHA-0B6BCB?style=for-the-badge&logo=android&logoColor=white"></a>
 <a href="https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT"><img alt="Sostieni il progetto con PayPal · Support the project with PayPal" src="https://img.shields.io/badge/Sostieni%20%2F%20Support-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white"></a>
 </p>
 
@@ -128,7 +128,7 @@ così anche il launcher MG4 sa che può aprirla.
 ### Installazione
 
 ```bash
-adb install -r -f MG4Radio-0.1.3.apk
+adb install -r -f MG4Radio-0.1.4.apk
 ```
 
 L'APK è firmato con la chiave di piattaforma, come le altre app MG4. Alla prima apertura MG4 Radio attiva da sola il suo
@@ -168,6 +168,15 @@ Anche solo **2 €** sono un aiuto prezioso per continuare a sviluppare e provar
 [![Offrimi un caffè con PayPal](https://img.shields.io/badge/Offrimi%20un%20caff%C3%A8-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT)
 
 ### Versioni
+
+#### 0.1.4 (ALPHA, molto acerba)
+- **Cartella comune più robusta**: se all'avvio la memoria non è pronta o la cartella `MG4` non si crea, MG4 Radio
+  riprova da sola (dopo 30 secondi, dopo 2 minuti, poi all'apertura della schermata, al massimo 5 volte). Appena
+  funziona, i preferiti e l'elenco DAB salvati nel frattempo nell'app si uniscono ai file comuni, così il launcher li vede.
+- **Compilazione più chiara**: se manca la chiave di firma (`keys/platform.p12`, che non sta nel repository),
+  `build.sh` si ferma subito e dice dove prenderla.
+- **Icona per tema chiaro e scuro**: riquadro bianco con radio scura col tema chiaro, riquadro scuro con radio chiara col
+  tema scuro, come i pannelli del launcher; riga blu nella tinta di ciascun tema.
 
 #### 0.1.3 (ALPHA, molto acerba)
 - **Grafica nuova, più piena**: nome della stazione più grande con le etichette sotto (canale o frequenza, multiplex,
@@ -269,7 +278,7 @@ knows it can open it.
 ### Installation
 
 ```bash
-adb install -r -f MG4Radio-0.1.3.apk
+adb install -r -f MG4Radio-0.1.4.apk
 ```
 
 The APK is signed with the platform key, like the other MG4 apps. On first opening MG4 Radio turns on its accessibility
@@ -309,6 +318,15 @@ Even just **€2** is a real help to keep developing and testing new versions in
 [![Buy me a coffee with PayPal](https://img.shields.io/badge/Buy%20me%20a%20coffee-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT)
 
 ### Changelog
+
+#### 0.1.4 (ALPHA, very early)
+- **More robust shared folder**: if at start the storage is not ready or the `MG4` folder cannot be created, MG4 Radio
+  tries again by itself (after 30 seconds, after 2 minutes, then when the screen opens, at most 5 times). As soon as it
+  works, favourites and the DAB list saved in the app meanwhile are merged into the shared files, so the launcher sees them.
+- **Clearer build**: if the signing key (`keys/platform.p12`, which is not in the repository) is missing, `build.sh`
+  stops at once and says where to get it.
+- **Icon for light and dark theme**: white tile with a dark radio in the light theme, dark tile with a light radio in the
+  dark theme, like the launcher panels; blue line in each theme's shade.
 
 #### 0.1.3 (ALPHA, very early)
 - **New, fuller layout**: bigger station name with labels below (channel or frequency, multiplex, genre); top right the

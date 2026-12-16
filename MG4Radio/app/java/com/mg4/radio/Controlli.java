@@ -37,7 +37,7 @@ final class Controlli {
                 : ok == n ? SI + " " + ok + "/" + n + " lette" : WAIT + " " + ok + "/" + n + " lette"};
         out[i++] = new String[]{"radio.segnale", !r.signalSupported() ? ND + " (il servizio radio non passa il segnale: rssi sempre 0)" : s.current == null ? WAIT
                 : s.current.signal >= 0 ? SI + " livello " + s.current.signal : WAIT + " non ancora letto"};
-        out[i++] = new String[]{"radio.condivisa.permesso", Condivisa.state(c)};
+        out[i++] = new String[]{"cartella.comune", Condivisa.state(c)};   // 0.1.4: ultimo esito e tentativi; ✗ solo dopo tutti i tentativi
         out[i++] = new String[]{"loghi", Loghi.get(c).installed().isEmpty() ? WAIT + " nessun pacchetto ancora (" + Loghi.get(c).status() + ")"
                 : SI + " " + Loghi.get(c).installed().keySet() + " · paese automatico " + Loghi.get(c).autoCountry()};
         out[i++] = new String[]{"loghi.indice", Loghi.get(c).indexLine()};
@@ -84,7 +84,7 @@ final class Controlli {
     static void run(Context c, java.util.function.Consumer<int[]> done) {
         Context ctx = c.getApplicationContext();
         new Thread(() -> {
-            Condivisa.check(ctx);
+            Condivisa.check(ctx, Tentativi.Quando.CONTROLLO);
             Veicolo.get(ctx).gear();
             Veicolo.get(ctx).speed();
             Radio r = Radio.get(ctx);

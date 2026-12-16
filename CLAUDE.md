@@ -46,7 +46,14 @@
     una versione più nuova; pacchetto presente senza voce = indice ricostruito, niente download.
 - Scritture sotto `.lock` (FileLock), file temporaneo poi rename, copia `.bak`, unione invece di sovrascrittura.
 - Permesso di scrittura concesso dall'app stessa (`grantRuntimePermission`); esito nel log come
-  `radio.condivisa.permesso` ✓/✗. Se non si può scrivere, tutto resta nella memoria dell'app.
+  `radio.condivisa.permesso` ✓ / … rimandata / … nuovo tentativo N di 5 / ✗. Se non si può scrivere, tutto resta nella
+  memoria dell'app.
+- Prova della cartella (0.1.4, `ProvaCartella` + `Tentativi`, classi pure provate sul banco): memoria `mounted`,
+  `mkdirs` controllato con `isDirectory`, file di prova scritto/riletto/cancellato. Se non riesce si riprova: 30 s,
+  2 minuti, poi all'apertura della schermata (al più una volta al minuto), massimo 5 per avvio; mai raffiche.
+  Permesso concesso solo in questo avvio + scrittura negata = stop fino al prossimo avvio dell'app. Appena riesce,
+  preferiti ed elenco DAB rimasti nella memoria dell'app si uniscono ai file comuni (`Unione`, sotto `.lock`); il file
+  dell'app diventa `.unito`. Verifica nel sistema `cartella.comune`: ✗ solo dopo tutti i tentativi.
 - Loghi: stessi pacchetti dei launcher (`Mg4-Launcher-<modello>/loghi/indice.json`); in Wi-Fi si scaricano da soli,
   con la connessione dati dell'auto si chiede prima col peso.
 
@@ -63,7 +70,7 @@
 
 ## File segreti ed esclusi da git
 - `tools/android.jar`, `tools/d8.jar`, `tools/apksig.jar`, `tools/log-token.txt`, `tools/log-relay.txt` e ogni token:
-  mai committati, mai stampati.
+  mai committati, mai stampati. Lo stesso vale per `keys/platform.p12` (esclusa da git con `keys/`).
 - Log tramite il ponte Cloudflare, cartella `RADIO-<modello>` (`UNK00` se il modello non è riconosciuto). Finché il
   ponte non accetta `RADIO-`, un rifiuto ferma gli invii automatici fino al giorno dopo (una riga al giorno, niente
   coda); invii automatici al massimo uno ogni 10 minuti (`LogSend.java`).
@@ -81,12 +88,14 @@
 - `Result::NOT_INITIALIZED` (radio non sorgente attiva o DAB non pronto): avviso con pulsante Radio originale al posto
   della striscia per 45 s e 4 s di pausa sui comandi. Nessun comando automatico per far partire la radio.
   Impostazioni: Radio, Loghi, Apertura, Aspetto e lingua, Sistema; voci non permesse dall'auto nascoste.
+- Icona (0.1.4): `drawable/ic_app.xml` per il tema chiaro (riquadro FFFFFF, radio 111318, riga 0B6BCB) e
+  `drawable-night/ic_app.xml` per lo scuro (riquadro 15171B, radio F2F3F5, riga 4FB3FF). Stesso disegno e misure di
+  MG4 Energia; si cambiano sempre tutte e due insieme.
 - Screenshot in `docs/` (Robolectric, 1920×720, giorno e notte) e `docs/hero.png` con `tools/make_hero.py`.
 - README: changelog IT + EN senza date, pulsante PayPal, nota ALPHA.
 
 ## A ogni nuova versione
 - Alzare `VERSION_CODE` e `VERSION_NAME` in `MG4Radio/version.properties`.
-- Copione di collaudo in `copioni/com.mg4.radio/<versione>.json` (formato MG4 Collaudo).
 - Changelog del README (IT + EN).
 
 ## Come compilare
@@ -96,4 +105,9 @@ cd MG4Radio && ./build.sh
 - Serve Java (JDK 17+), `python3`, `zip`, `unzip`, `curl`. Gli strumenti mancanti li scarica da dl.google.com /
   maven.google.com controllando lo SHA-256.
 - Passaggi: aapt2 → javac (bytecode 8) → D8 → firma v1+v2 con `keys/platform.p12`.
+- `keys/platform.p12` **NON sta nel repository** (decisione di Ernesto del 16/12, vale per tutti i progetti MG4):
+  sta solo nell'Occorrente. Per compilare si copia da `ProgettiMG4/Launcher/SWI68/Occorrente/segreti/platform.p12`
+  (copia anche in `ProgettiMG4/Radio/Occorrente/segreti/`). SHA-256 del file giusto:
+  `aba9e0b85fc8a87c50d0d37df6dd18eebbabd0764273337f435b99b783f7c18c`. Mai generarne una nuova: con una firma diversa
+  l'app non si aggiorna più sulle auto. Se manca, chiederla a Ernesto; `build.sh` si ferma subito e dice dove prenderla.
 - L'APK esce in `MG4Radio/build/MG4Radio-<VERSION_NAME>.apk` (cartella `build/` esclusa da git).

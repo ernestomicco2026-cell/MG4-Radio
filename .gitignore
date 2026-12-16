@@ -10,3 +10,4 @@ tools/apksig.jar
 tools/*token*
 tools/log-relay.txt
 keys/
+*.p12

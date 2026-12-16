@@ -1,6 +1,7 @@
 package com.mg4.radio;
 
 import android.app.Activity;
+import android.content.Context;
 import android.content.Intent;
 import android.content.res.Configuration;
 import android.os.Bundle;
@@ -73,6 +74,9 @@ public final class RadioActivity extends Activity implements Radio.Listener, Rad
         Loghi.get(this).tick(false);
         Updater u = Updater.get(this);
         Updater.screenOpen = true;
+        // 0.1.4: se la cartella comune non era riuscita, all'apertura della schermata si riprova (al più una volta al minuto)
+        Context app = getApplicationContext();
+        new Thread(() -> Condivisa.check(app), "mg4-radio-cartella").start();
         u.onNewer = view::offerUpdate;
         u.startAuto();
         u.checkIfOld();

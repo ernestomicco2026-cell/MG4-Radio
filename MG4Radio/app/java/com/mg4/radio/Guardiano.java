@@ -192,7 +192,7 @@ public final class Guardiano extends AccessibilityService {
         cls = originalCls(this);
         Store.event(this, "servizio collegato · " + Model.get(this) + " · originale " + originalLine(this));
         Context app = getApplicationContext();
-        new Thread(() -> Condivisa.check(app), "mg4-radio-cartella").start();   // file e permesso: fuori dal thread principale
+        new Thread(() -> Condivisa.check(app, Tentativi.Quando.AVVIO), "mg4-radio-cartella").start();   // file e permesso: fuori dal thread principale
         Tema.start(this);
         Updater.get(this).startAuto();
         updateKey(this, "avvio");

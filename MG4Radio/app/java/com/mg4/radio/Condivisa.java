@@ -54,8 +54,12 @@ final class Condivisa {
         return state;
     }
 
+    /**
+     * Cartella comune usabile? La prima volta (nessuna prova ancora) la prova si fa subito, così i loghi e gli elenchi non
+     * finiscono nella memoria dell'app per sbaglio. Dopo non si riprova da qui: ci pensano i tentativi programmati.
+     */
     static boolean usable(Context c) {
-        if (usable == null) check(c);
+        if (usable == null) check(c, Tentativi.Quando.AVVIO);
         return Boolean.TRUE.equals(usable);
     }
 
@@ -72,40 +76,138 @@ final class Condivisa {
         }
     }
 
+    // ---- 0.1.4: prova della cartella comune con nuovi tentativi --------------------------------------------------
+
+    private static final Tentativi TRY = new Tentativi();
+    private static Boolean grantedAtStart;   // permesso già presente al primo controllo di questo avvio dell'app
+    private static boolean timerSet;
+
+    /** Dall'apertura della schermata. */
+    static boolean check(Context c) {
+        return check(c, Tentativi.Quando.SCHERMATA);
+    }
+
     /**
-     * Controllo del permesso (prima cosa da verificare in auto): concede il permesso, crea MG4/radio e MG4/loghi, scrive,
-     * rilegge e cancella un file di prova. Esito nel log: radio.condivisa.permesso = ✓ / ✗ e il motivo.
+     * Prova della cartella comune (prima cosa da verificare in auto): memoria pronta, cartelle MG4/radio e MG4/loghi
+     * create davvero, file di prova scritto, riletto e cancellato. Se non riesce si riprova da sola (30 s, 2 minuti, poi
+     * all'apertura della schermata, al massimo 5 volte per avvio). Esito nel log: radio.condivisa.permesso.
      */
-    static synchronized boolean check(Context c) {
-        grant(c);
-        boolean granted = c.checkSelfPermission(android.Manifest.permission.WRITE_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED;
-        String why;
-        boolean ok = false;
-        try {
-            File dir = new File(root(), "radio");
-            //noinspection ResultOfMethodCallIgnored
-            dir.mkdirs();
-            //noinspection ResultOfMethodCallIgnored
-            new File(root(), "loghi").mkdirs();
-            File probe = new File(dir, ".prova-" + c.getPackageName());
-            byte[] data = ("prova " + System.currentTimeMillis()).getBytes("UTF-8");
-            try (FileOutputStream o = new FileOutputStream(probe)) {
-                o.write(data);
-            }
-            byte[] back = read(probe);
-            boolean same = back != null && new String(back, "UTF-8").equals(new String(data, "UTF-8"));
-            boolean del = probe.delete();
-            ok = same && del;
-            why = ok ? "scrittura, lettura e cancellazione riuscite in " + root().getPath()
-                    : "prova non riuscita (" + (same ? "cancellazione" : "rilettura") + ")";
-        } catch (Throwable e) {
-            why = e.getClass().getSimpleName() + (e.getMessage() == null ? "" : " " + e.getMessage());
+    static synchronized boolean check(Context c, Tentativi.Quando q) {
+        if (Boolean.TRUE.equals(usable)) return true;
+        long now = android.os.SystemClock.elapsedRealtime();
+        if (!TRY.mayTry(q, now)) {
+            if (usable == null) usable = false;
+            return false;
         }
-        usable = ok;
-        state = (ok ? "✓ " : "✗ ") + why + " · permesso " + (granted ? "concesso" : "NON concesso")
-                + (ok ? "" : " · preferiti ed elenchi nella memoria dell'app");
-        Diag.put("radio.condivisa.permesso", state);
+        Context app = c.getApplicationContext();
+        if (grantedAtStart == null) grantedAtStart = granted(app);
+        grant(app);
+        boolean granted = granted(app);
+        ProvaCartella.Risultato r = ProvaCartella.run(new RealFs(), root(), app.getPackageName(),
+                granted && !grantedAtStart, System.currentTimeMillis());
+        long next = TRY.after(r.esito, r.why, now);
+        boolean ok = r.esito == Tentativi.Esito.OK;
+        state = TRY.line(root().getPath()) + " · permesso " + (granted ? "concesso" : "NON concesso")
+                + (grantedAtStart ? "" : granted ? " (in questo avvio)" : "");
+        Diag.put("radio.condivisa.permesso", state);   // una riga per esito (Diag scrive solo quando cambia)
+        if (ok) {
+            usable = true;
+            favCache = null;
+            dabCache = null;
+            mergeLocal(app);   // anche dati rimasti nell'app da avvii precedenti senza cartella comune
+        } else {
+            usable = false;
+            if (next > 0) schedule(app, next);
+        }
         return ok;
+    }
+
+    private static boolean granted(Context c) {
+        return c.checkSelfPermission(android.Manifest.permission.WRITE_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED;
+    }
+
+    private static void schedule(Context app, long delay) {
+        if (timerSet) return;
+        timerSet = true;
+        new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(() -> {
+            synchronized (Condivisa.class) {
+                timerSet = false;
+            }
+            new Thread(() -> check(app, Tentativi.Quando.TIMER), "mg4-radio-cartella").start();
+        }, delay);
+    }
+
+    /**
+     * Appena la cartella comune funziona: quello che nel frattempo è stato salvato nella memoria dell'app (preferiti ed
+     * elenco DAB) si unisce ai file comuni con le regole di sempre (blocco, file temporaneo, .bak, unione). Il file
+     * dell'app non si cancella: si rinomina in .unito, così non si unisce due volte e niente va perso.
+     */
+    static void mergeLocal(Context c) {
+        int fav = mergeOne(c, FAV, 200), dab = mergeOne(c, DAB, 300);
+        if (fav >= 0 || dab >= 0)
+            Store.event(c, "cartella comune: uniti ai file comuni " + Math.max(0, fav) + " preferiti e " + Math.max(0, dab)
+                    + " stazioni DAB salvati nell'app nel frattempo");
+    }
+
+    /** @return voci aggiunte, -1 se nell'app non c'era niente da unire */
+    private static int mergeOne(Context c, String name, int max) {
+        File local = new File(c.getFilesDir(), name);
+        if (!local.exists()) return -1;
+        List<Stazione> mine = loadFile(local);
+        final int[] added = {0};
+        boolean ok = mine.isEmpty() || update(c, name, list -> {
+            added[0] = Unione.unisci(list, mine, Stazione::same, x -> {
+                Stazione k = x.copy();
+                k.text = "";
+                return k;
+            }, max);
+            return added[0] > 0;
+        });
+        if (!ok) return -1;   // si riprova al prossimo avvio: il file dell'app resta com'è
+        //noinspection ResultOfMethodCallIgnored
+        local.renameTo(new File(c.getFilesDir(), name + ".unito"));
+        //noinspection ResultOfMethodCallIgnored
+        new File(c.getFilesDir(), name + ".bak").delete();
+        favCache = null;
+        dabCache = null;
+        return added[0];
+    }
+
+    /** Il file system vero per {@link ProvaCartella}. */
+    private static final class RealFs implements ProvaCartella.Fs {
+        public String storageState() {
+            return Environment.getExternalStorageState();
+        }
+
+        public boolean mkdirs(File d) {
+            return d.mkdirs();
+        }
+
+        public boolean isDirectory(File d) {
+            return d.isDirectory();
+        }
+
+        public boolean exists(File f) {
+            return f.exists();
+        }
+
+        public boolean canWrite(File f) {
+            return f.canWrite();
+        }
+
+        public void write(File f, byte[] b) throws Exception {
+            try (FileOutputStream o = new FileOutputStream(f)) {
+                o.write(b);
+            }
+        }
+
+        public byte[] read(File f) {
+            return Condivisa.read(f);
+        }
+
+        public boolean delete(File f) {
+            return f.delete();
+        }
     }
 
     // ---- preferiti (SWI69/SWI132) ---------------------------------------------------------------------------------
