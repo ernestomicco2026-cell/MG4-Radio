@@ -111,3 +111,7 @@ cd MG4Radio && ./build.sh
   `aba9e0b85fc8a87c50d0d37df6dd18eebbabd0764273337f435b99b783f7c18c`. Mai generarne una nuova: con una firma diversa
   l'app non si aggiorna più sulle auto. Se manca, chiederla a Ernesto; `build.sh` si ferma subito e dice dove prenderla.
 - L'APK esce in `MG4Radio/build/MG4Radio-<VERSION_NAME>.apk` (cartella `build/` esclusa da git).
+
+## README
+- Il README resta corto: in "Versioni" e "Changelog" c'è solo l'ultima versione. A ogni nuova versione la sezione precedente
+  si sposta in cima a `CHANGELOG.md` (italiano e inglese), poi si scrive quella nuova.

@@ -1,0 +1,101 @@
+# MG4 Radio — versioni / changelog
+
+[Italiano](#italiano) · [English](#english)
+
+## Italiano
+
+#### 0.1.4 (ALPHA, molto acerba)
+- **Cartella comune più robusta**: se all'avvio la memoria non è pronta o la cartella `MG4` non si crea, MG4 Radio
+  riprova da sola (dopo 30 secondi, dopo 2 minuti, poi all'apertura della schermata, al massimo 5 volte). Appena
+  funziona, i preferiti e l'elenco DAB salvati nel frattempo nell'app si uniscono ai file comuni, così il launcher li vede.
+- **Compilazione più chiara**: se manca la chiave di firma (`keys/platform.p12`, che non sta nel repository),
+  `build.sh` si ferma subito e dice dove prenderla.
+- **Icona per tema chiaro e scuro**: riquadro bianco con radio scura col tema chiaro, riquadro scuro con radio chiara col
+  tema scuro, come i pannelli del launcher; riga blu nella tinta di ciascun tema.
+
+#### 0.1.3 (ALPHA, molto acerba)
+- **Grafica nuova, più piena**: nome della stazione più grande con le etichette sotto (canale o frequenza, multiplex,
+  genere); in alto a destra l'immagine DAB oppure un'icona del genere della stazione (notizie, sport, musica...), se la
+  stazione lo trasmette; in basso una striscia con i preferiti da toccare e scorrere.
+- **Più ascoltate**: senza preferiti, la striscia mostra le stazioni che ascolti di più.
+- **Aggiorna elenco** fra i comandi tondi (su SWI69 e SWI132 chiede prima conferma, perché la ricerca FM ferma la musica).
+- **Radio che rifiuta i comandi**: se in onda c'è un'altra sorgente o la radio non è pronta, compare un avviso con il
+  pulsante per aprire la radio originale, invece di tanti «comando non eseguito».
+- Log giornaliero più chiaro quando la schermata non è stata ancora aperta in quell'accensione.
+
+#### 0.1.2 (ALPHA, molto acerba)
+- **La sostituzione funziona anche su SWI69 e SWI132**: la velocità ora si legge come nel launcher; se l'auto non la
+  dà, con la marcia in P l'auto si considera ferma e la verifica può partire.
+
+#### 0.1.1 (ALPHA, molto acerba)
+- **Aggiornamenti che funzionano**: il controllo trova di nuovo `latest.json` (prima rispondeva HTTP 404); prima di
+  installare si controlla sempre lo SHA-256; un errore o la rete assente scrivono una riga sola al giorno.
+- **Loghi non più scaricati due volte**: MG4 Radio legge l'indice dei loghi nello stesso formato del launcher; se il
+  pacchetto è già nella cartella `MG4` non lo riscarica, e se manca solo l'indice lo ricostruisce.
+- **Segnale della stazione**: nessun servizio radio SWI68 passa il segnale alle altre app, quindi la tacca si vede solo
+  dove il valore arriva davvero; altrove il controllo dice «non disponibile».
+- **Log più corti**: i controlli compaiono una volta sola, i log a mano e giornalieri hanno solo gli eventi nuovi;
+  «Invia» manda un log alla volta e per 30 secondi dice «Inviato».
+- Radio vecchie (R40-R59): verifica solo con il servizio radio attivo da almeno 60 secondi; dopo un crash del promemoria
+  DAB in quell'avvio niente comandi e niente verifica fino all'accensione successiva.
+- Preferiti AM del launcher (SWI69/SWI132) conservati nella cartella comune.
+- Icona nuova come le altre app MG4.
+
+#### 0.1.0 (ALPHA, molto acerba)
+- Prima versione: radio FM e DAB con la grafica MG4, stazione in onda a sinistra ed elenco sempre a destra con
+  Preferiti, FM e DAB; comandi precedente, play e pausa, successiva, preferito.
+- Usa il servizio radio originale senza modificarlo, con i codici giusti per ogni versione della radio SWI68 e SWI133;
+  su SWI69 e SWI132 il servizio radio dell'app originale.
+- Preferiti condivisi con il launcher MG4; su SWI69 e SWI132 preferiti ed elenco DAB nella cartella comune `MG4`.
+- Loghi dagli stessi pacchetti del launcher, aggiornati da soli in Wi-Fi.
+- Al posto della radio originale solo dopo la verifica automatica ad auto ferma.
+- Impostazioni come nel launcher, tema giorno e notte, 8 lingue, log, aggiornamenti automatici in Wi-Fi.
+
+## English
+
+#### 0.1.4 (ALPHA, very early)
+- **More robust shared folder**: if at start the storage is not ready or the `MG4` folder cannot be created, MG4 Radio
+  tries again by itself (after 30 seconds, after 2 minutes, then when the screen opens, at most 5 times). As soon as it
+  works, favourites and the DAB list saved in the app meanwhile are merged into the shared files, so the launcher sees them.
+- **Clearer build**: if the signing key (`keys/platform.p12`, which is not in the repository) is missing, `build.sh`
+  stops at once and says where to get it.
+- **Icon for light and dark theme**: white tile with a dark radio in the light theme, dark tile with a light radio in the
+  dark theme, like the launcher panels; blue line in each theme's shade.
+
+#### 0.1.3 (ALPHA, very early)
+- **New, fuller layout**: bigger station name with labels below (channel or frequency, multiplex, genre); top right the
+  DAB image or an icon for the station's genre (news, sport, music...), when the station sends it; at the bottom a strip
+  of favourites to tap and scroll.
+- **Most played**: with no favourites, the strip shows the stations you listen to most.
+- **Refresh list** among the round controls (on SWI69 and SWI132 it asks first, because the FM scan stops the music).
+- **Radio refusing commands**: when another source is playing or the radio is not ready, a notice appears with a button
+  to open the original radio, instead of many «command not carried out».
+- Clearer daily log when the screen has not been opened yet since the car was switched on.
+
+#### 0.1.2 (ALPHA, very early)
+- **Replacement works on SWI69 and SWI132 too**: the speed is now read as in the launcher; if the car does not provide it,
+  with the gear in P the car counts as stopped and the check can run.
+
+#### 0.1.1 (ALPHA, very early)
+- **Updates that work**: the check finds `latest.json` again (it answered HTTP 404 before); the SHA-256 is always
+  checked before installing; an error or no network writes a single line per day.
+- **Logos no longer downloaded twice**: MG4 Radio reads the logo index in the same format as the launcher; if the pack is
+  already in the `MG4` folder it is not downloaded again, and if only the index is missing it is rebuilt.
+- **Station signal**: no SWI68 radio service passes the signal to other apps, so the bars only show where the value
+  really arrives; elsewhere the check says «not available».
+- **Shorter logs**: checks appear once, manual and daily logs only carry new events; «Send» sends one log at a time and
+  says «Sent» for 30 seconds.
+- Old radios (R40-R59): the check runs only with the radio service up for at least 60 seconds; after a DAB reminder crash
+  in that start-up, no commands and no check until the next start-up.
+- AM favourites of the launcher (SWI69/SWI132) are kept in the shared folder.
+- New icon like the other MG4 apps.
+
+#### 0.1.0 (ALPHA, very early)
+- First version: FM and DAB radio with the MG4 look, now playing on the left and the list always on the right with
+  Favourites, FM and DAB; previous, play and pause, next, favourite.
+- Uses the original radio service without changing it, with the right codes for each SWI68 and SWI133 radio version;
+  on SWI69 and SWI132 the radio service of the original app.
+- Favourites shared with the MG4 launcher; on SWI69 and SWI132 favourites and DAB list in the shared `MG4` folder.
+- Logos from the same packs as the launcher, updated by themselves on Wi-Fi.
+- In place of the original radio only after the automatic check with the car stopped.
+- Settings as in the launcher, day and night theme, 8 languages, logs, automatic updates on Wi-Fi.
