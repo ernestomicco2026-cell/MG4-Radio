@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- icona per il tema chiaro (0.1.4): stesse misure di MG4 Energia; riquadro bianco come i pannelli giorno del launcher
-     (FFFFFF), radio nel testo giorno 111318, riga sotto nel blu giorno 0B6BCB. Per il tema scuro: drawable-night/ic_app.xml -->
+<!-- icona scura = android:icon (0.1.5: regola comune, la chiara è ic_app_giorno via meta-data mg4.icona_giorno): riquadro come i pannelli notte del launcher (15171B), radio nel testo notte F2F3F5,
+     riga sotto nel blu notte 4FB3FF (prima 0B6BCB, poco visibile sul fondo scuro). Stesso disegno della versione chiara -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="96dp" android:height="96dp" android:viewportWidth="96" android:viewportHeight="96">
-    <path android:fillColor="#FFFFFFFF" android:pathData="M20,0h56a20,20 0 0 1 20,20v56a20,20 0 0 1 -20,20h-56a20,20 0 0 1 -20,-20v-56a20,20 0 0 1 20,-20z" />
-    <path android:strokeColor="#FF111318" android:strokeWidth="5" android:strokeLineCap="round" android:pathData="M30,32 L62,15" />
-    <path android:fillColor="#FF111318" android:pathData="M23,31h50a7,7 0 0 1 7,7v30a7,7 0 0 1 -7,7h-50a7,7 0 0 1 -7,-7v-30a7,7 0 0 1 7,-7z" />
-    <path android:fillColor="#FFFFFFFF" android:pathData="M60,42a11,11 0 1 0 0,22a11,11 0 1 0 0,-22z" />
-    <path android:fillColor="#FF111318" android:pathData="M60,50a3,3 0 1 0 0,6a3,3 0 1 0 0,-6z" />
-    <path android:fillColor="#FFFFFFFF" android:pathData="M25,44h17a2,2 0 0 1 0,4h-17a2,2 0 0 1 0,-4z M25,58h17a2,2 0 0 1 0,4h-17a2,2 0 0 1 0,-4z" />
-    <path android:fillColor="#FF0B6BCB" android:pathData="M20,86h56v4h-56z" />
+    <path android:fillColor="#FF15171B" android:pathData="M20,0h56a20,20 0 0 1 20,20v56a20,20 0 0 1 -20,20h-56a20,20 0 0 1 -20,-20v-56a20,20 0 0 1 20,-20z" />
+    <path android:strokeColor="#FFF2F3F5" android:strokeWidth="5" android:strokeLineCap="round" android:pathData="M30,32 L62,15" />
+    <path android:fillColor="#FFF2F3F5" android:pathData="M23,31h50a7,7 0 0 1 7,7v30a7,7 0 0 1 -7,7h-50a7,7 0 0 1 -7,-7v-30a7,7 0 0 1 7,-7z" />
+    <path android:fillColor="#FF15171B" android:pathData="M60,42a11,11 0 1 0 0,22a11,11 0 1 0 0,-22z" />
+    <path android:fillColor="#FFF2F3F5" android:pathData="M60,50a3,3 0 1 0 0,6a3,3 0 1 0 0,-6z" />
+    <path android:fillColor="#FF15171B" android:pathData="M25,44h17a2,2 0 0 1 0,4h-17a2,2 0 0 1 0,-4z M25,58h17a2,2 0 0 1 0,4h-17a2,2 0 0 1 0,-4z" />
+    <path android:fillColor="#FF4FB3FF" android:pathData="M20,86h56v4h-56z" />
 </vector>

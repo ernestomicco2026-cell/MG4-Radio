@@ -1,6 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- generato da i18n.py: non modificare a mano -->
 <resources>
+    <string name="g_about" formatted="false">Información</string>
+    <string name="s_license" formatted="false">Licencia</string>
+    <string name="s_license_sub" formatted="false">Software libre, GNU GPL-3.0 o posterior</string>
+    <string name="lic_copy">%1$s © 2026 Ernesto Micco y los autores de las contribuciones</string>
+    <string name="lic_free" formatted="false">Es software libre con licencia GNU GPL-3.0 o posterior: puedes usarlo, estudiarlo, modificarlo y redistribuirlo con la misma licencia.</string>
+    <string name="lic_warranty" formatted="false">Se ofrece sin ninguna garantía.</string>
+    <string name="lic_source">Código fuente: %1$s</string>
+    <string name="lic_full_btn" formatted="false">Leer la licencia completa</string>
+    <string name="lic_full_title" formatted="false">Texto de la licencia (en inglés, como el original)</string>
+    <string name="lic_third" formatted="false">Partes de terceros</string>
+    <string name="lic_third_logos" formatted="false">Logos de las emisoras: de los mismos paquetes que los launcher MG4, descargados aparte; pertenecen a las emisoras.</string>
+    <string name="lic_third_saic" formatted="false">Interfaces del servicio de radio del coche (SAIC): solo para hablar con el servicio original, que no se modifica.</string>
+    <string name="lic_third_font" formatted="false">Fuente: la del sistema Android (Roboto, licencia Apache 2.0), no incluida en la app.</string>
+    <string name="lic_marks" formatted="false">Las marcas y logos de MG y SAIC pertenecen a sus propietarios.</string>
     <string name="gen_0" formatted="false">Noticias</string>
     <string name="gen_1" formatted="false">Deportes</string>
     <string name="gen_2" formatted="false">Palabra y cultura</string>
@@ -42,7 +56,6 @@
     <string name="g_open" formatted="false">App de radio original</string>
     <string name="g_rds" formatted="false">RDS y DAB</string>
     <string name="g_theme" formatted="false">Tema</string>
-    <string name="g_uninstall" formatted="false">Desinstalar</string>
     <string name="g_upd_log" formatted="false">Actualizaciones y registros</string>
     <string name="l_dab">Emisoras DAB · %1$d</string>
     <string name="l_empty_fav" formatted="false">Sin favoritas. Toca la estrella junto a una emisora para añadirla: son las mismas del launcher MG4.</string>

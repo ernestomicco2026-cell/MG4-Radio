@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright © 2026 Ernesto Micco e gli autori dei contributi
 package com.mg4.radio;
 
 /** Impostazioni del servizio radio (SWI68/SWI133): stesso ordine dei codici setFm…Config / getFm…Config. */

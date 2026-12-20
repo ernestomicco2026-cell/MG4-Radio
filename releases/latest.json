@@ -1,7 +1,7 @@
 {
-  "version": "0.1.4",
-  "apk": "releases/MG4Radio-0.1.4.apk",
-  "size": 211069,
-  "sha256": "704e5aed1492191231d304602c548ec55526823df3e499e7ff158186e12616bd",
-  "notes": "Versione ALPHA, molto acerba. Cartella comune più robusta: se all'avvio non si può scrivere, MG4 Radio riprova da sola e poi unisce preferiti ed elenco DAB salvati nell'app. Icona per tema chiaro e scuro."
+  "version": "0.1.5",
+  "apk": "releases/MG4Radio-0.1.5.apk",
+  "size": 239802,
+  "sha256": "f3bd27163e403015ddf8e867659c500714fa1226e0266d4fb6e12aec57138158",
+  "notes": "Versione ALPHA, molto acerba. Controllo aggiornamenti senza internet: «rinviato» invece di errore. X e ingranaggio come in tutte le app MG4. Voce Licenza (GNU GPL-3.0 o successive) in Sistema. Icone chiara e scura secondo il tema."
 }

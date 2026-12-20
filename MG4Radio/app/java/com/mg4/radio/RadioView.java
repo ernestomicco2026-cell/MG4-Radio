@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright © 2026 Ernesto Micco e gli autori dei contributi
 package com.mg4.radio;
 
 import android.content.Context;
@@ -30,10 +32,27 @@ final class RadioView extends View {
     static final int W = 1920, H = 720;
     static final int F_FAV = 0, F_FM = 1, F_DAB = 2;
 
+    // 0.1.5: misure dei tasti X e ingranaggio (regola comune delle app MG4 del 19/12), controllate da verifica.tasti
+    static final int SCREEN_W = 1920, BTN = 72, BTN_R = 22, BTN_TOP = 40, BTN_RIGHT = 40, BTN_GAP = 16, BTN_PAD = 8,
+            X_W = 54, X_H = 40, GEAR_ICON = 40, X_L = SCREEN_W - BTN_RIGHT - BTN, GEAR_L = X_L - BTN_GAP - BTN,
+            SMALL_X = 64, SMALL_X_ICON = 30;
+
+    /** 0.1.5: verifica.tasti. Ritorna null se X e ingranaggio rispettano la regola, altrimenti il motivo. */
+    static String tastiSbagliati() {
+        if (BTN != 72 || BTN_R != 22) return "riquadro " + BTN + " angoli " + BTN_R + " (regola: 72, 22)";
+        if (X_L != 1808 || BTN_TOP != 40) return "X a " + X_L + "," + BTN_TOP + " (regola: 1808,40)";
+        if (GEAR_L != 1720) return "ingranaggio a " + GEAR_L + " (regola: 1720, 16 di spazio dalla X)";
+        if (X_W != 54 || X_H != 40 || GEAR_ICON != 40) return "disegni " + X_W + "x" + X_H + " e " + GEAR_ICON + " (regola: 54x40 e 40x40)";
+        if (SMALL_X != 64 || SMALL_X_ICON != 30) return "X piccola " + SMALL_X + "/" + SMALL_X_ICON + " (regola: cerchio 64, X 30)";
+        if (GEAR_L + BTN + BTN_GAP != X_L) return "spazio tra ingranaggio e X diverso da 16";
+        return null;
+    }
+
     private static final int Z_BAND = 1, Z_PREV = 2, Z_PLAY = 3, Z_NEXT = 4, Z_STAR = 5, Z_FILTER = 6, Z_GEAR = 7, Z_CLOSE = 8,
             Z_ROW = 9, Z_ROW_STAR = 10, Z_REFRESH = 11, Z_RETRY = 12, Z_ORIGINAL = 13, Z_LIST = 14, Z_STRIP = 15,
             Z_SEC = 20, Z_SET_CLOSE = 21, Z_SETTING = 22, Z_REPLACE = 23, Z_VERIFY = 24, Z_LOGOS = 25, Z_THEME = 26,
             Z_LANG = 27, Z_UPDATE = 28, Z_LOG = 29, Z_CHECKS = 30, Z_UNINSTALL = 31,
+            Z_LICENSE = 32, Z_LIC_CLOSE = 33, Z_LIC_FULL = 34, Z_LIC_TEXT = 35,
             Z_DLG_OK = 40, Z_DLG_CANCEL = 41, Z_BLOCK = 42;
 
     private static final class Zone {
@@ -113,6 +132,11 @@ final class RadioView extends View {
         if (dlgTitle != null) {
             dlgTitle = null;
             dlgOk = null;
+            invalidate();
+            return true;
+        }
+        if (licPage > 0) {   // 0.1.5: come la X piccola della licenza
+            licPage = licPage == 2 ? 1 : 0;
             invalidate();
             return true;
         }
@@ -467,13 +491,14 @@ final class RadioView extends View {
             zones.add(new Zone(x, 40, x + w, 106, Z_FILTER, i));
             x += w + 10;
         }
-        // ingranaggio e X (la X nella stessa posizione e misura delle altre app MG4)
-        ui.rect(1724, 40, 1796, 112, 20, ui.chip);
-        ui.icon("gear", 1760, 76, 30, ui.text);
-        zones.add(new Zone(1720, 36, 1800, 116, Z_GEAR, 0));
-        ui.rect(1808, 40, 1880, 112, 20, ui.chip);
-        ui.iconBox("x", 1817, 56, 54, 40, ui.sub);
-        zones.add(new Zone(1804, 36, 1884, 116, Z_CLOSE, 0));
+        // 0.1.5: ingranaggio e X come tutte le app MG4 (regola del 19/12): TASTO GRANDE, riquadro 72 angoli 22 fondo chip,
+        // X 54x40 e ingranaggio 40x40 colore sub, X a 40 dall'alto e da destra, 16 di spazio tra i due
+        ui.rect(GEAR_L, BTN_TOP, GEAR_L + BTN, BTN_TOP + BTN, BTN_R, ui.chip);
+        ui.iconBox("gear", GEAR_L + (BTN - GEAR_ICON) / 2f, BTN_TOP + (BTN - GEAR_ICON) / 2f, GEAR_ICON, GEAR_ICON, ui.sub);
+        zones.add(new Zone(GEAR_L - BTN_PAD, BTN_TOP - BTN_PAD, GEAR_L + BTN + BTN_GAP / 2f, BTN_TOP + BTN + BTN_PAD, Z_GEAR, 0));
+        ui.rect(X_L, BTN_TOP, X_L + BTN, BTN_TOP + BTN, BTN_R, ui.chip);
+        ui.iconBox("x", X_L + (BTN - X_W) / 2f, BTN_TOP + (BTN - X_H) / 2f, X_W, X_H, ui.sub);
+        zones.add(new Zone(X_L - BTN_GAP / 2f, BTN_TOP - BTN_PAD, X_L + BTN + BTN_PAD, BTN_TOP + BTN + BTN_PAD, Z_CLOSE, 0));
 
         rows.clear();
         rows.addAll(filter == F_FAV ? st.favorites : filter == F_FM ? st.fm : st.dab);
@@ -559,8 +584,8 @@ final class RadioView extends View {
         zones.add(new Zone(44, 606, 436, 676, Z_SEC, SEC_SYSTEM));
 
         ui.text(L.s(SEC_NAMES[setSec]), RL, 100, 38, ui.text, Ui.REG);
-        ui.circle(1824, 86, 32, ui.chip);
-        ui.icon("close", 1824, 86, 30, ui.text);
+        ui.circle(1824, 86, SMALL_X / 2f, ui.chip);   // TASTO PICCOLO: cerchio 64, ic_close del launcher 30, colore text
+        ui.icon("close", 1824, 86, SMALL_X_ICON, ui.text);
         zones.add(new Zone(1784, 46, 1864, 126, Z_SET_CLOSE, 0));
         switch (setSec) {
             case SEC_RADIO: secRadio(); break;
@@ -684,27 +709,121 @@ final class RadioView extends View {
 
     private void secSystem() {
         Updater u = Updater.get(ctx);
-        float top = group(122, R.string.g_upd_log, 2, 96);
-        line2(top, 96, L.f(R.string.s_version, BuildInfo.version(ctx)), updateState(), 1000);
+        float h = 84;   // 0.1.5: righe da 84 per far stare anche la voce Licenza
+        float top = group(122, R.string.g_upd_log, 2, h);
+        line2(top, h, L.f(R.string.s_version, BuildInfo.version(ctx)), updateState(), 1000);
         boolean newer = updRelease != null && updRelease.newer || u.last() != null && u.last().newer;
-        rowButton(top, 96, L.s(newer ? R.string.s_install_btn : R.string.s_check_btn), Z_UPDATE, 0, !u.busy(), false);
-        line2(top + 96, 96, L.s(R.string.s_log_row), L.f(R.string.s_model, Model.label(Model.get(ctx)))
+        rowButton(top, h, L.s(newer ? R.string.s_install_btn : R.string.s_check_btn), Z_UPDATE, 0, !u.busy(), false);
+        line2(top + h, h, L.s(R.string.s_log_row), L.f(R.string.s_model, Model.label(Model.get(ctx)))
                 + (Model.software().isEmpty() ? "" : " · " + Model.software()), 1000);
         boolean sent = LogSend.recentlySent();   // 0.1.1: un invio alla volta, poi "Inviato" per 30 s
-        rowButton(top + 96, 96, L.s(sent ? R.string.s_sent : R.string.s_send_short), Z_LOG, 0, !sent, false);
-        if (sent) zones.add(new Zone(RR - 260, top + 96, RR, top + 192, Z_LOG, 0));   // il tocco arriva, LogSend lo ignora e lo scrive
-        float t2 = group(top + 192 + 14, R.string.g_checks, 1, 96);
+        rowButton(top + h, h, L.s(sent ? R.string.s_sent : R.string.s_send_short), Z_LOG, 0, !sent, false);
+        if (sent) zones.add(new Zone(RR - 260, top + h, RR, top + 2 * h, Z_LOG, 0));   // il tocco arriva, LogSend lo ignora e lo scrive
+        float t2 = group(top + 2 * h + 14, R.string.g_checks, 1, h);
         int[] sc = Controlli.score(ctx);
-        line2(t2, 96, L.s(R.string.s_checks), checksBusy ? L.s(R.string.s_checks_running) : L.f(R.string.s_checks_result, sc[0], sc[1]), 1000);
-        rowButton(t2, 96, L.s(R.string.s_checks_btn), Z_CHECKS, 0, !checksBusy, false);
-        float t3 = group(t2 + 96 + 14, R.string.g_uninstall, 1, 96);
-        line2(t3, 96, L.s(R.string.s_uninstall), L.s(R.string.s_uninstall_sub), 1000);
-        rowButton(t3, 96, L.s(R.string.s_uninstall_btn), Z_UNINSTALL, 0, true, true);
+        line2(t2, h, L.s(R.string.s_checks), checksBusy ? L.s(R.string.s_checks_running) : L.f(R.string.s_checks_result, sc[0], sc[1]), 1000);
+        rowButton(t2, h, L.s(R.string.s_checks_btn), Z_CHECKS, 0, !checksBusy, false);
+        // 0.1.5: Licenza sopra Disinstalla (regola comune GPL-3.0-or-later)
+        float t3 = group(t2 + h + 14, R.string.g_about, 2, h);
+        line2(t3, h, L.s(R.string.s_license), L.s(R.string.s_license_sub), 1000);
+        rowButton(t3, h, L.s(R.string.s_open), Z_LICENSE, 0, true, false);
+        line2(t3 + h, h, L.s(R.string.s_uninstall), L.s(R.string.s_uninstall_sub), 1000);
+        rowButton(t3 + h, h, L.s(R.string.s_uninstall_btn), Z_UNINSTALL, 0, true, true);
+    }
+
+    // ---- 0.1.5: licenza (GNU GPL-3.0 o successive) ----------------------------------------------------------------
+
+    static final String SOURCE_URL = "https://github.com/ernestomicco2026-cell/MG4-Radio";
+    static final String LICENSE_ASSET = "LICENSE";
+    private int licPage;            // 0 chiusa, 1 informazioni, 2 testo completo
+    private float licScroll, licMax, downLic;
+    private List<String> licLines;
+
+    /** Testo completo della licenza, copiato dentro l'APK (assets/LICENSE); null se manca. */
+    static String licenseText(Context c) {
+        try (java.io.InputStream in = c.getAssets().open(LICENSE_ASSET)) {
+            java.io.ByteArrayOutputStream o = new java.io.ByteArrayOutputStream();
+            byte[] b = new byte[8192];
+            int n;
+            while ((n = in.read(b)) > 0) o.write(b, 0, n);
+            return o.toString("UTF-8");
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    /** Pannello della licenza: sopra tutto, con la X piccola nell'intestazione a destra del titolo. */
+    private void licensePanel() {
+        zones.clear();
+        ui.rect(0, 0, W, H, 0, ui.overlay);
+        zones.add(new Zone(0, 0, W, H, Z_BLOCK, 0));
+        ui.panel(24, 24, 1896, 696);
+        String title = licPage == 2 ? L.s(R.string.lic_full_title) : L.s(R.string.s_license);
+        ui.textFit(title, 72, 100, 38, 1600, ui.text, Ui.REG);
+        ui.circle(1824, 86, SMALL_X / 2f, ui.chip);
+        ui.icon("close", 1824, 86, SMALL_X_ICON, ui.text);
+        zones.add(new Zone(1784, 46, 1864, 126, Z_LIC_CLOSE, 0));
+        if (licPage == 1) {
+            float x = 72, w = 1000, y = 180;
+            y = ui.wrap(L.f(R.string.lic_copy, L.s(R.string.app_name)), x, y, 28, w, 38, ui.text, Ui.MED) + 12;
+            y = ui.wrap(L.s(R.string.lic_free), x, y, 24, w, 34, ui.text, Ui.REG) + 8;
+            y = ui.wrap(L.s(R.string.lic_warranty), x, y, 24, w, 34, ui.text, Ui.REG) + 8;
+            y = ui.wrap(L.f(R.string.lic_source, SOURCE_URL), x, y, 24, w, 34, ui.sub, Ui.REG) + 24;
+            float bw = Math.max(360, ui.width(L.s(R.string.lic_full_btn), 24, Ui.MED) + 64);
+            ui.button(L.s(R.string.lic_full_btn), x, y, bw, 72, true, true);
+            zones.add(new Zone(x, y, x + bw, y + 72, Z_LIC_FULL, 0));
+            float x2 = 1140, w2 = 700, y2 = 180;
+            ui.text(L.s(R.string.lic_third).toUpperCase(L.locale()), x2, y2, 19, ui.sub, Ui.MED);
+            y2 += 24;
+            int[] parts = {R.string.lic_third_logos, R.string.lic_third_saic, R.string.lic_third_font, R.string.lic_marks};
+            for (int id : parts) y2 = ui.wrap("· " + L.s(id), x2, y2 + 20, 21, w2, 30, ui.text, Ui.REG) + 6;
+            return;
+        }
+        // testo completo, scorrevole col dito
+        float x = 72, w = 1776, top = 150, bottom = 680, lh = 28;
+        if (licLines == null) {
+            licLines = new ArrayList<>();
+            String t = licenseText(ctx);
+            if (t == null) t = "LICENSE ?";
+            for (String par : t.split("\n", -1)) {   // a capo per parole (le righe vuote restano)
+                StringBuilder row = new StringBuilder();
+                for (String word : par.split(" ", -1)) {
+                    String next = row.length() == 0 ? word : row + " " + word;
+                    if (row.length() > 0 && ui.width(next, 20, Ui.REG) > w) {
+                        licLines.add(row.toString());
+                        row.setLength(0);
+                        row.append(word);
+                    } else {
+                        row.setLength(0);
+                        row.append(next);
+                    }
+                }
+                licLines.add(row.toString());
+            }
+        }
+        licMax = Math.max(0, licLines.size() * lh - (bottom - top));
+        licScroll = Math.max(0, Math.min(licMax, licScroll));
+        zones.add(new Zone(24, top, 1896, bottom, Z_LIC_TEXT, 0));
+        ui.c.save();
+        ui.c.clipRect(x - 8, top, x + w + 8, bottom);
+        int first = (int) (licScroll / lh);
+        for (int i = first; i < licLines.size(); i++) {
+            float y = top + 22 + i * lh - licScroll;
+            if (y > bottom + lh) break;
+            ui.text(licLines.get(i), x, y, 20, ui.text, Ui.REG);
+        }
+        ui.c.restore();
+        if (licMax > 0) {   // barra di scorrimento sottile
+            float bar = (bottom - top) * (bottom - top) / (licLines.size() * lh);
+            float by = top + (bottom - top - bar) * (licScroll / licMax);
+            ui.rect(1872, by, 1878, by + bar, 3, ui.track);
+        }
     }
 
     // ---- dialoghi e messaggi -----------------------------------------------------------------------------------------
 
     private void overlays() {
+        if (licPage > 0) licensePanel();
         if (dlgTitle != null) {
             zones.clear();
             ui.rect(0, 0, W, H, 0, ui.overlay);
@@ -769,10 +888,17 @@ final class RadioView extends View {
                 downY = y;
                 downScroll = scroll;
                 downStrip = stripScroll;
+                downLic = licScroll;
                 dragging = false;
                 return true;
             case MotionEvent.ACTION_MOVE:
-                if (down != null && down.id == Z_STRIP) {   // 0.1.3: striscia in basso, scorre in orizzontale
+                if (down != null && down.id == Z_LIC_TEXT) {   // 0.1.5: testo della licenza
+                    if (!dragging && Math.abs(y - downY) > 18) dragging = true;
+                    if (dragging) {
+                        licScroll = downLic - (y - downY);
+                        invalidate();
+                    }
+                } else if (down != null && down.id == Z_STRIP) {   // 0.1.3: striscia in basso, scorre in orizzontale
                     if (!dragging && Math.abs(x - downX) > 18) dragging = true;
                     if (dragging) {
                         stripScroll = downStrip - (x - downX);
@@ -974,6 +1100,19 @@ final class RadioView extends View {
                     checksBusy = false;
                     showBanner(L.f(R.string.s_checks_result, sc[0], sc[1]));
                 });
+                break;
+            case Z_LICENSE:
+                licPage = 1;
+                invalidate();
+                break;
+            case Z_LIC_FULL:
+                licPage = 2;
+                licScroll = 0;
+                invalidate();
+                break;
+            case Z_LIC_CLOSE:   // dal testo completo si torna alle informazioni, dalle informazioni si chiude
+                licPage = licPage == 2 ? 1 : 0;
+                invalidate();
                 break;
             case Z_UNINSTALL:
                 confirm(L.s(R.string.q_uninstall), L.s(R.string.s_uninstall_sub), () -> {

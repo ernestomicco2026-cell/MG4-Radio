@@ -1,6 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- generato da i18n.py: non modificare a mano -->
 <resources>
+    <string name="g_about" formatted="false">About</string>
+    <string name="s_license" formatted="false">License</string>
+    <string name="s_license_sub" formatted="false">Free software, GNU GPL-3.0 or later</string>
+    <string name="lic_copy">%1$s © 2026 Ernesto Micco and the authors of the contributions</string>
+    <string name="lic_free" formatted="false">It is free software under the GNU GPL-3.0 or later: you may use, study, modify and redistribute it under the same license.</string>
+    <string name="lic_warranty" formatted="false">It comes with no warranty.</string>
+    <string name="lic_source">Source code: %1$s</string>
+    <string name="lic_full_btn" formatted="false">Read the full license</string>
+    <string name="lic_full_title" formatted="false">License text</string>
+    <string name="lic_third" formatted="false">Third-party parts</string>
+    <string name="lic_third_logos" formatted="false">Station logos: from the same packs as the MG4 launchers, downloaded separately; they belong to the broadcasters.</string>
+    <string name="lic_third_saic" formatted="false">Car radio service interfaces (SAIC): used only to talk to the original service, which is not modified.</string>
+    <string name="lic_third_font" formatted="false">Font: Android\'s system font (Roboto, Apache 2.0 license), not included in the app.</string>
+    <string name="lic_marks" formatted="false">MG and SAIC trademarks and logos belong to their owners.</string>
     <string name="gen_0" formatted="false">News</string>
     <string name="gen_1" formatted="false">Sport</string>
     <string name="gen_2" formatted="false">Talk and culture</string>
@@ -42,7 +56,6 @@
     <string name="g_open" formatted="false">Original radio app</string>
     <string name="g_rds" formatted="false">RDS and DAB</string>
     <string name="g_theme" formatted="false">Theme</string>
-    <string name="g_uninstall" formatted="false">Uninstall</string>
     <string name="g_upd_log" formatted="false">Updates and logs</string>
     <string name="l_dab">DAB stations · %1$d</string>
     <string name="l_empty_fav" formatted="false">No favourites. Tap the star next to a station to add it: favourites are the same as in the MG4 launcher.</string>

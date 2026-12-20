@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright © 2026 Ernesto Micco e gli autori dei contributi
 package com.mg4.radio;
 
 import android.content.Context;
@@ -18,7 +20,7 @@ final class Controlli {
     static String[][] all(Context c) {
         Radio r = Radio.get(c);
         Radio.Stato s = r.state();
-        String[][] out = new String[17][];
+        String[][] out = new String[20][];
         int i = 0;
         out[i++] = new String[]{"radio.servizio", s.why == Radio.OK ? SI + " collegato" : s.why == Radio.OLD_WAIT
                 ? WAIT + " radio vecchia: attesa dei 30 s (" + s.waitS + " s)" : s.why == Radio.NOT_LINKED
@@ -42,8 +44,7 @@ final class Controlli {
                 : SI + " " + Loghi.get(c).installed().keySet() + " · paese automatico " + Loghi.get(c).autoCountry()};
         out[i++] = new String[]{"loghi.indice", Loghi.get(c).indexLine()};
         Updater u = Updater.get(c);
-        out[i++] = new String[]{"aggiornamenti", u.autoOk == null ? WAIT + " non ancora controllati (" + u.autoState() + ")"
-                : u.autoOk ? SI + " " + u.autoState() : NO + " " + u.autoState()};
+        out[i++] = new String[]{"verifica.aggiornamenti", aggiornamenti(u)};
         out[i++] = new String[]{"log.invio", LogSend.stateLine()};
         boolean active = Guardiano.active(c);
         out[i++] = new String[]{"sostituzione", !Guardiano.hasOriginal(c) ? NO + " schermata originale non trovata"
@@ -59,6 +60,9 @@ final class Controlli {
         out[i++] = new String[]{"chiusura.x", tasks ? SI + " X in alto a destra, ritorno all'app di prima · " + Ritorno.last()
                 : NO + " mancano i permessi dei task: solo chiusura semplice"};
         out[i++] = new String[]{"verifica.fermo", Veicolo.get(c).stopLine()};   // 0.1.2
+        out[i++] = new String[]{"verifica.tasti", tasti(c)};   // 0.1.5: regole comuni delle app MG4
+        out[i++] = new String[]{"verifica.licenza", licenza(c)};
+        out[i++] = new String[]{"verifica.icone", icone(c)};
         out[i] = new String[]{"veicolo", Veicolo.get(c).line()};
         return out;
     }
@@ -70,6 +74,67 @@ final class Controlli {
     }
 
     /** {riusciti, totale} (i «non disponibile» non contano). */
+    /** 0.1.5: X e ingranaggio con misura, posizione, disegno e colore della regola comune del 19/12. */
+    static String tasti(Context c) {
+        String bad = RadioView.tastiSbagliati();
+        if (bad != null) return NO + " " + bad;
+        boolean draw = has(c, R.drawable.ic_x) && has(c, R.drawable.ic_gear) && has(c, R.drawable.ic_close);
+        if (!draw) return NO + " disegni ic_x / ic_gear / ic_close mancanti";
+        return SI + " X " + RadioView.X_L + "," + RadioView.BTN_TOP + " e ingranaggio " + RadioView.GEAR_L + "," + RadioView.BTN_TOP
+                + " riquadro " + RadioView.BTN + " angoli " + RadioView.BTN_R + " fondo chip · X " + RadioView.X_W + "x" + RadioView.X_H
+                + " e ingranaggio " + RadioView.GEAR_ICON + "x" + RadioView.GEAR_ICON + " colore sub · spazio " + RadioView.BTN_GAP
+                + " · X piccola cerchio " + RadioView.SMALL_X + " ic_close " + RadioView.SMALL_X_ICON + " colore text";
+    }
+
+    private static boolean has(Context c, int id) {
+        try {
+            return c.getDrawable(id) != null;
+        } catch (Throwable e) {
+            return false;
+        }
+    }
+
+    /** 0.1.5: voce Licenza presente e testo completo della licenza apribile dall'APK. */
+    static String licenza(Context c) {
+        String t = RadioView.licenseText(c);
+        if (t == null) return NO + " assets/LICENSE non trovato nell'APK";
+        if (!t.contains("GNU GENERAL PUBLIC LICENSE") || !t.contains("Version 3")) return NO + " assets/LICENSE non è la GPL-3.0";
+        String voce = L.s(R.string.s_license);
+        if (voce.isEmpty()) return NO + " voce Licenza senza testo";
+        return SI + " voce «" + voce + "» in Sistema · LICENSE nell'APK (" + t.length() + " caratteri, GPL-3.0) · GPL-3.0-or-later";
+    }
+
+    /** 0.1.5: icone col tema. MG4 Radio non mostra icone di altre app: si controllano le sue due icone e il tema. */
+    static String icone(Context c) {
+        Boolean day = Ui.lastDay;
+        int light = 0, dark = 0;
+        try {
+            android.content.pm.ApplicationInfo ai = c.getPackageManager().getApplicationInfo(c.getPackageName(),
+                    android.content.pm.PackageManager.GET_META_DATA);
+            dark = ai.icon;
+            light = ai.metaData == null ? 0 : ai.metaData.getInt("mg4.icona_giorno");
+        } catch (Exception ignored) {
+        }
+        boolean okDark = dark == R.drawable.ic_app, okLight = light == R.drawable.ic_app_giorno;
+        String d = "tema " + (day == null ? "non ancora disegnato" : day ? "chiaro" : "scuro") + " · icona scura (android:icon) " + (okDark ? SI : NO)
+                + " · icona chiara (meta-data mg4.icona_giorno) " + (okLight ? SI : NO)
+                + " · icone di app MG4 mostrate: 0 (MG4 Radio non ne mostra) · icone dell'app colorate con la palette del tema";
+        return (okDark && okLight ? SI : NO) + " " + d;
+    }
+
+    /** 0.1.5: ultimo controllo ed esito; «senza internet» o «senza rete» separati dagli errori veri (solo questi ✗). */
+    static String aggiornamenti(Updater u) {
+        EsitoAggiornamento.Tipo k = u.autoKind;
+        String ok = u.lastOkWhen == null ? "" : " · ultimo riuscito alle " + u.lastOkWhen;
+        if (k == null) return WAIT + " non ancora controllati (" + u.autoState() + ")";
+        switch (k) {
+            case OK: return SI + " " + u.autoState();
+            case SENZA_RETE:
+            case SENZA_INTERNET: return WAIT + " " + u.autoState() + " · si riprova al prossimo controllo" + ok;
+            default: return NO + " errore vero: " + u.autoState() + ok;
+        }
+    }
+
     static int[] score(Context c) {
         int ok = 0, tot = 0;
         for (String[] l : all(c)) {

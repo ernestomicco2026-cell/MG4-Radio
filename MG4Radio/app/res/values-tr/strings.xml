@@ -1,6 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- generato da i18n.py: non modificare a mano -->
 <resources>
+    <string name="g_about" formatted="false">Hakkında</string>
+    <string name="s_license" formatted="false">Lisans</string>
+    <string name="s_license_sub" formatted="false">Özgür yazılım, GNU GPL-3.0 veya sonrası</string>
+    <string name="lic_copy">%1$s © 2026 Ernesto Micco ve katkı sahipleri</string>
+    <string name="lic_free" formatted="false">GNU GPL-3.0 veya sonrası lisanslı özgür yazılımdır: aynı lisansla kullanabilir, inceleyebilir, değiştirebilir ve dağıtabilirsin.</string>
+    <string name="lic_warranty" formatted="false">Hiçbir garanti olmadan sunulur.</string>
+    <string name="lic_source">Kaynak kod: %1$s</string>
+    <string name="lic_full_btn" formatted="false">Lisansın tamamını oku</string>
+    <string name="lic_full_title" formatted="false">Lisans metni (aslı gibi İngilizce)</string>
+    <string name="lic_third" formatted="false">Üçüncü taraf parçalar</string>
+    <string name="lic_third_logos" formatted="false">İstasyon logoları: MG4 başlatıcılarıyla aynı paketlerden, ayrıca indirilir; yayıncılara aittir.</string>
+    <string name="lic_third_saic" formatted="false">Aracın radyo hizmeti arayüzleri (SAIC): yalnızca değiştirilmeyen orijinal hizmetle konuşmak için kullanılır.</string>
+    <string name="lic_third_font" formatted="false">Yazı tipi: Android sistem yazı tipi (Roboto, Apache 2.0 lisansı), uygulamaya dahil değil.</string>
+    <string name="lic_marks" formatted="false">MG ve SAIC markaları ile logoları sahiplerine aittir.</string>
     <string name="gen_0" formatted="false">Haber</string>
     <string name="gen_1" formatted="false">Spor</string>
     <string name="gen_2" formatted="false">Söyleşi ve kültür</string>
@@ -42,7 +56,6 @@
     <string name="g_open" formatted="false">Orijinal radyo uygulaması</string>
     <string name="g_rds" formatted="false">RDS ve DAB</string>
     <string name="g_theme" formatted="false">Tema</string>
-    <string name="g_uninstall" formatted="false">Kaldır</string>
     <string name="g_upd_log" formatted="false">Güncellemeler ve kayıtlar</string>
     <string name="l_dab">DAB istasyonları · %1$d</string>
     <string name="l_empty_fav" formatted="false">Favori yok. Eklemek için istasyonun yanındaki yıldıza dokun: favoriler MG4 launcher ile aynıdır.</string>

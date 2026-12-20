@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright © 2026 Ernesto Micco e gli autori dei contributi
 package com.mg4.radio;
 
 import android.app.PendingIntent;
@@ -137,12 +139,15 @@ final class Updater {
         Diag.put("aggiornamento.rete", Rete.name(net0));
         if (net0 == Rete.NONE) {   // 0.1.1: senza rete niente richiesta e niente errore ripetuto
             autoState = "controllo alle " + when + " rinviato: senza rete";
-            errorOncePerDay();
+            autoKind = EsitoAggiornamento.Tipo.SENZA_RETE;
+            oncePerDay(EsitoAggiornamento.Tipo.SENZA_RETE);
             return;
         }
         try {
             Release r = latest();
             autoOk = true;
+            autoKind = EsitoAggiornamento.Tipo.OK;
+            lastOkWhen = when;
             String mine = BuildInfo.version(ctx);
             boolean forced = !r.minima.isEmpty() && compare(mine, r.minima) < 0;
             String base = "controllato alle " + when + " · installata " + mine + " · ultima " + (r.version.isEmpty() ? "-" : r.version)
@@ -181,21 +186,34 @@ final class Updater {
                 if (onNewer != null) onNewer.run();
             });
         } catch (Exception e) {
-            autoOk = false;
-            autoState = "controllo alle " + when + " non riuscito: " + msg(e);
-            errorOncePerDay();
+            // 0.1.5: la rete c'è ma internet no (nome non risolto, connessione rifiutata, tempo scaduto): niente ✗,
+            // si riprova al prossimo controllo. ✗ solo per gli errori veri (server, file, firma, sha256).
+            EsitoAggiornamento.Tipo t = EsitoAggiornamento.diErrore(e);
+            autoKind = t;
+            if (t == EsitoAggiornamento.Tipo.SENZA_INTERNET) {
+                autoState = "controllo alle " + when + " rinviato: senza internet (" + msg(e) + ")";
+            } else {
+                autoOk = false;
+                autoState = "controllo alle " + when + " non riuscito: " + msg(e);
+            }
+            oncePerDay(t);
         }
     }
+
+    /** 0.1.5: esito dell'ultimo controllo automatico (null = non ancora fatto) e ora dell'ultimo riuscito. */
+    volatile EsitoAggiornamento.Tipo autoKind;
+    volatile String lastOkWhen;
 
     /** Ultimo controllo automatico riuscito (null = non ancora fatto). Per i Controlli. */
     volatile Boolean autoOk;
 
-    /** Errore (404, rete assente, …): una riga al giorno nel log, niente ripetizioni. */
-    private void errorOncePerDay() {
+    /** Rete assente, internet assente o errore: nel log al massimo una riga al giorno per lo stesso motivo. */
+    private void oncePerDay(EsitoAggiornamento.Tipo t) {
         String day = new java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US).format(new java.util.Date(autoAt));
-        if (!day.equals(Store.updateErrorDay(ctx))) {
-            Store.setUpdateErrorDay(ctx, day);
-            Store.event(ctx, "aggiornamenti: " + autoState + " (prossima riga domani)");
+        EsitoAggiornamento.Giornaliera g = EsitoAggiornamento.Giornaliera.da(Store.updateErrorDay(ctx));
+        if (g.registra(day, t)) {
+            Store.setUpdateErrorDay(ctx, g.salva());
+            Store.event(ctx, "aggiornamenti: " + autoState + " (per questo motivo la prossima riga domani)");
         }
     }
 
@@ -216,7 +234,9 @@ final class Updater {
                 Store.event(ctx, "aggiornamenti: ultima " + (r.version.isEmpty() ? "nessuna" : r.version) + (r.newer ? " (nuova)" : ""));
             } catch (Exception e) {
                 status(L.f(R.string.u_check_failed, msg(e)), null, false);
-                Store.event(ctx, "aggiornamenti: controllo non riuscito " + e);
+                // 0.1.5: anche a mano, «senza internet» separato dagli errori veri
+                boolean off = EsitoAggiornamento.diErrore(e) == EsitoAggiornamento.Tipo.SENZA_INTERNET;
+                Store.event(ctx, "aggiornamenti: controllo a mano " + (off ? "rinviato: senza internet (" + msg(e) + ")" : "non riuscito " + e));
             }
         });
     }
@@ -283,6 +303,8 @@ final class Updater {
             json = text(RAW + "releases/latest.json", "application/json");
         }
         // latest.json come i launcher: campi alla radice (version, apk, size, sha256, notes)
+        String bad = EsitoAggiornamento.rispostaSbagliata(200, json);   // 0.1.5: file sbagliato = errore vero
+        if (bad != null) throw new Exception(bad);
         JSONObject o = new JSONObject(json);
         return parse(ctx, o);
     }
@@ -329,7 +351,7 @@ final class Updater {
         int code = c.getResponseCode();
         if (code != 200) {
             c.disconnect();
-            throw new Exception("HTTP " + code);
+            throw new Exception(EsitoAggiornamento.rispostaSbagliata(code, null));
         }
         try (InputStream in = c.getInputStream()) {
             ByteArrayOutputStream bo = new ByteArrayOutputStream();

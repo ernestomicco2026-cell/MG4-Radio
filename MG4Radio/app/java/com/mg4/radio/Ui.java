@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright © 2026 Ernesto Micco e gli autori dei contributi
 package com.mg4.radio;
 
 import android.graphics.Bitmap;
@@ -15,8 +17,12 @@ final class Ui {
     final boolean day;
     final int bg, panel, chip, track, text, sub, glow, shadow, battery, warm, warmBg, overlay, cold, danger;
 
+    /** 0.1.5: tema dell'ultima schermata disegnata (null = ancora nessuna), per verifica.icone. */
+    static volatile Boolean lastDay;
+
     Ui(boolean day) {
         this.day = day;
+        lastDay = day;
         if (day) {
             bg = 0xFFE6E8EB; panel = 0xFFFFFFFF; chip = 0xFFF1F3F5; track = 0xFFE1E4E8; text = 0xFF111318; sub = 0xFF555C66;
             glow = 0xFFC9D3E0; overlay = 0xEBFFFFFF; shadow = 0x1A000000; battery = 0xFF1E9E5A; warm = 0xFFFF7A3D; warmBg = 0xFFFFF1EA;

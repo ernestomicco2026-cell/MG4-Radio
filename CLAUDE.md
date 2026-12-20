@@ -88,9 +88,16 @@
 - `Result::NOT_INITIALIZED` (radio non sorgente attiva o DAB non pronto): avviso con pulsante Radio originale al posto
   della striscia per 45 s e 4 s di pausa sui comandi. Nessun comando automatico per far partire la radio.
   Impostazioni: Radio, Loghi, Apertura, Aspetto e lingua, Sistema; voci non permesse dall'auto nascoste.
-- Icona (0.1.4): `drawable/ic_app.xml` per il tema chiaro (riquadro FFFFFF, radio 111318, riga 0B6BCB) e
-  `drawable-night/ic_app.xml` per lo scuro (riquadro 15171B, radio F2F3F5, riga 4FB3FF). Stesso disegno e misure di
-  MG4 Energia; si cambiano sempre tutte e due insieme.
+- Icone (regola comune del 19/12, dalla 0.1.5): `android:icon` = `drawable/ic_app.xml` scura (riquadro 15171B, radio
+  F2F3F5, riga 4FB3FF); la chiara `drawable/ic_app_giorno.xml` (riquadro FFFFFF, radio 111318, riga 0B6BCB) è nel
+  meta-data `mg4.icona_giorno`. Niente più `drawable-night`. Stesso disegno e misure di MG4 Energia; si cambiano
+  sempre tutte e due insieme. Le icone disegnate dall'app usano solo i colori del tema. Verifica `verifica.icone`.
+- X e ingranaggio (regola comune del 19/12): TASTO GRANDE riquadro 72 angoli 22 fondo chip, X 54×40 e ingranaggio
+  40×40 colore sub; ingranaggio 1720–1792, X 1808–1880, y 40–112. X piccola dei pannelli: cerchio 64, ic_close 30
+  colore text. Costanti in `RadioView`, verifica `verifica.tasti`.
+- Aggiornamenti (0.1.5, `EsitoAggiornamento`): host non risolto, connessione rifiutata, tempo scaduto = «rinviato:
+  senza internet», niente ✗; ✗ solo per errori veri. Log al massimo una riga al giorno per lo stesso motivo. Verifica
+  `verifica.aggiornamenti`.
 - Screenshot in `docs/` (Robolectric, 1920×720, giorno e notte) e `docs/hero.png` con `tools/make_hero.py`.
 - README: changelog IT + EN senza date, pulsante PayPal, nota ALPHA.
 
@@ -117,4 +124,7 @@ cd MG4Radio && ./build.sh
   si sposta in cima a `CHANGELOG.md` (italiano e inglese), poi si scrive quella nuova.
 
 ## Licenza
-- Il codice è con licenza GNU GPL-3.0 (file `LICENSE`, paragrafo nel README): non toglierli. Il codice sorgente resta pubblico.
+- Licenza: GNU GPL-3.0 o successive (file `LICENSE`, paragrafo nel README, voce Licenza in Sistema, riga SPDX in cima
+  ai file di codice): non toglierli. Il codice sorgente resta pubblico.
+- Riga SPDX controllata da `python3 tools/controlla-spdx.py` (`--metti` la aggiunge); `build.sh` copia `LICENSE` dentro
+  l'APK come `assets/LICENSE`.
