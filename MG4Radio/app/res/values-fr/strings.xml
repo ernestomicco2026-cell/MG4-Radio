@@ -4,7 +4,7 @@
     <string name="g_about" formatted="false">À propos</string>
     <string name="s_license" formatted="false">Licence</string>
     <string name="s_license_sub" formatted="false">Logiciel libre, GNU GPL-3.0 ou ultérieure</string>
-    <string name="lic_copy">%1$s © 2026 Ernesto Micco et les auteurs des contributions</string>
+    <string name="lic_copy">%1$s © 2026 ernestomicco2026-cell et les auteurs des contributions</string>
     <string name="lic_free" formatted="false">C\'est un logiciel libre sous licence GNU GPL-3.0 ou ultérieure : vous pouvez l\'utiliser, l\'étudier, le modifier et le redistribuer sous la même licence.</string>
     <string name="lic_warranty" formatted="false">Il est fourni sans aucune garantie.</string>
     <string name="lic_source">Code source : %1$s</string>

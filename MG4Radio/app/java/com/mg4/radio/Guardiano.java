@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright © 2026 Ernesto Micco e gli autori dei contributi
+// Copyright © 2026 ernestomicco2026-cell e gli autori dei contributi
 package com.mg4.radio;
 
 import android.accessibilityservice.AccessibilityService;
@@ -189,6 +189,7 @@ public final class Guardiano extends AccessibilityService {
     @Override
     protected void onServiceConnected() {
         connected = true;
+        L.ensure(this);   // 0.1.6
         Diag.init(this);
         pkg = originalPkg(this);
         cls = originalCls(this);

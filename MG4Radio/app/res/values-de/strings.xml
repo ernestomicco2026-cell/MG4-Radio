@@ -4,7 +4,7 @@
     <string name="g_about" formatted="false">Info</string>
     <string name="s_license" formatted="false">Lizenz</string>
     <string name="s_license_sub" formatted="false">Freie Software, GNU GPL-3.0 oder später</string>
-    <string name="lic_copy">%1$s © 2026 Ernesto Micco und die Autoren der Beiträge</string>
+    <string name="lic_copy">%1$s © 2026 ernestomicco2026-cell und die Autoren der Beiträge</string>
     <string name="lic_free" formatted="false">Freie Software unter der GNU GPL-3.0 oder später: Du darfst sie nutzen, untersuchen, ändern und unter derselben Lizenz weitergeben.</string>
     <string name="lic_warranty" formatted="false">Sie wird ohne jede Gewährleistung bereitgestellt.</string>
     <string name="lic_source">Quellcode: %1$s</string>

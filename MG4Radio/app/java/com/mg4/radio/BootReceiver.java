@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright © 2026 Ernesto Micco e gli autori dei contributi
+// Copyright © 2026 ernestomicco2026-cell e gli autori dei contributi
 package com.mg4.radio;
 
 import android.content.BroadcastReceiver;
@@ -10,6 +10,7 @@ import android.content.Intent;
 public final class BootReceiver extends BroadcastReceiver {
     @Override
     public void onReceive(Context c, Intent i) {
+        L.ensure(c);   // 0.1.6
         Diag.init(c);
         Guardiano.ensureEnabled(c);
         Store.event(c, "avvio: " + (i == null ? "?" : i.getAction()));

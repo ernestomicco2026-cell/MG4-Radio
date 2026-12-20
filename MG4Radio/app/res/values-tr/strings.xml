@@ -4,7 +4,7 @@
     <string name="g_about" formatted="false">Hakkında</string>
     <string name="s_license" formatted="false">Lisans</string>
     <string name="s_license_sub" formatted="false">Özgür yazılım, GNU GPL-3.0 veya sonrası</string>
-    <string name="lic_copy">%1$s © 2026 Ernesto Micco ve katkı sahipleri</string>
+    <string name="lic_copy">%1$s © 2026 ernestomicco2026-cell ve katkı sahipleri</string>
     <string name="lic_free" formatted="false">GNU GPL-3.0 veya sonrası lisanslı özgür yazılımdır: aynı lisansla kullanabilir, inceleyebilir, değiştirebilir ve dağıtabilirsin.</string>
     <string name="lic_warranty" formatted="false">Hiçbir garanti olmadan sunulur.</string>
     <string name="lic_source">Kaynak kod: %1$s</string>

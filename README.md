@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-<a href="releases/MG4Radio-0.1.5.apk"><img alt="Scarica / Download 0.1.5 ALPHA" src="https://img.shields.io/badge/Scarica%20%2F%20Download-0.1.5%20ALPHA-0B6BCB?style=for-the-badge&logo=android&logoColor=white"></a>
+<a href="releases/MG4Radio-0.1.6.apk"><img alt="Scarica / Download 0.1.6 ALPHA" src="https://img.shields.io/badge/Scarica%20%2F%20Download-0.1.6%20ALPHA-0B6BCB?style=for-the-badge&logo=android&logoColor=white"></a>
 <a href="https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT"><img alt="Sostieni il progetto con PayPal · Support the project with PayPal" src="https://img.shields.io/badge/Sostieni%20%2F%20Support-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white"></a>
 </p>
 
@@ -134,7 +134,7 @@ così anche il launcher MG4 sa che può aprirla.
 ### Installazione
 
 ```bash
-adb install -r -f MG4Radio-0.1.5.apk
+adb install -r -f MG4Radio-0.1.6.apk
 ```
 
 L'APK è firmato con la chiave di piattaforma, come le altre app MG4. Alla prima apertura MG4 Radio attiva da sola il suo
@@ -175,18 +175,14 @@ Anche solo **2 €** sono un aiuto prezioso per continuare a sviluppare e provar
 
 ### Versioni
 
-#### 0.1.5 (ALPHA, molto acerba)
-- **Aggiornamenti senza internet**: se l'auto ha la rete ma internet non risponde (nome non trovato, connessione
-  rifiutata, tempo scaduto), il controllo dice «rinviato: senza internet» e riprova la volta dopo, invece di segnare un
-  errore. L'errore resta solo per i problemi veri (risposta del server sbagliata, file non valido, firma o SHA-256
-  diversi). Nel log al massimo una riga al giorno per lo stesso motivo.
-- **X e ingranaggio come in tutte le app MG4**: riquadri con angoli 22, ingranaggio 40×40 nel colore secondario, 16 di
-  spazio tra ingranaggio e X.
-- **Licenza**: nuova voce in Impostazioni → Sistema, sopra «Disinstalla», con copyright, licenza GNU GPL-3.0 o
-  successive, nessuna garanzia, indirizzo del codice sorgente, parti di terzi e il testo completo della licenza
-  (funziona anche senza internet). Riga SPDX in cima a ogni file di codice.
-- **Icone col tema**: l'icona scura resta quella dell'app, la chiara si legge dal meta-data `mg4.icona_giorno`, così
-  launcher, Store e Task Manager mostrano quella giusta per il tema.
+#### 0.1.6 (ALPHA, molto acerba)
+- **Copyright con il nome dell'account**: nella voce Licenza, nel README e in cima ai file di codice il copyright ora è
+  «ernestomicco2026-cell e gli autori dei contributi». La prova automatica controlla anche che il nome della persona non
+  compaia nel codice e nei testi.
+- **Voce Licenza mai vuota**: su alcune auto i controlli fatti senza aprire la schermata trovavano i testi non ancora
+  pronti e la voce Licenza risultava senza titolo. Ora i testi si preparano sempre, e se un testo manca nella lingua
+  scelta si usa l'inglese, poi l'italiano. Con una lingua dell'auto non tradotta (per esempio olandese) l'app è in
+  inglese. Nuova verifica `verifica.testi`.
 
 Le versioni precedenti sono in [`CHANGELOG.md`](CHANGELOG.md).
 
@@ -252,7 +248,7 @@ knows it can open it.
 ### Installation
 
 ```bash
-adb install -r -f MG4Radio-0.1.5.apk
+adb install -r -f MG4Radio-0.1.6.apk
 ```
 
 The APK is signed with the platform key, like the other MG4 apps. On first opening MG4 Radio turns on its accessibility
@@ -293,17 +289,14 @@ Even just **€2** is a real help to keep developing and testing new versions in
 
 ### Changelog
 
-#### 0.1.5 (ALPHA, very early)
-- **Updates without internet**: when the car has a network but internet does not answer (host not found, connection
-  refused, timeout), the check says «postponed: no internet» and tries again next time, instead of marking an error. The
-  error stays only for real problems (wrong server answer, invalid file, different signature or SHA-256). At most one log
-  line per day for the same reason.
-- **X and gear as in every MG4 app**: tiles with radius 22, 40×40 gear in the secondary colour, 16 between gear and X.
-- **License**: new item in Settings → System, above «Uninstall», with copyright, GNU GPL-3.0 or later, no warranty,
-  source code address, third-party parts and the full license text (works offline too). SPDX line at the top of every
-  code file.
-- **Icons following the theme**: the dark icon stays the app icon, the light one is read from the `mg4.icona_giorno`
-  meta-data, so launcher, Store and Task Manager show the right one for the theme.
+#### 0.1.6 (ALPHA, very early)
+- **Copyright with the account name**: in the License item, in the README and at the top of the code files the
+  copyright now reads «ernestomicco2026-cell and the authors of the contributions». The automatic check also makes
+  sure the person's name does not appear in code and texts.
+- **License item never empty**: on some cars the checks run without opening the screen found the texts not ready yet,
+  so the License item had no title. Texts are now always prepared, and if a text is missing in the chosen language
+  English is used, then Italian. With a car language that is not translated (e.g. Dutch) the app is in English. New
+  check `verifica.testi`.
 
 Earlier versions are in [`CHANGELOG.md`](CHANGELOG.md).
 
@@ -311,6 +304,6 @@ Earlier versions are in [`CHANGELOG.md`](CHANGELOG.md).
 
 ## Licenza / License
 
-**IT:** MG4 Radio è software libero: il codice di questo repository è pubblicato con licenza [GNU GPL-3.0 o successive (GPL-3.0-or-later)](LICENSE). Puoi usarlo, studiarlo, modificarlo e ridistribuirlo, a condizione di mantenere la stessa licenza, i crediti e il codice sorgente pubblico. È fornito senza alcuna garanzia. Copyright © 2026 Ernesto Micco e gli autori dei contributi. Marchi, loghi, file e materiali di terzi (compresi quelli di MG e SAIC) restano dei rispettivi proprietari.
+**IT:** MG4 Radio è software libero: il codice di questo repository è pubblicato con licenza [GNU GPL-3.0 o successive (GPL-3.0-or-later)](LICENSE). Puoi usarlo, studiarlo, modificarlo e ridistribuirlo, a condizione di mantenere la stessa licenza, i crediti e il codice sorgente pubblico. È fornito senza alcuna garanzia. Copyright © 2026 ernestomicco2026-cell e gli autori dei contributi. Marchi, loghi, file e materiali di terzi (compresi quelli di MG e SAIC) restano dei rispettivi proprietari.
 
-**EN:** MG4 Radio is free software: the code in this repository is released under the [GNU GPL-3.0 or later (GPL-3.0-or-later)](LICENSE) license. You may use, study, modify and redistribute it, provided you keep the same license, the credits and the source code public. It comes with no warranty. Copyright © 2026 Ernesto Micco and the authors of the contributions. Third-party trademarks, logos, files and materials (including those of MG and SAIC) belong to their owners.
+**EN:** MG4 Radio is free software: the code in this repository is released under the [GNU GPL-3.0 or later (GPL-3.0-or-later)](LICENSE) license. You may use, study, modify and redistribute it, provided you keep the same license, the credits and the source code public. It comes with no warranty. Copyright © 2026 ernestomicco2026-cell and the authors of the contributions. Third-party trademarks, logos, files and materials (including those of MG and SAIC) belong to their owners.

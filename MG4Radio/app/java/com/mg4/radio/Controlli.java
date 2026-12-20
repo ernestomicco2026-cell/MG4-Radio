@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright © 2026 Ernesto Micco e gli autori dei contributi
+// Copyright © 2026 ernestomicco2026-cell e gli autori dei contributi
 package com.mg4.radio;
 
 import android.content.Context;
@@ -18,9 +18,10 @@ final class Controlli {
 
     /** {nome, esito} di ogni controllo, con i valori già letti (nessuna chiamata all'auto: si può fare da ogni thread). */
     static String[][] all(Context c) {
+        L.ensure(c);   // 0.1.6: i controlli girano anche senza schermata aperta
         Radio r = Radio.get(c);
         Radio.Stato s = r.state();
-        String[][] out = new String[20][];
+        String[][] out = new String[21][];
         int i = 0;
         out[i++] = new String[]{"radio.servizio", s.why == Radio.OK ? SI + " collegato" : s.why == Radio.OLD_WAIT
                 ? WAIT + " radio vecchia: attesa dei 30 s (" + s.waitS + " s)" : s.why == Radio.NOT_LINKED
@@ -63,6 +64,7 @@ final class Controlli {
         out[i++] = new String[]{"verifica.tasti", tasti(c)};   // 0.1.5: regole comuni delle app MG4
         out[i++] = new String[]{"verifica.licenza", licenza(c)};
         out[i++] = new String[]{"verifica.icone", icone(c)};
+        out[i++] = new String[]{"verifica.testi", testi(c)};
         out[i] = new String[]{"veicolo", Veicolo.get(c).line()};
         return out;
     }
@@ -96,12 +98,39 @@ final class Controlli {
 
     /** 0.1.5: voce Licenza presente e testo completo della licenza apribile dall'APK. */
     static String licenza(Context c) {
+        L.ensure(c);   // 0.1.6: motivo del «senza testo» in 0.1.5: controllo fatto senza testi preparati
         String t = RadioView.licenseText(c);
         if (t == null) return NO + " assets/LICENSE non trovato nell'APK";
         if (!t.contains("GNU GENERAL PUBLIC LICENSE") || !t.contains("Version 3")) return NO + " assets/LICENSE non è la GPL-3.0";
         String voce = L.s(R.string.s_license);
-        if (voce.isEmpty()) return NO + " voce Licenza senza testo";
-        return SI + " voce «" + voce + "» in Sistema · LICENSE nell'APK (" + t.length() + " caratteri, GPL-3.0) · GPL-3.0-or-later";
+        if (voce.isEmpty()) return NO + " voce Licenza senza testo · lingua testi " + L.lang();
+        return SI + " voce «" + voce + "» in Sistema · LICENSE nell'APK (" + t.length() + " caratteri, GPL-3.0) · GPL-3.0-or-later"
+                + " · lingua testi " + L.lang();
+    }
+
+    /** 0.1.6: lingua di sistema, lingua usata per i testi e testi vuoti (dopo il ripiego inglese/italiano: devono essere 0). */
+    static String testi(Context c) {
+        L.ensure(c);
+        int total = 0, empty = 0;
+        StringBuilder which = new StringBuilder();
+        Class<?> strings = null;   // la classe dei testi generata (R$string), cercata per nome
+        for (Class<?> k : R.class.getDeclaredClasses()) if ("string".equals(k.getSimpleName())) strings = k;
+        if (strings == null) return NO + " testi non trovati";
+        for (java.lang.reflect.Field f : strings.getFields()) {
+            try {
+                int id = f.getInt(null);
+                total++;
+                if (L.s(id).trim().isEmpty()) {
+                    empty++;
+                    if (which.length() < 120) which.append(which.length() == 0 ? "" : ", ").append(f.getName());
+                }
+            } catch (Exception ignored) {
+            }
+        }
+        String d = "lingua di sistema " + L.systemLocale().toLanguageTag() + " · lingua usata " + L.lang()
+                + (Testi.tradotta(L.systemLocale().getLanguage()) ? "" : " (lingua di sistema non tradotta: inglese)")
+                + " · testi " + total + " · vuoti " + empty + (empty > 0 ? " (" + which + ")" : "");
+        return (empty == 0 && total > 0 ? SI : NO) + " " + d;
     }
 
     /** 0.1.5: icone col tema. MG4 Radio non mostra icone di altre app: si controllano le sue due icone e il tema. */

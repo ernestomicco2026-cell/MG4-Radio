@@ -4,6 +4,19 @@
 
 ## Italiano
 
+#### 0.1.5 (ALPHA, molto acerba)
+- **Aggiornamenti senza internet**: se l'auto ha la rete ma internet non risponde (nome non trovato, connessione
+  rifiutata, tempo scaduto), il controllo dice «rinviato: senza internet» e riprova la volta dopo, invece di segnare un
+  errore. L'errore resta solo per i problemi veri (risposta del server sbagliata, file non valido, firma o SHA-256
+  diversi). Nel log al massimo una riga al giorno per lo stesso motivo.
+- **X e ingranaggio come in tutte le app MG4**: riquadri con angoli 22, ingranaggio 40×40 nel colore secondario, 16 di
+  spazio tra ingranaggio e X.
+- **Licenza**: nuova voce in Impostazioni → Sistema, sopra «Disinstalla», con copyright, licenza GNU GPL-3.0 o
+  successive, nessuna garanzia, indirizzo del codice sorgente, parti di terzi e il testo completo della licenza
+  (funziona anche senza internet). Riga SPDX in cima a ogni file di codice.
+- **Icone col tema**: l'icona scura resta quella dell'app, la chiara si legge dal meta-data `mg4.icona_giorno`, così
+  launcher, Store e Task Manager mostrano quella giusta per il tema.
+
 #### 0.1.4 (ALPHA, molto acerba)
 - **Cartella comune più robusta**: se all'avvio la memoria non è pronta o la cartella `MG4` non si crea, MG4 Radio
   riprova da sola (dopo 30 secondi, dopo 2 minuti, poi all'apertura della schermata, al massimo 5 volte). Appena
@@ -52,6 +65,18 @@
 - Impostazioni come nel launcher, tema giorno e notte, 8 lingue, log, aggiornamenti automatici in Wi-Fi.
 
 ## English
+
+#### 0.1.5 (ALPHA, very early)
+- **Updates without internet**: when the car has a network but internet does not answer (host not found, connection
+  refused, timeout), the check says «postponed: no internet» and tries again next time, instead of marking an error. The
+  error stays only for real problems (wrong server answer, invalid file, different signature or SHA-256). At most one log
+  line per day for the same reason.
+- **X and gear as in every MG4 app**: tiles with radius 22, 40×40 gear in the secondary colour, 16 between gear and X.
+- **License**: new item in Settings → System, above «Uninstall», with copyright, GNU GPL-3.0 or later, no warranty,
+  source code address, third-party parts and the full license text (works offline too). SPDX line at the top of every
+  code file.
+- **Icons following the theme**: the dark icon stays the app icon, the light one is read from the `mg4.icona_giorno`
+  meta-data, so launcher, Store and Task Manager show the right one for the theme.
 
 #### 0.1.4 (ALPHA, very early)
 - **More robust shared folder**: if at start the storage is not ready or the `MG4` folder cannot be created, MG4 Radio

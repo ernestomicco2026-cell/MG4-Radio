@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright © 2026 Ernesto Micco e gli autori dei contributi
+// Copyright © 2026 ernestomicco2026-cell e gli autori dei contributi
 package com.mg4.radio;
 
 import android.content.Context;
@@ -177,6 +177,7 @@ public final class Store {
     private static long lastWrite;
 
     public static void event(Context c, String what) {
+        L.ensure(c);   // 0.1.6: testi pronti anche senza la schermata aperta
         String line;
         synchronized (Store.class) {
             line = new SimpleDateFormat("HH:mm:ss", Locale.US).format(new Date()) + "  " + what;
