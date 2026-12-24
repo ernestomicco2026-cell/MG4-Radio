@@ -196,6 +196,7 @@ abstract class Radio {
         s.at = System.currentTimeMillis();
         if (s.current != null && (before == null || !s.current.same(before))) changedAt = SystemClock.uptimeMillis();
         last = s;
+        if (s.why == OK) bootCheck(s);   // 0.1.7: prima lettura dopo l'accensione
         Loghi.get(ctx).noteListened(s.current, s.dabLogo);
         Listener l = listener;
         if (l != null) main.post(l::changed);
@@ -220,8 +221,41 @@ abstract class Radio {
         bg.post(() -> refreshNow(full));
     }
 
+    // ---- 0.1.7: niente partenza da sola all'accensione (issue MG4 Radio #1) ---------------------------------------
+
+    private static volatile boolean userCommand, bootChecked;
+    static volatile String avvio = Controlli.WAIT + " nessuna lettura ancora in questa accensione";
+
+    private void bootCheck(Stato s) {
+        if (!bootChecked) {
+            bootChecked = true;
+            long since = SystemClock.elapsedRealtime();
+            Avvio.Decisione d = Avvio.decidi(Store.lastSound(ctx), since, s.playing, userCommand,
+                    SystemClock.uptimeMillis() - Guardiano.voiceSeenAt < 60_000, Store.lastSoundBeforeOff(ctx));
+            avvio = Controlli.SI + " " + d.riga;
+            Store.event(ctx, "radio.avvio: " + d.riga + " · " + (since / 1000) + " s dall'accensione");
+            if (d.azione == Avvio.Azione.PAUSA && RadioVecchia.blocked(ctx)) {   // stesse protezioni dei comandi
+                Store.event(ctx, "radio.avvio: pausa non mandata, comandi fermi: " + RadioVecchia.reason());
+            } else if (d.azione == Avvio.Azione.PAUSA) {
+                Stazione cur = s.current;
+                bg.post(() -> {
+                    try {
+                        doPlay(false, cur);
+                        Store.event(ctx, "radio.avvio: pausa rimessa (stato salvato allo spegnimento)");
+                    } catch (Throwable e) {
+                        Store.event(ctx, "radio.avvio: pausa non riuscita " + e.getClass().getSimpleName());
+                    }
+                });
+                Store.setLastSound(ctx, false);
+                return;
+            }
+        }
+        Store.setLastSound(ctx, s.playing);   // stato da rispettare alla prossima accensione
+    }
+
     /** Comando dato dall'utente: sul thread di lavoro, con riga nel log e rilettura. done riceve null o l'errore. */
     protected void command(String what, Cmd c, java.util.function.Consumer<String> done) {
+        if (!Verifica.running()) userCommand = true;   // 0.1.7: comando dell'utente in questa accensione
         bg.post(() -> {
             String err = null;
             int why = last.why;

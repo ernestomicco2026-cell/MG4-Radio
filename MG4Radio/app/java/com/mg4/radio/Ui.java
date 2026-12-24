@@ -15,6 +15,8 @@ import android.graphics.Typeface;
  */
 final class Ui {
     final boolean day;
+    /** 0.1.7: fondo scurito delle finestre sopra (regola comune Novità, come Confirm.notice del launcher). */
+    final int dim;
     final int bg, panel, chip, track, text, sub, glow, shadow, battery, warm, warmBg, overlay, cold, danger;
 
     /** 0.1.5: tema dell'ultima schermata disegnata (null = ancora nessuna), per verifica.icone. */
@@ -22,6 +24,7 @@ final class Ui {
 
     Ui(boolean day) {
         this.day = day;
+        dim = day ? 0x66000000 : 0xB3000000;
         lastDay = day;
         if (day) {
             bg = 0xFFE6E8EB; panel = 0xFFFFFFFF; chip = 0xFFF1F3F5; track = 0xFFE1E4E8; text = 0xFF111318; sub = 0xFF555C66;
@@ -104,6 +107,23 @@ final class Ui {
         String out = s;
         while (out.length() > 2 && width(out, sz, tf) > maxW) out = out.substring(0, out.length() - 2) + "…";
         return text(out, x, y, sz, color, tf);
+    }
+
+    /** 0.1.7: righe di un testo a capo sulle parole, senza disegnare (per misurare la finestra Novità). */
+    java.util.List<String> lines(String s, float size, float maxW, Typeface tf) {
+        java.util.List<String> out = new java.util.ArrayList<>();
+        StringBuilder row = new StringBuilder();
+        for (String w : s.split(" ")) {
+            String next = row.length() == 0 ? w : row + " " + w;
+            if (width(next, size, tf) > maxW && row.length() > 0) {
+                out.add(row.toString());
+                row = new StringBuilder(w);
+            } else {
+                row = new StringBuilder(next);
+            }
+        }
+        if (row.length() > 0) out.add(row.toString());
+        return out;
     }
 
     /** Testo su più righe (a capo sulle parole); restituisce la y dopo l'ultima riga. */

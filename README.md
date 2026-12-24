@@ -32,7 +32,7 @@
 </p>
 
 <p align="center">
-<a href="releases/MG4Radio-0.1.6.apk"><img alt="Scarica / Download 0.1.6 ALPHA" src="https://img.shields.io/badge/Scarica%20%2F%20Download-0.1.6%20ALPHA-0B6BCB?style=for-the-badge&logo=android&logoColor=white"></a>
+<a href="releases/MG4Radio-0.1.7.apk"><img alt="Scarica / Download 0.1.7 ALPHA" src="https://img.shields.io/badge/Scarica%20%2F%20Download-0.1.7%20ALPHA-0B6BCB?style=for-the-badge&logo=android&logoColor=white"></a>
 <a href="https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT"><img alt="Sostieni il progetto con PayPal · Support the project with PayPal" src="https://img.shields.io/badge/Sostieni%20%2F%20Support-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white"></a>
 </p>
 
@@ -84,13 +84,19 @@
 <td width="50%" valign="top"><img src="docs/4-impostazioni-3-apertura-notte.png" alt="Apertura" width="100%"><br>
 <sub><b>Apertura</b>: al posto della radio originale solo dopo la verifica · <i><b>Opening</b>: instead of the original radio only after the check</i></sub></td>
 <td width="50%" valign="top"><img src="docs/4-impostazioni-5-sistema-giorno.png" alt="Sistema" width="100%"><br>
-<sub><b>Sistema</b>: aggiornamenti, log, controllo funzioni, Licenza, Disinstalla · <i><b>System</b>: updates, logs, function check, License, Uninstall</i></sub></td>
+<sub><b>Sistema</b>: aggiornamenti, log, controllo funzioni, modalità officina, Licenza, Disinstalla · <i><b>System</b>: updates, logs, function check, service mode, License, Uninstall</i></sub></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><img src="docs/7-licenza-notte.png" alt="Licenza" width="100%"><br>
 <sub><b>Licenza</b>: GNU GPL-3.0 o successive, codice sorgente, parti di terzi · <i><b>License</b>: GNU GPL-3.0 or later, source code, third-party parts</i></sub></td>
 <td width="50%" valign="top"><img src="docs/1b-piu-ascoltate-giorno.png" alt="Più ascoltate" width="100%"><br>
 <sub><b>Più ascoltate</b>: senza preferiti la striscia mostra le stazioni più ascoltate · <i><b>Most played</b>: with no favourites the strip shows the most played stations</i></sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/8-novita-corta-giorno.png" alt="Novità" width="100%"><br>
+<sub><b>Novità</b>: dopo un aggiornamento, una volta per versione · <i><b>What's new</b>: after an update, once per version</i></sub></td>
+<td width="50%" valign="top"><img src="docs/8-sistema-officina-attiva-notte.png" alt="Modalità officina" width="100%"><br>
+<sub><b>Modalità officina</b>: radio originale per qualche giorno, poi torna tutto da solo · <i><b>Service mode</b>: original radio for a few days, then everything comes back by itself</i></sub></td>
 </tr>
 </table>
 
@@ -158,7 +164,7 @@ così anche il launcher MG4 sa che può aprirla.
 ### Installazione
 
 ```bash
-adb install -r -f MG4Radio-0.1.6.apk
+adb install -r -f MG4Radio-0.1.7.apk
 ```
 
 L'APK è firmato con la chiave di piattaforma, come le altre app MG4. Alla prima apertura MG4 Radio attiva da sola il suo
@@ -199,14 +205,24 @@ Anche solo **2 €** sono un aiuto prezioso per continuare a sviluppare e provar
 
 ### Versioni
 
-#### 0.1.6 (ALPHA, molto acerba)
-- **Copyright con il nome dell'account**: nella voce Licenza, nel README e in cima ai file di codice il copyright ora è
-  «ernestomicco2026-cell e gli autori dei contributi». La prova automatica controlla anche che il nome della persona non
-  compaia nel codice e nei testi.
-- **Voce Licenza mai vuota**: su alcune auto i controlli fatti senza aprire la schermata trovavano i testi non ancora
-  pronti e la voce Licenza risultava senza titolo. Ora i testi si preparano sempre, e se un testo manca nella lingua
-  scelta si usa l'inglese, poi l'italiano. Con una lingua dell'auto non tradotta (per esempio olandese) l'app è in
-  inglese. Nuova verifica `verifica.testi`.
+#### 0.1.7 (ALPHA, molto acerba)
+- **Loghi più precisi, come nel launcher 2.0.2**: il logo si sceglie solo se il nome della stazione è uguale a quello
+  del logo, se ne è l'inizio esatto (almeno 4 caratteri, una parola intera, un solo logo possibile) o se il pacchetto
+  ha un alias. Niente più abbinamenti «a intuito», che davano loghi sbagliati. Una stazione con la sola frequenza,
+  senza nome RDS, resta senza logo. I loghi DAB salvati dall'app hanno il nome esatto della stazione e, quando si
+  riscaricano i loghi, gli abbinamenti si rifanno da capo. Nuova verifica `verifica.loghi`.
+- **All'accensione la radio non parte più da sola** (segnalazione su SWI133): MG4 Radio non dà mai il play da sola.
+  Se la radio era in pausa quando l'auto si è spenta e all'accensione riparte da sola, MG4 Radio la rimette in pausa
+  una volta, solo nei primi 2 minuti e solo se tu non hai toccato niente. Nuove righe `radio.avvio` e `verifica.avvio`.
+- **Disinstallazione con la strada di MG4 Store** (segnalazione su SWI133, dove non partiva): niente più schermata di
+  sistema. Prima rimette tutto com'era
+  (radio originale, chiave del launcher, accessibilità); se non riesce rimette a posto l'app e dice di disinstallarla
+  da MG4 Store. L'esito va sempre nel log.
+- **Modalità officina**: in Impostazioni → Sistema, per 1, 3 o 7 giorni, con «Termina». In officina si apre la radio
+  originale e si fermano aggiornamenti automatici e avvisi; alla scadenza torna tutto da solo, anche dopo un riavvio.
+  MG4 Radio segue anche l'officina comune di MG4 Store. Nuova verifica `verifica.officina`.
+- **Finestra Novità**: dopo un aggiornamento, alla prima apertura, un riquadro con le novità della versione (mai alla
+  prima installazione, mai in marcia, in retromarcia o durante una chiamata). Nuova verifica `verifica.novita`.
 
 Le versioni precedenti sono in [`CHANGELOG.md`](CHANGELOG.md).
 
@@ -272,7 +288,7 @@ knows it can open it.
 ### Installation
 
 ```bash
-adb install -r -f MG4Radio-0.1.6.apk
+adb install -r -f MG4Radio-0.1.7.apk
 ```
 
 The APK is signed with the platform key, like the other MG4 apps. On first opening MG4 Radio turns on its accessibility
@@ -313,14 +329,24 @@ Even just **€2** is a real help to keep developing and testing new versions in
 
 ### Changelog
 
-#### 0.1.6 (ALPHA, very early)
-- **Copyright with the account name**: in the License item, in the README and at the top of the code files the
-  copyright now reads «ernestomicco2026-cell and the authors of the contributions». The automatic check also makes
-  sure the person's name does not appear in code and texts.
-- **License item never empty**: on some cars the checks run without opening the screen found the texts not ready yet,
-  so the License item had no title. Texts are now always prepared, and if a text is missing in the chosen language
-  English is used, then Italian. With a car language that is not translated (e.g. Dutch) the app is in English. New
-  check `verifica.testi`.
+#### 0.1.7 (ALPHA, very early)
+- **More accurate logos, as in launcher 2.0.2**: a logo is chosen only if the station name is the same as the logo
+  name, if it is its exact start (at least 4 characters, a whole word, a single possible logo) or if the pack has an
+  alias. No more "best guess" matches, which gave wrong logos. A station with only its frequency and no RDS name has
+  no logo. DAB logos saved by the app use the exact station name, and when logos are downloaded again the matches start
+  from scratch. New check `verifica.loghi`.
+- **The radio no longer starts by itself at power-on** (reported on SWI133): MG4 Radio never presses play by itself.
+  If the radio was paused when the car was switched off and it starts by itself at power-on, MG4 Radio pauses it again
+  once, only in the first 2 minutes and only if you have not touched anything. New lines `radio.avvio` and
+  `verifica.avvio`.
+- **Uninstall through the MG4 Store route** (reported on SWI133, where it did not start): no more system screen. It first puts everything back
+  (original radio, launcher key, accessibility); if it fails it restores the app and tells you to uninstall it from
+  MG4 Store. The result always goes to the log.
+- **Service mode**: in Settings → System, for 1, 3 or 7 days, with "End". In service mode the original radio opens and
+  automatic updates and notices stop; when it expires everything comes back by itself, even after a restart. MG4 Radio
+  also follows the shared service mode of MG4 Store. New check `verifica.officina`.
+- **What's new window**: after an update, on first opening, a box with the version's news (never on first install,
+  never while driving, reversing or during a call). New check `verifica.novita`.
 
 Earlier versions are in [`CHANGELOG.md`](CHANGELOG.md).
 

@@ -162,6 +162,26 @@
     <string name="u_checking" formatted="false">A verificar…</string>
     <string name="u_download_pct">A transferir %1$d%%</string>
     <string name="u_downloading" formatted="false">A transferir…</string>
+    <string name="u_uninstall_failed" formatted="false">Não foi possível desinstalar. Desinstala pela MG4 Store</string>
+    <string name="of_title" formatted="false">Modo oficina</string>
+    <string name="of_sub" formatted="false">Durante alguns dias abre-se o rádio original; depois o MG4 Radio volta sozinho</string>
+    <string name="of_until">Modo oficina até %1$s</string>
+    <string name="of_store_until">Modo oficina da MG4 Store até %1$s</string>
+    <string name="of_d1" formatted="false">1 dia</string>
+    <string name="of_d3" formatted="false">3 dias</string>
+    <string name="of_d7" formatted="false">7 dias</string>
+    <string name="of_go" formatted="false">Ativar</string>
+    <string name="of_end" formatted="false">Terminar</string>
+    <string name="of_q_title" formatted="false">Ativar o modo oficina?</string>
+    <string name="of_q_text">Até %1$s abre-se o rádio original e as atualizações ficam em pausa. No fim, o MG4 Radio volta sozinho, como antes.</string>
+    <string name="of_end_title" formatted="false">Terminar o modo oficina?</string>
+    <string name="of_end_text">Está ativo até %1$s. O MG4 Radio volta já, como antes.</string>
+    <string name="of_replace">Modo oficina até %1$s: abre-se o rádio original</string>
+    <string name="nv_title">Novidades da versão %1$s</string>
+    <string name="nv_ok" formatted="false">OK</string>
+    <string name="nv_1" formatted="false">Logótipos das estações mais precisos: acabaram os logótipos errados</string>
+    <string name="nv_2" formatted="false">Ao ligar, o rádio já não arranca sozinho se o tinhas posto em pausa</string>
+    <string name="nv_3" formatted="false">Novo modo oficina em Definições → Sistema</string>
     <string name="u_failed">Falhou: %1$s</string>
     <string name="u_install_failed">Instalação falhou: %1$s</string>
     <string name="u_installing">A instalar %1$s…</string>

@@ -1,7 +1,7 @@
 {
-  "version": "0.1.6",
-  "apk": "releases/MG4Radio-0.1.6.apk",
-  "size": 239802,
-  "sha256": "35b367b0f323d61e346c287197b10b2ed8667f8db3939c502077e0ce0b76ff87",
-  "notes": "Versione ALPHA, molto acerba. Copyright con il nome dell'account (ernestomicco2026-cell). Voce Licenza mai vuota: testi sempre pronti, con ripiego su inglese e italiano."
+  "version": "0.1.7",
+  "apk": "releases/MG4Radio-0.1.7.apk",
+  "size": 264378,
+  "sha256": "0663cd4671b7b23126d200e9d2643f9ae7ebaf3c2da26d1b5d514f1ae487948b",
+  "notes": "ALPHA. Loghi più precisi, niente partenza da sola all'accensione, disinstallazione come MG4 Store, modalità officina, finestra Novità."
 }

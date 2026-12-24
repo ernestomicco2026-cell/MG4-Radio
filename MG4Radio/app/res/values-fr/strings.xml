@@ -162,6 +162,26 @@
     <string name="u_checking" formatted="false">Vérification…</string>
     <string name="u_download_pct">Téléchargement %1$d%%</string>
     <string name="u_downloading" formatted="false">Téléchargement…</string>
+    <string name="u_uninstall_failed" formatted="false">Désinstallation impossible. Désinstalle depuis MG4 Store</string>
+    <string name="of_title" formatted="false">Mode atelier</string>
+    <string name="of_sub" formatted="false">Pendant quelques jours, la radio d\'origine s\'ouvre, puis MG4 Radio revient toute seule</string>
+    <string name="of_until">Mode atelier jusqu\'au %1$s</string>
+    <string name="of_store_until">Mode atelier de MG4 Store jusqu\'au %1$s</string>
+    <string name="of_d1" formatted="false">1 jour</string>
+    <string name="of_d3" formatted="false">3 jours</string>
+    <string name="of_d7" formatted="false">7 jours</string>
+    <string name="of_go" formatted="false">Activer</string>
+    <string name="of_end" formatted="false">Terminer</string>
+    <string name="of_q_title" formatted="false">Activer le mode atelier ?</string>
+    <string name="of_q_text">Jusqu\'au %1$s, la radio d\'origine s\'ouvrira et les mises à jour seront suspendues. À l\'échéance, MG4 Radio revient toute seule, comme avant.</string>
+    <string name="of_end_title" formatted="false">Terminer le mode atelier ?</string>
+    <string name="of_end_text">Il est actif jusqu\'au %1$s. MG4 Radio revient tout de suite, comme avant.</string>
+    <string name="of_replace">Mode atelier jusqu\'au %1$s : la radio d\'origine s\'ouvre</string>
+    <string name="nv_title">Nouveautés de la version %1$s</string>
+    <string name="nv_ok" formatted="false">OK</string>
+    <string name="nv_1" formatted="false">Logos des stations plus précis : fini les mauvais logos</string>
+    <string name="nv_2" formatted="false">Au démarrage, la radio ne se lance plus toute seule si tu l\'avais mise en pause</string>
+    <string name="nv_3" formatted="false">Nouveau mode atelier dans Réglages → Système</string>
     <string name="u_failed">Échec : %1$s</string>
     <string name="u_install_failed">Installation échouée : %1$s</string>
     <string name="u_installing">Installation de la %1$s…</string>

@@ -258,4 +258,32 @@ public final class Store {
             if (log) Log.w(TAG, "diagnostica: " + e);
         }
     }
+
+    // ---- 0.1.7: suono allo spegnimento (in onda / in pausa), per non ripartire da soli all'accensione ----------------
+
+    static Boolean lastSound(Context c) {
+        SharedPreferences p = sp(c);
+        return p.contains("suono_ultimo") ? p.getBoolean("suono_ultimo", false) : null;
+    }
+
+    static void setLastSound(Context c, boolean playing) {
+        SharedPreferences p = sp(c);
+        long now = System.currentTimeMillis();
+        // si scrive al cambio, altrimenti al più una volta al minuto (serve l'ora dell'ultima volta che lo si è visto)
+        if (!p.contains("suono_ultimo") || p.getBoolean("suono_ultimo", false) != playing || now - p.getLong("suono_quando", 0) > 60_000)
+            p.edit().putBoolean("suono_ultimo", playing).putLong("suono_quando", now).apply();
+    }
+
+    /** Spegnimento: si annota l'ora (ACTION_SHUTDOWN). */
+    static void noteShutdown(Context c) {
+        sp(c).edit().putLong("spento_quando", System.currentTimeMillis()).commit();
+    }
+
+    /** Quanto prima dello spegnimento è stato visto lo stato del suono; -1 se non si sa. */
+    static long lastSoundBeforeOff(Context c) {
+        SharedPreferences p = sp(c);
+        long seen = p.getLong("suono_quando", 0), off = p.getLong("spento_quando", 0);
+        if (seen <= 0 || off <= 0 || off < seen) return -1;
+        return off - seen;
+    }
 }

@@ -21,7 +21,7 @@ final class Controlli {
         L.ensure(c);   // 0.1.6: i controlli girano anche senza schermata aperta
         Radio r = Radio.get(c);
         Radio.Stato s = r.state();
-        String[][] out = new String[21][];
+        String[][] out = new String[40][];   // 0.1.7: si accorcia alla fine
         int i = 0;
         out[i++] = new String[]{"radio.servizio", s.why == Radio.OK ? SI + " collegato" : s.why == Radio.OLD_WAIT
                 ? WAIT + " radio vecchia: attesa dei 30 s (" + s.waitS + " s)" : s.why == Radio.NOT_LINKED
@@ -51,6 +51,7 @@ final class Controlli {
         out[i++] = new String[]{"sostituzione", !Guardiano.hasOriginal(c) ? NO + " schermata originale non trovata"
                 : !r.tableKnown() ? NO + " tabella dei codici non nota: resta l'originale"
                 : !Store.replace(c) ? SI + " spenta a mano: resta l'originale"
+                : Officina.active(c) ? SI + " sospesa: modalità officina (resta l'originale)"
                 : active ? SI + " attiva (verifica riuscita)" : WAIT + " in attesa della verifica · " + Store.verifyResult(c)};
         String key = Guardiano.keyValue(c);
         out[i++] = new String[]{"chiave." + Guardiano.KEY, (active ? "1" : "0").equals(key) ? SI + " = " + key
@@ -65,8 +66,13 @@ final class Controlli {
         out[i++] = new String[]{"verifica.licenza", licenza(c)};
         out[i++] = new String[]{"verifica.icone", icone(c)};
         out[i++] = new String[]{"verifica.testi", testi(c)};
-        out[i] = new String[]{"veicolo", Veicolo.get(c).line()};
-        return out;
+        out[i++] = new String[]{"verifica.loghi", Loghi.get(c).matchLine(s.current)};   // 0.1.7
+        out[i++] = new String[]{"verifica.avvio", Radio.avvio};
+        out[i++] = new String[]{"verifica.officina", Officina.line(c)};
+        out[i++] = new String[]{"verifica.novita", Novita.line()};
+        out[i++] = new String[]{"disinstallazione", Disinstalla.line()};
+        out[i++] = new String[]{"veicolo", Veicolo.get(c).line()};
+        return java.util.Arrays.copyOf(out, i);
     }
 
     static String lines(Context c) {

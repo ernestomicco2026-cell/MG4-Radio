@@ -162,6 +162,26 @@
     <string name="u_checking" formatted="false">Checking…</string>
     <string name="u_download_pct">Downloading %1$d%%</string>
     <string name="u_downloading" formatted="false">Downloading…</string>
+    <string name="u_uninstall_failed" formatted="false">Uninstall failed. Uninstall from MG4 Store</string>
+    <string name="of_title" formatted="false">Service mode</string>
+    <string name="of_sub" formatted="false">For a few days the original radio opens, then MG4 Radio comes back by itself</string>
+    <string name="of_until">Service mode until %1$s</string>
+    <string name="of_store_until">MG4 Store service mode until %1$s</string>
+    <string name="of_d1" formatted="false">1 day</string>
+    <string name="of_d3" formatted="false">3 days</string>
+    <string name="of_d7" formatted="false">7 days</string>
+    <string name="of_go" formatted="false">Turn on</string>
+    <string name="of_end" formatted="false">End</string>
+    <string name="of_q_title" formatted="false">Turn on service mode?</string>
+    <string name="of_q_text">Until %1$s the original radio will open and updates will be paused. When it expires, MG4 Radio comes back by itself, as before.</string>
+    <string name="of_end_title" formatted="false">End service mode?</string>
+    <string name="of_end_text">It is on until %1$s. MG4 Radio comes back straight away, as before.</string>
+    <string name="of_replace">Service mode until %1$s: the original radio opens</string>
+    <string name="nv_title">What\'s new in version %1$s</string>
+    <string name="nv_ok" formatted="false">OK</string>
+    <string name="nv_1" formatted="false">More accurate station logos: no more wrong logos</string>
+    <string name="nv_2" formatted="false">At power-on the radio no longer starts by itself if you had paused it</string>
+    <string name="nv_3" formatted="false">New service mode in Settings → System</string>
     <string name="u_failed">Failed: %1$s</string>
     <string name="u_install_failed">Install failed: %1$s</string>
     <string name="u_installing">Installing %1$s…</string>

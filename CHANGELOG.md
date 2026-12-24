@@ -4,6 +4,15 @@
 
 ## Italiano
 
+#### 0.1.6 (ALPHA, molto acerba)
+- **Copyright con il nome dell'account**: nella voce Licenza, nel README e in cima ai file di codice il copyright ora è
+  «ernestomicco2026-cell e gli autori dei contributi». La prova automatica controlla anche che il nome della persona non
+  compaia nel codice e nei testi.
+- **Voce Licenza mai vuota**: su alcune auto i controlli fatti senza aprire la schermata trovavano i testi non ancora
+  pronti e la voce Licenza risultava senza titolo. Ora i testi si preparano sempre, e se un testo manca nella lingua
+  scelta si usa l'inglese, poi l'italiano. Con una lingua dell'auto non tradotta (per esempio olandese) l'app è in
+  inglese. Nuova verifica `verifica.testi`.
+
 #### 0.1.5 (ALPHA, molto acerba)
 - **Aggiornamenti senza internet**: se l'auto ha la rete ma internet non risponde (nome non trovato, connessione
   rifiutata, tempo scaduto), il controllo dice «rinviato: senza internet» e riprova la volta dopo, invece di segnare un
@@ -65,6 +74,15 @@
 - Impostazioni come nel launcher, tema giorno e notte, 8 lingue, log, aggiornamenti automatici in Wi-Fi.
 
 ## English
+
+#### 0.1.6 (ALPHA, very early)
+- **Copyright with the account name**: in the License item, in the README and at the top of the code files the
+  copyright now reads «ernestomicco2026-cell and the authors of the contributions». The automatic check also makes
+  sure the person's name does not appear in code and texts.
+- **License item never empty**: on some cars the checks run without opening the screen found the texts not ready yet,
+  so the License item had no title. Texts are now always prepared, and if a text is missing in the chosen language
+  English is used, then Italian. With a car language that is not translated (e.g. Dutch) the app is in English. New
+  check `verifica.testi`.
 
 #### 0.1.5 (ALPHA, very early)
 - **Updates without internet**: when the car has a network but internet does not answer (host not found, connection

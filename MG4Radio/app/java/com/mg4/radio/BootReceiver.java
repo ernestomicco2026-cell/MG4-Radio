@@ -13,6 +13,13 @@ public final class BootReceiver extends BroadcastReceiver {
         L.ensure(c);   // 0.1.6
         Diag.init(c);
         Guardiano.ensureEnabled(c);
-        Store.event(c, "avvio: " + (i == null ? "?" : i.getAction()));
+        String a = i == null ? "?" : i.getAction();
+        if (Intent.ACTION_SHUTDOWN.equals(a)) {   // 0.1.7: ora dello spegnimento, per la pausa da rispettare
+            Store.noteShutdown(c);
+            Store.event(c, "spegnimento: suono " + (Boolean.FALSE.equals(Store.lastSound(c)) ? "in pausa" : Boolean.TRUE.equals(Store.lastSound(c)) ? "in onda" : "sconosciuto"));
+            return;
+        }
+        Store.event(c, "avvio: " + a);
+        Officina.check(c, "avvio del sistema");   // 0.1.7: la scadenza vale anche dopo un riavvio
     }
 }

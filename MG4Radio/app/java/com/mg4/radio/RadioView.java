@@ -53,7 +53,8 @@ final class RadioView extends View {
             Z_SEC = 20, Z_SET_CLOSE = 21, Z_SETTING = 22, Z_REPLACE = 23, Z_VERIFY = 24, Z_LOGOS = 25, Z_THEME = 26,
             Z_LANG = 27, Z_UPDATE = 28, Z_LOG = 29, Z_CHECKS = 30, Z_UNINSTALL = 31,
             Z_LICENSE = 32, Z_LIC_CLOSE = 33, Z_LIC_FULL = 34, Z_LIC_TEXT = 35,
-            Z_DLG_OK = 40, Z_DLG_CANCEL = 41, Z_BLOCK = 42;
+            Z_DLG_OK = 40, Z_DLG_CANCEL = 41, Z_BLOCK = 42,
+            Z_NEWS_OK = 43, Z_NEWS_LIST = 44, Z_OFF_DAYS = 45, Z_OFF_GO = 46, Z_OFF_END = 47;
 
     private static final class Zone {
         final RectF r;
@@ -129,6 +130,12 @@ final class RadioView extends View {
 
     /** Indietro: chiude il dialogo, poi le impostazioni. True se ha chiuso qualcosa. */
     boolean closeOverlay() {
+        if (newsItems != null && dlgTitle == null) {   // 0.1.7: Indietro come OK
+            newsItems = null;
+            Store.event(ctx, "novità: chiusa con Indietro");
+            invalidate();
+            return true;
+        }
         if (dlgTitle != null) {
             dlgTitle = null;
             dlgOk = null;
@@ -156,9 +163,10 @@ final class RadioView extends View {
         Updater u = Updater.get(ctx);
         Updater.Release r = u.offer;
         if (r == null || !r.newer || r.apk.isEmpty() || u.busy()) return;
+        if (Officina.active(ctx)) return;   // 0.1.7: in officina niente avvisi
         updRelease = r;
         invalidate();
-        if (r.version.equals(Store.updateOffered(ctx)) || dlgTitle != null) return;
+        if (r.version.equals(Store.updateOffered(ctx)) || dlgTitle != null || newsItems != null) return;
         Store.setUpdateOffered(ctx, r.version);
         Store.event(ctx, "aggiornamenti: proposta la " + r.version + " con la connessione dati (" + Rete.mb(r.size) + " MB)");
         confirm(L.f(R.string.u_q_title, r.version), L.f(R.string.u_q_data, Rete.mb(r.size)), () -> {
@@ -667,8 +675,8 @@ final class RadioView extends View {
         boolean has = Guardiano.hasOriginal(ctx), known = radio().tableKnown();
         boolean active = Guardiano.active(ctx);
         float top = group(122, R.string.g_open, 3, 96);
-        String sub = !known ? L.s(R.string.s_replace_unknown) : active ? L.s(R.string.s_replace_ok)
-                : L.s(R.string.s_replace_wait);
+        String sub = !known ? L.s(R.string.s_replace_unknown) : Officina.active(ctx) ? L.f(R.string.of_replace, Officina.date(Officina.until(ctx)))
+                : active ? L.s(R.string.s_replace_ok) : L.s(R.string.s_replace_wait);
         toggleRow(top, 96, L.s(R.string.s_replace), sub, Store.replace(ctx), Z_REPLACE, 0, has && known);
         // esito tradotto (la riga completa, in italiano, è nel log)
         String vr = Store.verifyResult(ctx);
@@ -707,9 +715,11 @@ final class RadioView extends View {
         }
     }
 
+    private int offDays = 3;   // 0.1.7: scelta dei giorni di officina (1 / 3 / 7)
+
     private void secSystem() {
         Updater u = Updater.get(ctx);
-        float h = 84;   // 0.1.5: righe da 84 per far stare anche la voce Licenza
+        float h = 70;   // 0.1.7: righe da 70 per far stare anche la modalità officina (sei righe in tutto)
         float top = group(122, R.string.g_upd_log, 2, h);
         line2(top, h, L.f(R.string.s_version, BuildInfo.version(ctx)), updateState(), 1000);
         boolean newer = updRelease != null && updRelease.newer || u.last() != null && u.last().newer;
@@ -719,16 +729,42 @@ final class RadioView extends View {
         boolean sent = LogSend.recentlySent();   // 0.1.1: un invio alla volta, poi "Inviato" per 30 s
         rowButton(top + h, h, L.s(sent ? R.string.s_sent : R.string.s_send_short), Z_LOG, 0, !sent, false);
         if (sent) zones.add(new Zone(RR - 260, top + h, RR, top + 2 * h, Z_LOG, 0));   // il tocco arriva, LogSend lo ignora e lo scrive
-        float t2 = group(top + 2 * h + 14, R.string.g_checks, 1, h);
+        float t2 = group(top + 2 * h + 14, R.string.g_checks, 2, h);
         int[] sc = Controlli.score(ctx);
         line2(t2, h, L.s(R.string.s_checks), checksBusy ? L.s(R.string.s_checks_running) : L.f(R.string.s_checks_result, sc[0], sc[1]), 1000);
         rowButton(t2, h, L.s(R.string.s_checks_btn), Z_CHECKS, 0, !checksBusy, false);
+        officinaRow(t2 + h, h);
         // 0.1.5: Licenza sopra Disinstalla (regola comune GPL-3.0-or-later)
-        float t3 = group(t2 + h + 14, R.string.g_about, 2, h);
+        float t3 = group(t2 + 2 * h + 14, R.string.g_about, 2, h);
         line2(t3, h, L.s(R.string.s_license), L.s(R.string.s_license_sub), 1000);
         rowButton(t3, h, L.s(R.string.s_open), Z_LICENSE, 0, true, false);
         line2(t3 + h, h, L.s(R.string.s_uninstall), L.s(R.string.s_uninstall_sub), 1000);
         rowButton(t3 + h, h, L.s(R.string.s_uninstall_btn), Z_UNINSTALL, 0, true, true);
+    }
+
+    /** 0.1.7: Modalità officina, come nel launcher: 1 / 3 / 7 giorni e Attiva, oppure Termina. */
+    private void officinaRow(float top, float h) {
+        boolean own = Officina.ownActive(ctx);
+        long now = System.currentTimeMillis(), common = Officina.comune(ctx);
+        String sub = own ? L.f(R.string.of_until, Officina.date(Officina.propria(ctx)))
+                : common > now ? L.f(R.string.of_store_until, Officina.date(common)) : L.s(R.string.of_sub);
+        if (own) {
+            line2(top, h, L.s(R.string.of_title), sub, 1000);
+            rowButton(top, h, L.s(R.string.of_end), Z_OFF_END, 0, true, false);
+            return;
+        }
+        String go = L.s(R.string.of_go);
+        float bw = Math.max(170, ui.width(go, 24, Ui.REG) + 56), cw = 130, gap = 10;
+        float bx = RR - 28 - bw, cx0 = bx - 16 - 3 * cw - 2 * gap;
+        line2(top, h, L.s(R.string.of_title), sub, cx0 - RL - 56);
+        int[] days = {1, 3, 7};
+        int[] names = {R.string.of_d1, R.string.of_d3, R.string.of_d7};
+        for (int i = 0; i < 3; i++) {
+            float cx = cx0 + i * (cw + gap);
+            ui.choice(L.s(names[i]), cx, top + (h - 60) / 2, cw, 60, offDays == days[i], true, false);
+            zones.add(new Zone(cx, top, cx + cw, top + h, Z_OFF_DAYS, days[i]));
+        }
+        rowButton(top, h, go, Z_OFF_GO, 0, true, false);   // con l'officina comune di MG4 Store attiva si può aggiungere la propria
     }
 
     // ---- 0.1.5: licenza (GNU GPL-3.0 o successive) ----------------------------------------------------------------
@@ -824,6 +860,7 @@ final class RadioView extends View {
 
     private void overlays() {
         if (licPage > 0) licensePanel();
+        if (newsItems != null && dlgTitle == null) newsPanel();
         if (dlgTitle != null) {
             zones.clear();
             ui.rect(0, 0, W, H, 0, ui.overlay);
@@ -843,6 +880,93 @@ final class RadioView extends View {
         } else {
             banner = null;
         }
+    }
+
+    // ---- 0.1.7: finestra Novità (regola comune del 20/12, come Confirm.notice del launcher SWI68 2.0.x) -------------
+
+    private String newsTitle, newsSub;
+    private String[] newsItems;
+    private float newsScroll, newsMax, downNews;
+    static final float NEWS_W = 1000, NEWS_R = 28, NEWS_PAD_X = 44, NEWS_PAD_T = 36, NEWS_PAD_B = 30, NEWS_MIN_MARGIN = 30;
+    static final float NEWS_DOT = 8, NEWS_GAP = 12, NEWS_BTN_H = 60;
+    /** Ultima misura della finestra (per le prove sul banco): {sinistra, alto, destra, basso, scorre 0/1}. */
+    float[] newsBox;
+
+    /** Si può mostrare adesso? (nessun dialogo, nessuna licenza, impostazioni chiuse.) */
+    boolean canShowNews() {
+        return dlgTitle == null && licPage == 0 && newsItems == null && !settingsOpen;
+    }
+
+    void showNews(String title, String sub, String[] items) {
+        newsTitle = title;
+        newsSub = sub;
+        newsItems = items;
+        newsScroll = 0;
+        invalidate();
+    }
+
+    boolean newsOpen() {
+        return newsItems != null;
+    }
+
+    private void newsPanel() {
+        zones.clear();
+        ui.rect(0, 0, W, H, 0, ui.dim);   // fondo scurito: giorno 0x66000000, notte 0xB3000000
+        zones.add(new Zone(0, 0, W, H, Z_BLOCK, 0));   // i tocchi dietro non passano
+        float inner = NEWS_W - 2 * NEWS_PAD_X, textX = NEWS_DOT + 16, textW = inner - textX;
+        float titleLh = 32 * 1.25f, subLh = 18 * 1.3f, itemLh = 20 * 1.17f * 1.1f;
+        List<String> tl = ui.lines(newsTitle, 32, inner, Ui.MED);
+        List<String> sl = newsSub == null || newsSub.isEmpty() ? new ArrayList<>() : ui.lines(newsSub, 18, inner, Ui.REG);
+        List<List<String>> il = new ArrayList<>();
+        float listH = 0;
+        for (String it : newsItems) {
+            List<String> l = ui.lines(it, 20, textW, Ui.REG);
+            il.add(l);
+            listH += NEWS_GAP + l.size() * itemLh;
+        }
+        float head = NEWS_PAD_T + tl.size() * titleLh + (sl.isEmpty() ? 0 : 8 + sl.size() * subLh);
+        float foot = 26 + NEWS_BTN_H + NEWS_PAD_B;
+        float maxList = H - 2 * NEWS_MIN_MARGIN - head - foot - NEWS_GAP;
+        float shownList = Math.min(listH, maxList);
+        float boxH = head + NEWS_GAP + shownList + foot;
+        float l = (W - NEWS_W) / 2, t = (H - boxH) / 2, r = l + NEWS_W, b = t + boxH;
+        newsMax = Math.max(0, listH - shownList);
+        newsScroll = Math.max(0, Math.min(newsMax, newsScroll));
+        newsBox = new float[]{l, t, r, b, newsMax > 0 ? 1 : 0};
+        ui.rect(l, t, r, b, NEWS_R, ui.panel);
+        float x = l + NEWS_PAD_X, y = t + NEWS_PAD_T;
+        for (String row : tl) {
+            ui.text(row, x, y + 32 * 0.95f, 32, ui.text, Ui.MED);
+            y += titleLh;
+        }
+        if (!sl.isEmpty()) {
+            y += 8;
+            for (String row : sl) {
+                ui.text(row, x, y + 18 * 0.95f, 18, ui.sub, Ui.REG);
+                y += subLh;
+            }
+        }
+        y += NEWS_GAP;
+        float listTop = y, listBottom = y + shownList;
+        if (newsMax > 0) zones.add(new Zone(l, listTop, r, listBottom, Z_NEWS_LIST, 0));
+        ui.c.save();
+        ui.c.clipRect(l, listTop, r, listBottom);
+        float iy = listTop - newsScroll;
+        for (List<String> rows : il) {
+            iy += NEWS_GAP;
+            ui.circle(x + NEWS_DOT / 2, iy + 10 + NEWS_DOT / 2, NEWS_DOT / 2, ui.text);
+            float ry = iy;
+            for (String row : rows) {
+                ui.text(row, x + textX, ry + 20 * 0.95f, 20, ui.text, Ui.REG);
+                ry += itemLh;
+            }
+            iy = ry;
+        }
+        ui.c.restore();
+        String ok = L.s(R.string.nv_ok);
+        float bw = Math.max(160, ui.width(ok, 24, Ui.BOLD) + 72), by = listBottom + 26, bx = r - NEWS_PAD_X - bw;
+        ui.button(ok, bx, by, bw, NEWS_BTN_H, true, true);   // un solo pulsante, in basso a destra, stile principale
+        zones.add(new Zone(bx, by, bx + bw, by + NEWS_BTN_H, Z_NEWS_OK, 0));
     }
 
     void showBanner(String text) {
@@ -889,10 +1013,17 @@ final class RadioView extends View {
                 downScroll = scroll;
                 downStrip = stripScroll;
                 downLic = licScroll;
+                downNews = newsScroll;
                 dragging = false;
                 return true;
             case MotionEvent.ACTION_MOVE:
-                if (down != null && down.id == Z_LIC_TEXT) {   // 0.1.5: testo della licenza
+                if (down != null && down.id == Z_NEWS_LIST) {   // 0.1.7: elenco lungo della finestra Novità
+                    if (!dragging && Math.abs(y - downY) > 18) dragging = true;
+                    if (dragging) {
+                        newsScroll = downNews - (y - downY);
+                        invalidate();
+                    }
+                } else if (down != null && down.id == Z_LIC_TEXT) {   // 0.1.5: testo della licenza
                     if (!dragging && Math.abs(y - downY) > 18) dragging = true;
                     if (dragging) {
                         licScroll = downLic - (y - downY);
@@ -1118,19 +1249,28 @@ final class RadioView extends View {
                 confirm(L.s(R.string.q_uninstall), L.s(R.string.s_uninstall_sub), () -> {
                     Store.event(ctx, "disinstallazione chiesta dalle impostazioni");
                     Context app = ctx.getApplicationContext();
-                    new Thread(() -> {
-                        Guardiano.beforeUninstall(app);   // chiave a 0 e Guardiano spento: l'originale torna subito
-                        post(() -> {
-                            try {
-                                Intent i = new Intent(Intent.ACTION_DELETE, android.net.Uri.parse("package:" + ctx.getPackageName()));
-                                i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                                ctx.startActivity(i);
-                            } catch (Throwable e) {
-                                showBanner(L.f(R.string.u_failed, e.getClass().getSimpleName()));
-                            }
-                        });
-                    }, "mg4-radio-disinstalla").start();
+                    new Thread(() -> Disinstalla.start(app, (ok, why) -> {
+                        if (!ok) showBanner(L.s(R.string.u_uninstall_failed));   // 0.1.7: strada di riserva chiara
+                    }), "mg4-radio-disinstalla").start();
                 });
+                break;
+            case Z_NEWS_OK:
+                newsItems = null;
+                Store.event(ctx, "novità: chiusa con OK");
+                invalidate();
+                break;
+            case Z_OFF_DAYS:
+                offDays = z.arg;
+                invalidate();
+                break;
+            case Z_OFF_GO: {
+                int d = offDays;
+                confirm(L.s(R.string.of_q_title), L.f(R.string.of_q_text, Officina.date(OfficinaStato.scadenza(System.currentTimeMillis(), d))),
+                        () -> Officina.start(ctx, d));
+                break;
+            }
+            case Z_OFF_END:
+                confirm(L.s(R.string.of_end_title), L.f(R.string.of_end_text, Officina.date(Officina.propria(ctx))), () -> Officina.stop(ctx));
                 break;
             case Z_DLG_CANCEL:
                 dlgTitle = null;

@@ -36,6 +36,30 @@
   disinstallare (`Guardiano.beforeUninstall`). Il launcher la legge per aprire MG4 Radio.
 - L'originale non si disattiva mai. Anti-ciclo e bypass di 2 minuti come ClimaGuard.
 
+## Novità della 0.1.7 (regole)
+- Loghi (`AbbinaLogo`, classe pura, come il launcher 2.0.2): solo nome normalizzato ESATTO, ALIAS del pacchetto
+  (`alias.txt`) o INIZIO di parola sicuro (logo ≥ 4 caratteri, finisce su un confine di parola, un solo candidato:
+  caso «90s90s» SWI68 #81). Niente abbinamenti «furbi». Il pacchetto comune non si riscrive mai (alias compresi); i
+  loghi DAB aggiunti da MG4 Radio si salvano in `_stazioni/<nome normalizzato esatto>.png`. Riscaricando i loghi si
+  svuota la cache degli abbinamenti. Solo frequenza (nessun nome RDS) = nessun logo. Riga `verifica.loghi`.
+- Avvio (`Avvio`, classe pura; issue MG4 Radio #1): MG4 Radio non manda mai play da sola. Stato del suono salvato a
+  ogni lettura e ora dello spegnimento (`ACTION_SHUTDOWN`). Unica eccezione alla regola «nessun comando automatico»:
+  se allo spegnimento era in pausa (visto al più 15 minuti prima), alla prima lettura dopo l'accensione suona, sono
+  passati meno di 2 minuti, l'utente non ha dato comandi e MG4 Voice non è attivo, si rimette in pausa UNA volta.
+  Righe `radio.avvio` e `verifica.avvio`.
+- Disinstallazione (`Disinstalla`): `PackageInstaller.uninstall` come MG4 Store (permessi DELETE_PACKAGES), dopo
+  `Guardiano.beforeUninstall`. Se non riesce: Guardiano e chiave rimessi, messaggio «Disinstalla da MG4 Store». Riga
+  `disinstallazione esito` sempre nel log.
+- Modalità officina (`Officina` + `OfficinaStato` puro): Impostazioni → Sistema, 1/3/7 giorni e Termina. Scadenza
+  propria nelle preferenze (ora UTC, vale dopo un riavvio). Officina comune di MG4 Store: `Settings.Global
+  mg4_officina_fino` (ms UTC come testo; vuota/0/passata = no), letta all'avvio e seguita con ContentObserver; MG4
+  Radio non la scrive MAI. Meta-data `mg4.officina_comune` = 1. In officina: niente sostituzione (chiave a 0), niente
+  aggiornamenti automatici, avvisi e verifica automatica. Riga `verifica.officina`.
+- Finestra Novità (regola comune del 20/12, `Novita` + `NovitaRegola` puro): come Confirm.notice del launcher SWI68
+  2.0.x (riquadro 1000, angoli 28, fondo scurito 0x66000000/0xB3000000). Solo dopo un aggiornamento, una volta per
+  versione, auto ferma in P, niente chiamata, niente officina. Voci in `Novita.VOCI` (2-5, testi `nv_*`). Riga
+  `verifica.novita`.
+
 ## Cartella comune `/sdcard/MG4/` (condivisa con i launcher)
 - `loghi/<CC>/`, `loghi/indice.json`, `loghi/_stazioni/` (loghi DAB trasmessi), `radio/preferiti.json`,
   `radio/dab-elenco.json`. Formati UGUALI a quelli del launcher (`SharedMg4` del launcher SWI68 1.3.3 / SWI69 0.6.3):

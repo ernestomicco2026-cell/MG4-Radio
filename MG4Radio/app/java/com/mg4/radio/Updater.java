@@ -134,6 +134,11 @@ final class Updater {
     /** Sul thread di sfondo. */
     private void autoCheck() {
         autoAt = System.currentTimeMillis();
+        if (Officina.active(ctx)) {   // 0.1.7: in officina niente aggiornamenti automatici (riprende da solo alla scadenza)
+            autoState = "controllo automatico sospeso: modalità officina fino al " + Officina.date(Officina.until(ctx));
+            offer = null;
+            return;
+        }
         String when = new java.text.SimpleDateFormat("dd/MM HH:mm", java.util.Locale.US).format(new java.util.Date(autoAt));
         int net0 = Rete.kind(ctx);
         Diag.put("aggiornamento.rete", Rete.name(net0));

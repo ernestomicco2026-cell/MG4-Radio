@@ -108,6 +108,8 @@ final class Loghi {
     /** Logo della stazione (pacchetto, poi logo trasmesso dalla stazione DAB), null se non c'è. Thread qualsiasi. */
     Bitmap logo(Stazione s) {
         if (s == null) return null;
+        String norm = Stazione.norm(s.name);
+        if (norm.isEmpty() && !s.dab()) return null;   // 0.1.7: solo frequenza, nessun nome RDS = nessun logo
         String key = s.logoKey();
         Bitmap b = cache.get(key);
         if (b != null) return b;
@@ -115,9 +117,12 @@ final class Loghi {
             Long until = misses.get(key);
             if (until != null && until > System.currentTimeMillis()) return null;
         }
-        File f = find(Stazione.norm(s.name));
+        File f = find(s.name);
         if (f == null && s.dab() && s.sid != 0) {
-            File st = new File(new File(root(), STATIONS), key + ".png");
+            // 0.1.7: i loghi aggiunti da MG4 Radio hanno il nome normalizzato esatto della stazione; si leggono
+            // ancora quelli vecchi salvati col codice del servizio (dab_<sid>)
+            File st = norm.isEmpty() ? null : new File(new File(root(), STATIONS), norm + ".png");
+            if (st == null || !st.isFile()) st = new File(new File(root(), STATIONS), key + ".png");
             if (st.isFile()) f = st;
         }
         if (f != null) {
@@ -135,36 +140,65 @@ final class Loghi {
         return b;
     }
 
-    /** Come LogoPacks.find del launcher: nome normalizzato, alias, "radio…", poi varianti nei paesi scelti. */
-    File find(String norm) {
-        if (norm == null || norm.isEmpty()) return null;
+    // 0.1.7: abbinamento come il launcher 2.0.2 (AbbinaLogo): esatto, alias, inizio parola sicuro; niente «furbizie».
+    /** Cache degli abbinamenti nome della stazione → esito (null = nessun logo); si svuota quando cambiano i pacchetti. */
+    private final Map<String, Object> matchCache = new HashMap<>();
+    private static final Object NONE = new Object();
+
+    /** File del logo per il nome della stazione, null se nessuna regola lo trova. */
+    File find(String name) {
+        AbbinaLogo.Esito e = match(name);
+        if (e == null) return null;
+        Pack pk = packs.get(e.cc);
+        return pk == null ? null : pk.files.get(e.file);
+    }
+
+    AbbinaLogo.Esito match(String name) {
+        if (name == null) return null;
+        synchronized (matchCache) {
+            Object o = matchCache.get(name);
+            if (o != null) return o == NONE ? null : (AbbinaLogo.Esito) o;
+        }
         Map<String, Pack> p = packs;
         List<String> order = new ArrayList<>(chosen());
         for (String cc : p.keySet()) if (!order.contains(cc)) order.add(cc);
+        List<AbbinaLogo.Pacco> tutti = new ArrayList<>(), scelti = new ArrayList<>();
         for (String cc : order) {
             Pack pk = p.get(cc);
             if (pk == null) continue;
-            File f = pk.files.get(norm);
-            if (f == null) {
-                String a = pk.alias.get(norm);
-                if (a != null) f = pk.files.get(a);
-            }
-            if (f == null && norm.startsWith("radio")) f = pk.files.get(norm.substring(5));
-            if (f == null) f = pk.files.get("radio" + norm);
-            if (f != null) return f;
+            AbbinaLogo.Pacco v = new AbbinaLogo.Pacco(cc, pk.files.keySet(), pk.alias);
+            tutti.add(v);
+            if (chosen().contains(cc)) scelti.add(v);
         }
-        for (String cc : chosen()) {
-            Pack pk = p.get(cc);
-            if (pk == null) continue;
-            String best = null;
-            for (String k : pk.files.keySet()) {
-                if (k.length() < 7 || k.length() >= norm.length() || !norm.startsWith(k)) continue;
-                if (Character.isDigit(k.charAt(k.length() - 1)) && Character.isDigit(norm.charAt(k.length()))) continue;
-                if (best == null || k.length() > best.length()) best = k;
-            }
-            if (best != null) return pk.files.get(best);
+        AbbinaLogo.Esito e = AbbinaLogo.trova(name, tutti, scelti);
+        synchronized (matchCache) {
+            matchCache.put(name, e == null ? NONE : e);
         }
-        return null;
+        return e;
+    }
+
+    void clearMatches() {
+        synchronized (matchCache) {
+            matchCache.clear();
+        }
+    }
+
+    /** verifica.loghi: stazione in onda, nome cercato, logo trovato sì/no e da dove. */
+    String matchLine(Stazione s) {
+        if (s == null) return Controlli.WAIT + " nessuna stazione in onda";
+        String norm = Stazione.norm(s.name);
+        if (norm.isEmpty()) return Controlli.SI + " " + s.logText() + " · solo frequenza, nessun nome RDS: niente logo (limite della radio)";
+        boolean cached;
+        synchronized (matchCache) {
+            cached = matchCache.containsKey(s.name);
+        }
+        AbbinaLogo.Esito e = match(s.name);
+        String from;
+        if (e != null) from = e.fonte.name().toLowerCase(Locale.ROOT) + " (" + e.cc + "/" + e.file + ")";
+        else if (s.dab() && s.sid != 0 && new File(new File(root(), STATIONS), Stazione.norm(s.name) + ".png").isFile()) from = "aggiunto";
+        else from = null;
+        return Controlli.SI + " stazione " + s.logText() + " · nome cercato «" + norm + "» · logo " + (from == null ? "no" : "sì, " + from)
+                + (cached ? " · dalla cache" : "");
     }
 
     /**
@@ -174,10 +208,11 @@ final class Loghi {
     void noteListened(Stazione s, Bitmap dabLogo) {
         if (s == null || (s.name.isEmpty() && !s.dab())) return;
         String key = s.logoKey();
-        boolean inPack = find(Stazione.norm(s.name)) != null;
-        if (!inPack && s.dab() && s.sid != 0 && dabLogo != null && !dabLogo.isRecycled()) {
+        boolean inPack = find(s.name) != null;
+        String exact = Stazione.norm(s.name);
+        if (!inPack && s.dab() && s.sid != 0 && !exact.isEmpty() && dabLogo != null && !dabLogo.isRecycled()) {
             File dir = new File(root(), STATIONS);
-            File f = new File(dir, key + ".png");
+            File f = new File(dir, exact + ".png");   // 0.1.7: sempre col nome normalizzato esatto della stazione
             if (!f.isFile()) {
                 try {
                     ByteArrayOutputStream bo = new ByteArrayOutputStream();
@@ -366,6 +401,7 @@ final class Loghi {
             }
         }
         packs = out;
+        clearMatches();   // 0.1.7: pacchetti cambiati (anche dopo un riscaricamento): abbinamenti da rifare
         cache.evictAll();
         synchronized (misses) {
             misses.clear();
@@ -500,6 +536,13 @@ final class Loghi {
 
     /** Controllo: subito se manca il paese, altrimenti al massimo una volta alla settimana; force = "Aggiorna" a mano. */
     void tick(boolean force) {
+        if (force) {   // 0.1.7: riscaricamento chiesto dall'utente: si svuotano anche gli abbinamenti stazione → logo
+            clearMatches();
+            cache.evictAll();
+            synchronized (misses) {
+                misses.clear();
+            }
+        }
         bg.post(() -> {
             migrateIndex();
             boolean missing = false;

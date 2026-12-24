@@ -79,6 +79,8 @@ public final class RadioActivity extends Activity implements Radio.Listener, Rad
         // 0.1.4: se la cartella comune non era riuscita, all'apertura della schermata si riprova (al più una volta al minuto)
         Context app = getApplicationContext();
         new Thread(() -> Condivisa.check(app), "mg4-radio-cartella").start();
+        Officina.check(app, "schermata aperta");   // 0.1.7
+        new Thread(() -> Novita.check(app, view), "mg4-radio-novita").start();   // 0.1.7: legge la marcia, fuori dal thread principale
         u.onNewer = view::offerUpdate;
         u.startAuto();
         u.checkIfOld();

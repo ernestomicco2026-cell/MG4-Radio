@@ -24,6 +24,9 @@
     <uses-permission android:name="android.car.permission.CAR_VENDOR_EXTENSION" />
     <!-- aggiornamenti di MG4 Radio (chiave di piattaforma) -->
     <uses-permission android:name="android.permission.INSTALL_PACKAGES" />
+    <!-- 0.1.7: disinstallazione come MG4 Store (PackageInstaller, firma platform: nessuna conferma) -->
+    <uses-permission android:name="android.permission.DELETE_PACKAGES" />
+    <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
     <!-- X per chiudere, come MG4 Clima: si torna all'app di prima -->
     <uses-permission android:name="android.permission.REAL_GET_TASKS" />
     <uses-permission android:name="android.permission.REORDER_TASKS" />
@@ -44,6 +47,8 @@
         <!-- 0.1.5 (regola comune delle icone): android:icon è la scura, la chiara la leggono launcher, Store e Task
              Manager da questo meta-data quando il tema è chiaro -->
         <meta-data android:name="mg4.icona_giorno" android:resource="@drawable/ic_app_giorno" />
+        <!-- 0.1.7: segue la modalità officina comune di MG4 Store (Settings.Global mg4_officina_fino) -->
+        <meta-data android:name="mg4.officina_comune" android:value="1" />
 
         <activity
             android:name=".RadioActivity"
@@ -87,6 +92,7 @@
                 <action android:name="android.intent.action.LOCKED_BOOT_COMPLETED" />
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
                 <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.ACTION_SHUTDOWN" />
             </intent-filter>
         </receiver>
     </application>

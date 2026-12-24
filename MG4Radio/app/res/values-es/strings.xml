@@ -162,6 +162,26 @@
     <string name="u_checking" formatted="false">Buscando…</string>
     <string name="u_download_pct">Descargando %1$d%%</string>
     <string name="u_downloading" formatted="false">Descargando…</string>
+    <string name="u_uninstall_failed" formatted="false">No se pudo desinstalar. Desinstala desde MG4 Store</string>
+    <string name="of_title" formatted="false">Modo taller</string>
+    <string name="of_sub" formatted="false">Durante unos días se abre la radio original; después MG4 Radio vuelve sola</string>
+    <string name="of_until">Modo taller hasta el %1$s</string>
+    <string name="of_store_until">Modo taller de MG4 Store hasta el %1$s</string>
+    <string name="of_d1" formatted="false">1 día</string>
+    <string name="of_d3" formatted="false">3 días</string>
+    <string name="of_d7" formatted="false">7 días</string>
+    <string name="of_go" formatted="false">Activar</string>
+    <string name="of_end" formatted="false">Terminar</string>
+    <string name="of_q_title" formatted="false">¿Activar el modo taller?</string>
+    <string name="of_q_text">Hasta el %1$s se abrirá la radio original y las actualizaciones quedarán en pausa. Al terminar, MG4 Radio vuelve sola, como antes.</string>
+    <string name="of_end_title" formatted="false">¿Terminar el modo taller?</string>
+    <string name="of_end_text">Está activo hasta el %1$s. MG4 Radio vuelve enseguida, como antes.</string>
+    <string name="of_replace">Modo taller hasta el %1$s: se abre la radio original</string>
+    <string name="nv_title">Novedades de la versión %1$s</string>
+    <string name="nv_ok" formatted="false">OK</string>
+    <string name="nv_1" formatted="false">Logos de emisoras más precisos: se acabaron los logos equivocados</string>
+    <string name="nv_2" formatted="false">Al encender, la radio ya no arranca sola si la habías pausado</string>
+    <string name="nv_3" formatted="false">Nuevo modo taller en Ajustes → Sistema</string>
     <string name="u_failed">Fallido: %1$s</string>
     <string name="u_install_failed">Instalación fallida: %1$s</string>
     <string name="u_installing">Instalando %1$s…</string>

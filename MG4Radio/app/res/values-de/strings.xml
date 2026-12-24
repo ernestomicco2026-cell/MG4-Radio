@@ -162,6 +162,26 @@
     <string name="u_checking" formatted="false">Prüfe…</string>
     <string name="u_download_pct">Lade herunter %1$d%%</string>
     <string name="u_downloading" formatted="false">Lade herunter…</string>
+    <string name="u_uninstall_failed" formatted="false">Deinstallation fehlgeschlagen. Über MG4 Store deinstallieren</string>
+    <string name="of_title" formatted="false">Werkstattmodus</string>
+    <string name="of_sub" formatted="false">Einige Tage öffnet sich das Original-Radio, danach kehrt MG4 Radio von selbst zurück</string>
+    <string name="of_until">Werkstattmodus bis %1$s</string>
+    <string name="of_store_until">Werkstattmodus von MG4 Store bis %1$s</string>
+    <string name="of_d1" formatted="false">1 Tag</string>
+    <string name="of_d3" formatted="false">3 Tage</string>
+    <string name="of_d7" formatted="false">7 Tage</string>
+    <string name="of_go" formatted="false">Aktivieren</string>
+    <string name="of_end" formatted="false">Beenden</string>
+    <string name="of_q_title" formatted="false">Werkstattmodus aktivieren?</string>
+    <string name="of_q_text">Bis %1$s öffnet sich das Original-Radio, Updates sind pausiert. Danach kehrt MG4 Radio von selbst zurück, wie zuvor.</string>
+    <string name="of_end_title" formatted="false">Werkstattmodus beenden?</string>
+    <string name="of_end_text">Er ist bis %1$s aktiv. MG4 Radio kehrt sofort zurück, wie zuvor.</string>
+    <string name="of_replace">Werkstattmodus bis %1$s: das Original-Radio öffnet sich</string>
+    <string name="nv_title">Neu in Version %1$s</string>
+    <string name="nv_ok" formatted="false">OK</string>
+    <string name="nv_1" formatted="false">Genauere Senderlogos: keine falschen Logos mehr</string>
+    <string name="nv_2" formatted="false">Beim Einschalten startet das Radio nicht mehr von selbst, wenn du es pausiert hattest</string>
+    <string name="nv_3" formatted="false">Neuer Werkstattmodus unter Einstellungen → System</string>
     <string name="u_failed">Fehlgeschlagen: %1$s</string>
     <string name="u_install_failed">Installation fehlgeschlagen: %1$s</string>
     <string name="u_installing">Installiere %1$s…</string>

@@ -162,6 +162,26 @@
     <string name="u_checking" formatted="false">Denetleniyor…</string>
     <string name="u_download_pct">İndiriliyor %%%1$d</string>
     <string name="u_downloading" formatted="false">İndiriliyor…</string>
+    <string name="u_uninstall_failed" formatted="false">Kaldırılamadı. MG4 Store üzerinden kaldır</string>
+    <string name="of_title" formatted="false">Servis modu</string>
+    <string name="of_sub" formatted="false">Birkaç gün orijinal radyo açılır, sonra MG4 Radio kendiliğinden geri gelir</string>
+    <string name="of_until">Servis modu %1$s tarihine kadar</string>
+    <string name="of_store_until">MG4 Store servis modu %1$s tarihine kadar</string>
+    <string name="of_d1" formatted="false">1 gün</string>
+    <string name="of_d3" formatted="false">3 gün</string>
+    <string name="of_d7" formatted="false">7 gün</string>
+    <string name="of_go" formatted="false">Aç</string>
+    <string name="of_end" formatted="false">Bitir</string>
+    <string name="of_q_title" formatted="false">Servis modu açılsın mı?</string>
+    <string name="of_q_text">%1$s tarihine kadar orijinal radyo açılacak ve güncellemeler duraklatılacak. Süre bitince MG4 Radio kendiliğinden, eskisi gibi geri gelir.</string>
+    <string name="of_end_title" formatted="false">Servis modu bitirilsin mi?</string>
+    <string name="of_end_text">%1$s tarihine kadar açık. MG4 Radio hemen eskisi gibi geri gelir.</string>
+    <string name="of_replace">Servis modu %1$s tarihine kadar: orijinal radyo açılır</string>
+    <string name="nv_title">%1$s sürümündeki yenilikler</string>
+    <string name="nv_ok" formatted="false">Tamam</string>
+    <string name="nv_1" formatted="false">Daha doğru istasyon logoları: artık yanlış logo yok</string>
+    <string name="nv_2" formatted="false">Duraklattıysan radyo açılışta artık kendiliğinden başlamaz</string>
+    <string name="nv_3" formatted="false">Ayarlar → Sistem içinde yeni servis modu</string>
     <string name="u_failed">Başarısız: %1$s</string>
     <string name="u_install_failed">Yükleme başarısız: %1$s</string>
     <string name="u_installing">%1$s yükleniyor…</string>

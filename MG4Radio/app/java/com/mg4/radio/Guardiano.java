@@ -66,9 +66,9 @@ public final class Guardiano extends AccessibilityService {
         return r.tableKnown() && Store.isVerified(c, r.verifyKey());
     }
 
-    /** La sostituzione è attiva adesso (verifica riuscita e interruttore acceso). */
+    /** La sostituzione è attiva adesso (verifica riuscita e interruttore acceso, fuori dalla modalità officina). */
     static boolean active(Context c) {
-        return Store.replace(c) && verified(c) && hasOriginal(c);
+        return Store.replace(c) && verified(c) && hasOriginal(c) && !Officina.active(c);
     }
 
     static String originalLine(Context c) {
@@ -178,7 +178,8 @@ public final class Guardiano extends AccessibilityService {
     private final Runnable every = new Runnable() {
         @Override
         public void run() {
-            Verifica.maybeAuto(Guardiano.this);
+            Officina.check(Guardiano.this, "controllo periodico");
+            if (!Officina.active(Guardiano.this)) Verifica.maybeAuto(Guardiano.this);   // 0.1.7: niente verifica in officina
             updateKey(Guardiano.this, "controllo periodico");
             LogSend.daily(Guardiano.this);
             Loghi.get(Guardiano.this).tick(false);
@@ -197,6 +198,7 @@ public final class Guardiano extends AccessibilityService {
         Context app = getApplicationContext();
         new Thread(() -> Condivisa.check(app, Tentativi.Quando.AVVIO), "mg4-radio-cartella").start();   // file e permesso: fuori dal thread principale
         Tema.start(this);
+        Officina.observe(this);   // 0.1.7: prima della chiave (in officina resta a 0)
         Updater.get(this).startAuto();
         updateKey(this, "avvio");
         handler.postDelayed(every, 60_000);
@@ -214,6 +216,10 @@ public final class Guardiano extends AccessibilityService {
         if (c == null || !cls.contentEquals(c)) return;   // solo la schermata principale della radio
         if (!Store.replace(this)) {
             Store.event(this, "radio originale lasciata (sostituzione spenta)");
+            return;
+        }
+        if (Officina.active(this)) {   // 0.1.7
+            Store.event(this, "radio originale lasciata (modalità officina)");
             return;
         }
         if (Store.bypassed(this)) {

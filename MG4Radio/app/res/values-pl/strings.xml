@@ -162,6 +162,26 @@
     <string name="u_checking" formatted="false">Sprawdzanie…</string>
     <string name="u_download_pct">Pobieranie %1$d%%</string>
     <string name="u_downloading" formatted="false">Pobieranie…</string>
+    <string name="u_uninstall_failed" formatted="false">Nie udało się odinstalować. Odinstaluj w MG4 Store</string>
+    <string name="of_title" formatted="false">Tryb serwisowy</string>
+    <string name="of_sub" formatted="false">Przez kilka dni otwiera się oryginalne radio, potem MG4 Radio wraca samo</string>
+    <string name="of_until">Tryb serwisowy do %1$s</string>
+    <string name="of_store_until">Tryb serwisowy MG4 Store do %1$s</string>
+    <string name="of_d1" formatted="false">1 dzień</string>
+    <string name="of_d3" formatted="false">3 dni</string>
+    <string name="of_d7" formatted="false">7 dni</string>
+    <string name="of_go" formatted="false">Włącz</string>
+    <string name="of_end" formatted="false">Zakończ</string>
+    <string name="of_q_title" formatted="false">Włączyć tryb serwisowy?</string>
+    <string name="of_q_text">Do %1$s otworzy się oryginalne radio, a aktualizacje zostaną wstrzymane. Po tym czasie MG4 Radio wróci samo, jak wcześniej.</string>
+    <string name="of_end_title" formatted="false">Zakończyć tryb serwisowy?</string>
+    <string name="of_end_text">Jest włączony do %1$s. MG4 Radio od razu wróci, jak wcześniej.</string>
+    <string name="of_replace">Tryb serwisowy do %1$s: otwiera się oryginalne radio</string>
+    <string name="nv_title">Nowości w wersji %1$s</string>
+    <string name="nv_ok" formatted="false">OK</string>
+    <string name="nv_1" formatted="false">Dokładniejsze logo stacji: koniec z błędnymi logo</string>
+    <string name="nv_2" formatted="false">Po włączeniu radio nie startuje już samo, jeśli było wstrzymane</string>
+    <string name="nv_3" formatted="false">Nowy tryb serwisowy w Ustawienia → System</string>
     <string name="u_failed">Niepowodzenie: %1$s</string>
     <string name="u_install_failed">Instalacja nie powiodła się: %1$s</string>
     <string name="u_installing">Instalowanie %1$s…</string>
