@@ -18,6 +18,8 @@ final class Ui {
     /** 0.1.7: fondo scurito delle finestre sopra (regola comune Novità, come Confirm.notice del launcher). */
     final int dim;
     final int bg, panel, chip, track, text, sub, glow, shadow, battery, warm, warmBg, overlay, cold, danger;
+    /** 0.1.9: giallo BETA della palette MG4 (F5B335), per l'avviso della Radio Fix non provata, come lo Store. */
+    final int beta = 0xFFF5B335;
 
     /** 0.1.5: tema dell'ultima schermata disegnata (null = ancora nessuna), per verifica.icone. */
     static volatile Boolean lastDay;

@@ -78,6 +78,18 @@ final class Tema {
                 work.postDelayed(this, TICK_MS);
             }
         });
+        try {   // 0.1.9: Settings.Global mg4_tema scritta dal launcher MG4 (leggibile anche prima dello sblocco)
+            ctx.getContentResolver().registerContentObserver(Settings.Global.getUriFor(TemaFonte.CHIAVE), false,
+                    new ContentObserver(work) {
+                        @Override
+                        public void onChange(boolean self) {
+                            keyChangedAt = SystemClock.elapsedRealtime();
+                            evaluate(ctx, true);
+                        }
+                    });
+            keyObserved = true;
+        } catch (Throwable ignored) {
+        }
         try {   // SWI69/SWI132: il launcher scrive SKIN_THEME_CONFIG e manda com.saicmotor.changeSkin
             ctx.getContentResolver().registerContentObserver(Settings.System.getUriFor(SKIN_KEY), false,
                     new ContentObserver(work) {
@@ -115,7 +127,13 @@ final class Tema {
         boolean fromLauncher;
         try {
             int mode = Store.themeMode(c);
-            if (mode != Store.THEME_AUTO) {   // 1.4.6: scelta a mano nelle impostazioni di MG4 Radio
+            Boolean fromKey = TemaFonte.launcher(launcherKey(c));
+            if (fromKey != null) {   // 0.1.9: Regola Tema dal launcher (mg4_tema), vale sopra la scelta dell'app
+                target = fromKey;
+                source = "launcher (" + TemaFonte.CHIAVE + " = " + (target ? "giorno" : "notte") + ")";
+                detail = "";
+                fromLauncher = true;   // si applica subito
+            } else if (mode != Store.THEME_AUTO) {   // 1.4.6: scelta a mano nelle impostazioni di MG4 Radio
                 target = mode == Store.THEME_LIGHT;
                 source = "scelta nelle impostazioni (" + (target ? "Chiaro" : "Scuro") + ")";
                 detail = "";
@@ -149,8 +167,42 @@ final class Tema {
         }
     }
 
+    // ---- 0.1.9: Regola Tema dal launcher ----------------------------------------------------------------------------
+    private static volatile boolean keyObserved;
+    private static volatile long keyChangedAt;
+
+    static String launcherKey(Context c) {
+        try {
+            return Settings.Global.getString(c.getContentResolver(), TemaFonte.CHIAVE);
+        } catch (Throwable e) {
+            return null;
+        }
+    }
+
+    /** Il tema lo decide MG4 Launcher (nelle impostazioni la scelta si nasconde). */
+    static boolean fromLauncher(Context c) {
+        return TemaFonte.dalLauncher(launcherKey(c));
+    }
+
+    /** verifica.tema */
+    static synchronized String verifyLine(Context c) {
+        String k = launcherKey(c);
+        boolean day = isDay(c);
+        String fonte = TemaFonte.dalLauncher(k) ? "launcher" : Store.themeMode(c) != Store.THEME_AUTO ? "scelta dell'app" : "sistema";
+        return Controlli.SI + " " + TemaFonte.CHIAVE + " = " + (k == null ? "assente" : k.isEmpty() ? "vuota" : k)
+                + " · uiMode " + (systemNight(c) == 1 ? "notte" : systemNight(c) == 0 ? "giorno" : "non c'è")
+                + " · in uso " + (day ? "giorno" : "notte") + " · fonte " + fonte
+                + " · osservatore " + (keyObserved ? "registrato" : "non registrato");
+    }
+
     private static void applyNow(Context c, boolean day, String how) {
         boolean changed = applied != null && applied != day;
+        if (changed) {   // 0.1.9: riga tema.cambio solo quando cambia
+            String f = source.startsWith("launcher") ? "launcher" : source.startsWith("scelta") ? "scelta dell'app" : "sistema";
+            long ms = keyChangedAt > 0 ? SystemClock.elapsedRealtime() - keyChangedAt : -1;
+            Store.event(c, "tema.cambio = " + (day ? "giorno" : "notte") + " · fonte " + f
+                    + (f.equals("launcher") && ms >= 0 ? " · " + ms + " ms dopo il cambio della chiave" : ""));
+        }
         applied = day;
         lastChange = new SimpleDateFormat("dd/MM HH:mm:ss", Locale.US).format(new Date()) + " (" + how + ")";
         Store.event(c, "tema = fonte " + source + " · applicato " + (day ? "giorno" : "notte") + " (" + how + ")");

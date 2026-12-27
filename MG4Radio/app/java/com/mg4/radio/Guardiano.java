@@ -184,6 +184,8 @@ public final class Guardiano extends AccessibilityService {
             updateKey(Guardiano.this, "controllo periodico");
             LogSend.daily(Guardiano.this);
             if (unlocked) Loghi.get(Guardiano.this).tick(false);
+            RadioFix.tick(Guardiano.this);   // 0.1.9: ritorni all'originale rimandati alla sosta, officina finita
+            if (unlocked) StudioRadio.maybe(Guardiano.this);   // 0.1.9: studio in sola lettura dell'hardware radio
             handler.postDelayed(this, 60_000);
         }
     };
@@ -232,6 +234,7 @@ public final class Guardiano extends AccessibilityService {
         Officina.check(app, "utente sbloccato");   // spostamento delle preferenze vecchie e officina propria della 0.1.7
         new Thread(() -> Condivisa.check(app, Tentativi.Quando.AVVIO), "mg4-radio-cartella").start();   // file e permesso: fuori dal thread principale
         Updater.get(this).startAuto();
+        RadioFix.atBoot(app);   // 0.1.9: patch installata: firmware cambiato? servizio che risponde?
         if (unlockReceiver != null) {
             try {
                 unregisterReceiver(unlockReceiver);

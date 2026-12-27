@@ -22,6 +22,7 @@ TRACK = (38, 42, 48)
 TEXT = (242, 243, 245)
 SUB = (155, 161, 169)
 BLUE = (11, 107, 203)   # colore di MG4 Radio (riga dell'icona)
+BETA = (245, 179, 53)   # giallo BETA della palette MG4 (F5B335), come l'etichetta dello Store
 
 FONT_DIRS = ["/usr/share/fonts", "/usr/local/share/fonts", os.path.expanduser("~/.fonts"), "/System/Library/Fonts",
              "/Library/Fonts"]
@@ -105,13 +106,13 @@ def main():
             icon = Image.open(ic).convert("RGBA").resize((88, 88), Image.LANCZOS)
             hero.alpha_composite(icon, (x + i * 108, 44))
     d.text((x, 160), "MG4 Radio", font=medium(86), fill=TEXT)
-    # versione ALPHA (richiesta di Ernesto, 06/12): etichetta accanto al nome
+    # versione BETA (decisione di Ernesto del 27/12, prima ALPHA): etichetta gialla BETA della palette MG4 (F5B335)
     tw = d.textlength("MG4 Radio", font=medium(86))
-    lab = "ALPHA"
+    lab = "BETA"
     lw = d.textlength(lab, font=medium(34))
     px, py = x + tw + 28, 188
-    d.rounded_rectangle((px, py, px + lw + 40, py + 56), radius=28, fill=BLUE)
-    d.text((px + 20, py + 7), lab, font=medium(34), fill=(255, 255, 255))
+    d.rounded_rectangle((px, py, px + lw + 40, py + 56), radius=28, fill=BETA)
+    d.text((px + 20, py + 7), lab, font=medium(34), fill=(17, 19, 24))
     d.text((x, 258), "SWI68 · SWI69 · SWI132 · SWI133", font=regular(40), fill=SUB)
     d.rounded_rectangle((x, 330, x + 64, 336), radius=3, fill=BLUE)
     d.text((x, 372), "Radio FM e DAB", font=regular(38), fill=TEXT)

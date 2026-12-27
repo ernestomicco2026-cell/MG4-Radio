@@ -80,6 +80,9 @@ public final class RadioActivity extends Activity implements Radio.Listener, Rad
         Context app = getApplicationContext();
         new Thread(() -> Condivisa.check(app), "mg4-radio-cartella").start();
         Officina.check(app, "schermata aperta");   // 0.1.7
+        RadioFix.setListener(view::postInvalidate);   // 0.1.9: «Correggi la radio originale»
+        RadioFix.refresh(app, false);
+        if (RadioFix.takeNotice(app)) view.showBanner(L.s(R.string.rf_safety_notice));
         new Thread(() -> Novita.check(app, view), "mg4-radio-novita").start();   // 0.1.7: legge la marcia, fuori dal thread principale
         u.onNewer = view::offerUpdate;
         u.startAuto();
@@ -98,6 +101,7 @@ public final class RadioActivity extends Activity implements Radio.Listener, Rad
         Radio r = Radio.get(this);
         r.setVisible(false);
         r.setListener(null);
+        RadioFix.setListener(null);
         Loghi.get(this).asker = null;
         Updater.screenOpen = false;
         Updater.get(this).onNewer = null;

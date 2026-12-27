@@ -94,4 +94,14 @@ final class EsitoAggiornamento {
             return g;
         }
     }
+
+    /**
+     * 0.1.9: «Salta questa versione» di MG4 Store: Settings.Global «mg4_salta_com.mg4.radio» = versione saltata (testo).
+     * Se è proprio la versione nuova, niente installazione automatica e niente proposta; un obbligo («minima») vince.
+     */
+    static boolean saltata(String chiave, String nuova, boolean obbligatoria) {
+        if (obbligatoria || chiave == null || nuova == null) return false;
+        String k = chiave.trim();
+        return !k.isEmpty() && k.equals(nuova.trim());
+    }
 }

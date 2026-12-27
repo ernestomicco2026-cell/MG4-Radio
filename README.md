@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-<a href="releases/MG4Radio-0.1.8.apk"><img alt="Scarica / Download 0.1.8 ALPHA" src="https://img.shields.io/badge/Scarica%20%2F%20Download-0.1.8%20ALPHA-2ea44f?style=for-the-badge&logo=android&logoColor=white"></a>
+<a href="releases/MG4Radio-0.1.9.apk"><img alt="Scarica / Download 0.1.9 BETA" src="https://img.shields.io/badge/Scarica%20%2F%20Download-0.1.9%20BETA-2ea44f?style=for-the-badge&logo=android&logoColor=white"></a>
 <a href="https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT"><img alt="Sostieni il progetto con PayPal · Support the project with PayPal" src="https://img.shields.io/badge/Sostieni%20%2F%20Support-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white"></a>
 </p>
 
@@ -18,17 +18,19 @@
 </p>
 
 > ⚠️ **Compatibilità / Compatibility:** **un unico APK** per **SWI68 SAIC 1.0+** (anche DBI68), **SWI69 Color Radio**,
-> **SWI132** e **SWI133**: il software dell'auto si riconosce da solo. Versione **ALPHA, molto acerba**, provata finora
-> su poche auto SWI68, SWI69 e SWI133.
+> **SWI132** e **SWI133**: il software dell'auto si riconosce da solo. Versione **BETA**: funziona, ma è ancora in
+> prova su poche auto.
 > <br>**One APK** for **SWI68 SAIC 1.0+** (DBI68 too), **SWI69 Color Radio**, **SWI132** and **SWI133**: the car software
-> is detected by itself. **ALPHA version, very early**, tested so far on a few SWI68, SWI69 and SWI133 cars.
+> is detected by itself. **BETA version**: it works, but it is still being tested on a few cars.
 
 > [!CAUTION]
 > **Progetto amatoriale e non ufficiale**, non affiliato a MG Motor o SAIC Motor. Usa il servizio radio originale
-> dell'auto senza modificarlo: installala e usala **a tuo rischio**. Può far decadere la garanzia dell'infotainment.
+> dell'auto; la Radio Fix la installi solo tu e si toglie quando vuoi. Installala e usala **a tuo rischio**: può far
+> decadere la garanzia dell'infotainment.
 >
-> **Hobby project, not official**, not affiliated with MG Motor or SAIC Motor. It uses the car's original radio service
-> without changing it: install and use it **at your own risk**. It may void the infotainment warranty.
+> **Hobby project, not official**, not affiliated with MG Motor or SAIC Motor. It uses the car's original radio service;
+> the Radio Fix is installed only by you and can be removed whenever you want. Install and use it **at your own
+> risk**: it may void the infotainment warranty.
 
 ---
 
@@ -36,27 +38,33 @@
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="docs/in-onda-0.1.8-fm-notte.png" alt="In onda FM (notte) · Now playing FM (night)" width="100%"><br>
+<td width="50%" valign="top"><img src="docs/in-onda-0.1.9-fm-notte.png" alt="In onda FM (notte) · Now playing FM (night)" width="100%"><br>
 <sub><b>In onda</b>: logo, nome, frequenza, testo RDS, comandi grandi e preferiti in basso · <i><b>Now playing</b>: logo, name, frequency, RDS text, big controls and favourites at the bottom</i></sub></td>
-<td width="50%" valign="top"><img src="docs/in-onda-0.1.8-dab-giorno.png" alt="In onda DAB (giorno) · Now playing DAB (day)" width="100%"><br>
+<td width="50%" valign="top"><img src="docs/in-onda-0.1.9-dab-giorno.png" alt="In onda DAB (giorno) · Now playing DAB (day)" width="100%"><br>
 <sub><b>DAB</b>: canale, multiplex, testo e immagine della stazione; elenco sempre a destra · <i><b>DAB</b>: channel, ensemble, text and station image; list always on the right</i></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="docs/piu-ascoltate-0.1.8-notte.png" alt="Più ascoltate (notte) · Most played (night)" width="100%"><br>
-<sub><b>Più ascoltate</b>: senza preferiti la striscia mostra le stazioni che ascolti di più · <i><b>Most played</b>: with no favourites the strip shows the stations you listen to most</i></sub></td>
-<td width="50%" valign="top"><img src="docs/radio-non-pronta-0.1.8-giorno.png" alt="Radio non pronta (giorno) · Radio not ready (day)" width="100%"><br>
-<sub><b>Radio non pronta</b>: il motivo, Riprova e Radio originale · <i><b>Radio not ready</b>: the reason, Retry and Original radio</i></sub></td>
+<td width="50%" valign="top"><img src="docs/radiofix-0.1.9-disponibile-notte.png" alt="Radio Fix disponibile (notte) · Radio Fix available (night)" width="100%"><br>
+<sub><b>Correggi la radio originale</b>: correzione disponibile per la tua versione · <i><b>Fix the original radio</b>: a fix available for your version</i></sub></td>
+<td width="50%" valign="top"><img src="docs/radiofix-0.1.9-non-provata-giorno.png" alt="Radio Fix non provata (giorno) · Radio Fix not tested (day)" width="100%"><br>
+<sub><b>Non provata</b>: avviso giallo prima di installarla · <i><b>Not tested</b>: yellow warning before installing it</i></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="docs/impostazioni-0.1.8-radio-notte.png" alt="Impostazioni Radio (notte) · Radio settings (night)" width="100%"><br>
-<sub><b>Impostazioni</b> come nel launcher: AF, TA, regionale, EON, DAB-FM dove l'auto li permette · <i><b>Settings</b> as in the launcher: AF, TA, regional, EON, DAB-FM where the car allows them</i></sub></td>
-<td width="50%" valign="top"><img src="docs/apertura-0.1.8-giorno.png" alt="Apertura (giorno) · Opening (day)" width="100%"><br>
-<sub><b>Apertura</b>: al posto della radio originale solo dopo la verifica · <i><b>Opening</b>: instead of the original radio only after the check</i></sub></td>
+<td width="50%" valign="top"><img src="docs/radiofix-0.1.9-installata-notte.png" alt="Radio Fix installata (notte) · Radio Fix installed (night)" width="100%"><br>
+<sub><b>Installata</b>: «Torna all'originale» in qualsiasi momento · <i><b>Installed</b>: «Back to original» at any time</i></sub></td>
+<td width="50%" valign="top"><img src="docs/radiofix-0.1.9-non-disponibile-giorno.png" alt="Radio Fix non disponibile (giorno) · Radio Fix not available (day)" width="100%"><br>
+<sub><b>Non disponibile</b> per quella versione del servizio radio · <i><b>Not available</b> for that radio service version</i></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="docs/officina-0.1.8-notte.png" alt="Sistema con la modalità officina (notte) · System with service mode (night)" width="100%"><br>
-<sub><b>Sistema</b>: aggiornamenti, log, controllo funzioni, modalità officina, Licenza e Disinstalla · <i><b>System</b>: updates, logs, function check, service mode, License and Uninstall</i></sub></td>
-<td width="50%" valign="top"><img src="docs/novita-0.1.8-giorno.png" alt="Finestra Novità (giorno) · What's new window (day)" width="100%"><br>
+<td width="50%" valign="top"><img src="docs/radiofix-0.1.9-conferma-notte.png" alt="Conferma della Radio Fix (notte) · Radio Fix confirmation (night)" width="100%"><br>
+<sub><b>Conferma</b>: cosa succede e, se non provata, l'avviso · <i><b>Confirmation</b>: what happens and, if not tested, the warning</i></sub></td>
+<td width="50%" valign="top"><img src="docs/officina-0.1.9-giorno.png" alt="Modalità officina (giorno) · Service mode (day)" width="100%"><br>
+<sub><b>Modalità officina</b> per tutte le app MG4, in Sistema · <i><b>Service mode</b> for all MG4 apps, in System</i></sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/tema-0.1.9-launcher-notte.png" alt="Tema dal launcher (notte) · Theme from the launcher (night)" width="100%"><br>
+<sub><b>Tema</b>: con MG4 Launcher il giorno e la notte li decide il launcher · <i><b>Theme</b>: with MG4 Launcher, day and night follow the launcher</i></sub></td>
+<td width="50%" valign="top"><img src="docs/novita-0.1.9-giorno.png" alt="Finestra Novità (giorno) · What's new window (day)" width="100%"><br>
 <sub><b>Novità</b>: dopo un aggiornamento, una volta per versione · <i><b>What's new</b>: after an update, once per version</i></sub></td>
 </tr>
 </table>
@@ -78,13 +86,18 @@ originale** dell'auto, lo stesso dell'app radio di serie, e non lo modifica mai.
 - **Preferiti condivisi con il launcher MG4**. Su SWI69 e SWI132 stanno nella cartella comune `MG4` insieme all'elenco DAB.
 - **Loghi** dagli stessi pacchetti del launcher: in Wi-Fi si scaricano da soli, con i dati dell'auto prima si chiede.
 - **Al posto dell'app radio originale**, ma solo dopo una verifica riuscita su quella versione della radio.
-- **Modalità officina** per 1, 3 o 7 giorni: si apre la radio originale, poi tutto torna da solo.
-- **Impostazioni** come nel launcher, tema giorno e notte, **8 lingue**.
+- **Correggi la radio originale**: installa a mano le correzioni della Radio Fix sul servizio radio di fabbrica, solo se
+  combaciano con la versione esatta della tua auto; si torna all'originale quando vuoi.
+- **Collegamento con MG4 Launcher**: il launcher mostra la stessa stazione, le stesse preferite e gli stessi loghi.
+- **Modalità officina per tutte le app MG4** per 1, 3 o 7 giorni: tornano le app originali, poi tutto torna da solo.
+- **Impostazioni** come nel launcher, tema giorno e notte (con MG4 Launcher lo decide il launcher), **8 lingue**.
 
 ### Sicurezza
 
-- Il servizio radio originale non viene mai modificato e i suoi dati non vengono mai cancellati.
-- I comandi partono solo da un tuo tocco o dalla verifica; a schermata chiusa MG4 Radio non legge niente.
+- Il servizio radio originale non viene toccato e i suoi dati non vengono mai cancellati. La Radio Fix la installi solo
+  tu: l'originale resta intatto nel sistema e, se la radio smette di rispondere, MG4 Radio torna da sola all'originale.
+- I comandi partono solo da un tuo tocco (anche sul launcher) o dalla verifica; a schermata chiusa MG4 Radio legge la
+  radio solo se la sta chiedendo MG4 Launcher.
 - All'accensione non fa partire la radio da sola.
 - In marcia le impostazioni non si aprono.
 
@@ -100,7 +113,7 @@ originale** dell'auto, lo stesso dell'app radio di serie, e non lo modifica mai.
 **Da computer, con [adb](https://developer.android.com/tools/releases/platform-tools)**
 
 ```bash
-adb install -r -f MG4Radio-0.1.8.apk
+adb install -r -f MG4Radio-0.1.9.apk
 ```
 
 Alla prima apertura MG4 Radio attiva da sola il suo servizio di accessibilità: serve solo a sapere quando si apre l'app
@@ -115,7 +128,7 @@ dell'auto** prima chiede, dicendo quanto pesa. Si scarica e si aggiorna anche da
 ### Tornare all'app originale
 
 - **Per un momento:** pulsante **Apri** in Impostazioni → Apertura (per 2 minuti l'originale non viene coperta).
-- **Per l'assistenza:** Impostazioni → Sistema → **Modalità officina**, per 1, 3 o 7 giorni.
+- **Per l'assistenza:** Impostazioni → Sistema → **Modalità officina (tutte le app MG4)**, per 1, 3 o 7 giorni.
 - **Sempre:** spegni l'interruttore in Impostazioni → Apertura.
 - **Disinstallare:** Impostazioni → Sistema → **Disinstalla**: l'originale torna subito. Se non riesce, disinstallala da MG4 Store.
 
@@ -134,13 +147,18 @@ MG4 Radio è e resterà **gratuita**. Se ti è utile puoi lasciare un'offerta **
 
 ### Versioni
 
-#### 0.1.8
+#### 0.1.9
 
-**Correzioni**
-- Corretto l'arresto dell'app all'accensione dell'auto: prima che il sistema sbloccasse la memoria dell'utente, MG4 Radio
-  leggeva le impostazioni della modalità officina e si chiudeva. Ora officina, Novità e tema stanno nella memoria
-  disponibile fin dall'accensione (quelle già salvate si spostano da sole). Cartella comune, loghi, aggiornamenti e
-  verifica partono dopo lo sblocco. La pausa ricordata all'accensione funziona come prima.
+**Novità**
+- **Correggi la radio originale** (Impostazioni → Apertura): le correzioni della Radio Fix si installano da qui,
+  solo a mano e ad auto ferma, e si torna all'originale quando vuoi. La correzione si propone solo se combacia con la
+  versione esatta del servizio radio dell'auto; quelle non ancora provate hanno un avviso giallo. Se dopo
+  l'installazione la radio non risponde, MG4 Radio torna da sola all'originale.
+- **Collegamento con MG4 Launcher**: il launcher può prendere da MG4 Radio stazione, preferite, loghi e comandi.
+- **Una sola modalità officina per tutte le app MG4**, accendibile da qui o da MG4 Store.
+- **Il tema giorno e notte segue MG4 Launcher** quando c'è.
+- Rispetta «Salta questa versione» di MG4 Store.
+- Studio in sola lettura dell'hardware radio, solo nei log.
 
 Versioni precedenti: [CHANGELOG.md](CHANGELOG.md).
 
@@ -159,13 +177,18 @@ MG4 Radio is an FM and DAB radio with the MG4 launcher look. It has no radio of 
 - **Favourites shared with the MG4 launcher**. On SWI69 and SWI132 they live in the shared `MG4` folder with the DAB list.
 - **Logos** from the same packs as the launcher: on Wi-Fi they download by themselves, on the car's data it asks first.
 - **Instead of the original radio app**, but only after a passed check on that radio version.
-- **Service mode** for 1, 3 or 7 days: the original radio opens, then everything comes back by itself.
-- **Settings** as in the launcher, day and night theme, **8 languages**.
+- **Fix the original radio**: install by hand the Radio Fix corrections on the factory radio service, only if they match
+  the exact version of your car; go back to the original whenever you want.
+- **Link with MG4 Launcher**: the launcher shows the same station, favourites and logos.
+- **Service mode for all MG4 apps** for 1, 3 or 7 days: the original apps come back, then everything returns by itself.
+- **Settings** as in the launcher, day and night theme (with MG4 Launcher the launcher decides), **8 languages**.
 
 ### Safety
 
-- The original radio service is never changed and its data is never deleted.
-- Commands only start from your tap or from the check; with the screen closed MG4 Radio reads nothing.
+- The original radio service is not touched and its data is never deleted. The Radio Fix is installed only by you: the
+  original stays intact in the system and, if the radio stops answering, MG4 Radio goes back to the original by itself.
+- Commands only start from your tap (on the launcher too) or from the check; with the screen closed MG4 Radio reads the
+  radio only when MG4 Launcher asks for it.
 - At power-on it does not start the radio by itself.
 - Settings do not open while driving.
 
@@ -181,7 +204,7 @@ MG4 Radio is an FM and DAB radio with the MG4 launcher look. It has no radio of 
 **From a computer, with [adb](https://developer.android.com/tools/releases/platform-tools)**
 
 ```bash
-adb install -r -f MG4Radio-0.1.8.apk
+adb install -r -f MG4Radio-0.1.9.apk
 ```
 
 On first opening MG4 Radio turns on its accessibility service by itself: it is only used to know when the original radio
@@ -196,7 +219,7 @@ connection** it asks first, telling you the size. It can also be downloaded and 
 ### Back to the original app
 
 - **For a moment:** **Open** button in Settings → Opening (the original is not covered for 2 minutes).
-- **For servicing:** Settings → System → **Service mode**, for 1, 3 or 7 days.
+- **For servicing:** Settings → System → **Service mode (all MG4 apps)**, for 1, 3 or 7 days.
 - **For good:** turn off the switch in Settings → Opening.
 - **Uninstall:** Settings → System → **Uninstall**: the original is back straight away. If it fails, uninstall it from MG4 Store.
 
@@ -215,13 +238,18 @@ amount: even **€2** is a real help. So is a star on the repository or a bug re
 
 ### Changelog
 
-#### 0.1.8
+#### 0.1.9
 
-**Fixes**
-- Fixed the app crash at power-on: before the system unlocked the user's storage, MG4 Radio read the service mode
-  settings and crashed. Service mode, What's new and theme now live in the storage available from power-on (values
-  already saved move by themselves). Shared folder, logos, updates and the check start after unlocking. The pause
-  remembered at power-on works as before.
+**What's new**
+- **Fix the original radio** (Settings → Opening): the Radio Fix corrections install from here, by hand only and with
+  the car parked, and you can go back to the original whenever you want. A fix is offered only if it matches the exact
+  version of the car's radio service; untested ones carry a yellow warning. If the radio stops answering after the
+  installation, MG4 Radio goes back to the original by itself.
+- **Link with MG4 Launcher**: the launcher can take station, favourites, logos and commands from MG4 Radio.
+- **One service mode for all MG4 apps**, turned on from here or from MG4 Store.
+- **The day and night theme follows MG4 Launcher** when it is there.
+- Respects MG4 Store's «Skip this version».
+- Read-only study of the radio hardware, in the logs only.
 
 Earlier versions: [CHANGELOG.md](CHANGELOG.md).
 

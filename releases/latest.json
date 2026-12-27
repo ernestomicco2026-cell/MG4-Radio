@@ -1,7 +1,7 @@
 {
-  "version": "0.1.8",
-  "apk": "releases/MG4Radio-0.1.8.apk",
-  "size": 264378,
-  "sha256": "6c8b713b335c5cbc61af46db9102deb46e03e1f09f76ac819732255d47c29002",
-  "notes": "ALPHA. Versione correttiva: corretto l'arresto dell'app all'accensione dell'auto (memoria non ancora sbloccata)."
+  "version": "0.1.9",
+  "apk": "releases/MG4Radio-0.1.9.apk",
+  "size": 313530,
+  "sha256": "bd057a4618701067088ea315174112b35f457c06c7ab6376c13584db46aa2665",
+  "notes": "BETA. Correggi la radio originale (Radio Fix dalle impostazioni), collegamento con MG4 Launcher, officina unica per tutte le app MG4, tema dal launcher."
 }

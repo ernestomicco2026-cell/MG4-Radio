@@ -70,6 +70,10 @@ final class Controlli {
         out[i++] = new String[]{"verifica.avvio", Radio.avvio};
         out[i++] = new String[]{"verifica.avvioBloccato", Memoria.riga(c)};   // 0.1.8
         out[i++] = new String[]{"verifica.officina", Officina.line(c)};
+        out[i++] = new String[]{"verifica.tema", Tema.verifyLine(c)};   // 0.1.9
+        out[i++] = new String[]{"verifica.radiofix", RadioFix.line(c)};
+        out[i++] = new String[]{"verifica.collegamento", Collegamento.line(c)};
+        out[i++] = new String[]{"verifica.moduloRadio", StudioRadio.line(c)};
         out[i++] = new String[]{"verifica.novita", Novita.line()};
         out[i++] = new String[]{"disinstallazione", Disinstalla.line()};
         out[i++] = new String[]{"veicolo", Veicolo.get(c).line()};

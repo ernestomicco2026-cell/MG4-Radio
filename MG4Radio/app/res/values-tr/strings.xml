@@ -163,23 +163,63 @@
     <string name="u_download_pct">İndiriliyor %%%1$d</string>
     <string name="u_downloading" formatted="false">İndiriliyor…</string>
     <string name="u_uninstall_failed" formatted="false">Kaldırılamadı. MG4 Store üzerinden kaldır</string>
-    <string name="of_title" formatted="false">Servis modu</string>
-    <string name="of_sub" formatted="false">Birkaç gün orijinal radyo açılır, sonra MG4 Radio kendiliğinden geri gelir</string>
-    <string name="of_until">Servis modu %1$s tarihine kadar</string>
-    <string name="of_store_until">MG4 Store servis modu %1$s tarihine kadar</string>
+    <string name="of_title" formatted="false">Servis modu (tüm MG4 uygulamaları)</string>
+    <string name="of_sub" formatted="false">Orijinal MG uygulamalarını geri getirir, tüm MG4 uygulamalarının güncelleme ve uyarılarını durdurur.</string>
+    <string name="of_until">%1$s %2$s saatine kadar açık</string>
     <string name="of_d1" formatted="false">1 gün</string>
     <string name="of_d3" formatted="false">3 gün</string>
     <string name="of_d7" formatted="false">7 gün</string>
     <string name="of_go" formatted="false">Aç</string>
     <string name="of_end" formatted="false">Bitir</string>
-    <string name="of_q_title" formatted="false">Servis modu açılsın mı?</string>
-    <string name="of_q_text">%1$s tarihine kadar orijinal radyo açılacak ve güncellemeler duraklatılacak. Süre bitince MG4 Radio kendiliğinden, eskisi gibi geri gelir.</string>
-    <string name="of_end_title" formatted="false">Servis modu bitirilsin mi?</string>
-    <string name="of_end_text">%1$s tarihine kadar açık. MG4 Radio hemen eskisi gibi geri gelir.</string>
+    <string name="of_q_title" formatted="false">Tüm MG4 uygulamaları için servis modu açılsın mı?</string>
+    <string name="of_q_text">%1$s %2$s saatine kadar: orijinal MG uygulamaları (radyo dahil) geri gelir, tüm MG4 uygulamalarının güncelleme ve uyarıları durur. Sonunda her şey kendiliğinden geri döner.</string>
+    <string name="of_end_title" formatted="false">Tüm MG4 uygulamaları için servis modu bitirilsin mi?</string>
+    <string name="of_end_text">%1$s %2$s saatine kadar açık. MG4 uygulamaları hemen eskisi gibi geri gelir.</string>
     <string name="of_replace">Servis modu %1$s tarihine kadar: orijinal radyo açılır</string>
     <string name="nv_title">%1$s sürümündeki yenilikler</string>
     <string name="nv_ok" formatted="false">Tamam</string>
-    <string name="nv_1" formatted="false">Araç açılırken uygulamanın kapanması düzeltildi</string>
+    <string name="nv_1" formatted="false">Orijinal radyoyu düzelt: Radio Fix düzeltmeleri ayarlardan kurulur</string>
+    <string name="of_store" formatted="false">MG4 Store\'u aç</string>
+    <string name="s_theme_launcher" formatted="false">Tema MG4 Launcher\'ı izler</string>
+    <string name="rf_group" formatted="false">Radio Fix</string>
+    <string name="rf_title" formatted="false">Orijinal radyoyu düzelt</string>
+    <string name="rf_explain" formatted="false">Radio Fix düzeltmelerini fabrika radyo servisine kurar. İstediğin an orijinale dönülür.</string>
+    <string name="rf_reading" formatted="false">Aracın radyosu okunuyor…</string>
+    <string name="rf_no_service" formatted="false">Aracın radyo servisi bulunamadı</string>
+    <string name="rf_none">Radyo servisi sürümün için mevcut değil (%1$s)</string>
+    <string name="rf_avail">yama mevcut (fix %1$s, %2$s)</string>
+    <string name="rf_tested" formatted="false">denendi</string>
+    <string name="rf_untested" formatted="false">denenmedi</string>
+    <string name="rf_inst_yes">kurulu (fix %1$s)</string>
+    <string name="rf_inst_old" formatted="false">kurulu (eski sürüm)</string>
+    <string name="rf_inst_no" formatted="false">kurulu: hayır</string>
+    <string name="rf_status">Servis %1$s · %2$s · %3$s</string>
+    <string name="rf_removed_safety">Fix %1$s bu araçta güvenlik için kaldırıldı: daha yeni bir düzeltmeyle tekrar önerilecek</string>
+    <string name="rf_install" formatted="false">Kur</string>
+    <string name="rf_update" formatted="false">Güncelle</string>
+    <string name="rf_restore" formatted="false">Orijinale dön</string>
+    <string name="rf_only_parked" formatted="false">Sadece araç dururken</string>
+    <string name="rf_untested_short" formatted="false">Bu düzeltme senin sürümündeki bir araçta henüz denenmedi.</string>
+    <string name="rf_untested_long" formatted="false">Bu düzeltme senin sürümündeki bir araçta henüz denenmedi. Radyo çalışmayı bırakabilir: bu durumda MG4 Radio kendiliğinden orijinale döner.</string>
+    <string name="rf_confirm_title" formatted="false">Radio Fix kurulsun mu?</string>
+    <string name="rf_confirm_title_untested" formatted="false">Denenmemiş bir düzeltme kurulsun mu?</string>
+    <string name="rf_confirm_text" formatted="false">Radyo birkaç saniye durur, sonra devam eder. İstediğin zaman orijinale dönülür.</string>
+    <string name="rf_data_title" formatted="false">Aracın verisiyle indirilsin mi?</string>
+    <string name="rf_data_text">Düzeltme %1$s MB ve aracın verisi az. Wi-Fi\'da sormadan indirilir.</string>
+    <string name="rf_restore_title" formatted="false">Orijinal radyo servisine dönülsün mü?</string>
+    <string name="rf_restore_text" formatted="false">Düzeltme kaldırılır, fabrika servisi kalır. Radyo birkaç saniye durur.</string>
+    <string name="rf_downloading" formatted="false">Düzeltme indiriliyor…</string>
+    <string name="rf_download_pct">Düzeltme indiriliyor %%%1$d</string>
+    <string name="rf_installing" formatted="false">Düzeltme kuruluyor…</string>
+    <string name="rf_restoring" formatted="false">Orijinal servise dönülüyor…</string>
+    <string name="rf_done">Fix %1$s kuruldu</string>
+    <string name="rf_restored" formatted="false">Orijinal radyo servisi geri geldi</string>
+    <string name="rf_failed">Başarısız: %1$s</string>
+    <string name="rf_after_workshop">Servis modundan sonra düzeltme geri kurulmadı: radyo servisi değişti (%1$s)</string>
+    <string name="rf_safety_notice" formatted="false">Radio Fix güvenlik için kaldırıldı: orijinal radyo geri geldi</string>
+    <string name="nv_2" formatted="false">MG4 Launcher ile bağlantı</string>
+    <string name="nv_3" formatted="false">Tüm MG4 uygulamaları için tek servis modu</string>
+    <string name="nv_4" formatted="false">Gündüz ve gece teması MG4 Launcher\'ı izler</string>
     <string name="u_failed">Başarısız: %1$s</string>
     <string name="u_install_failed">Yükleme başarısız: %1$s</string>
     <string name="u_installing">%1$s yükleniyor…</string>

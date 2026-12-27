@@ -9,7 +9,8 @@
     codici dal 21 e niente sostituzione). Studio completo in `ProgettiMG4/Radio/Occorrente/studio/STUDIO.md`.
   - SWI69 e SWI132: `RadioCar.java`, IRadioManager dentro `com.saicmotor.radio` + sessione RadioMBService. Il servizio
     non dà preferiti né elenco DAB: stanno nella cartella comune (`Condivisa.java`).
-- Versione **ALPHA, molto acerba** (0.1.x): va scritto nel README e nei resoconti finché Ernesto non dice altro.
+- Versione **BETA** dalla 0.1.9 (decisione di Ernesto del 27/12, prima ALPHA): va scritto nel README, nell'immagine in
+  cima (etichetta gialla F5B335) e nello Store (`fonti.json`: «beta»).
 
 ## Regole che non si toccano
 - MAI orderProgram / cancelOrderProgram (23/24 tabella standard, 22/23 spostata): scrivono i promemoria DAB e fanno
@@ -23,7 +24,8 @@
 - Segnale: nessun servizio SWI68 studiato scrive `rssi` nel RadioBean; la tacca si mostra solo se arriva un valore
   diverso da 0, altrimenti «non disponibile».
 - Comandi solo da un tocco dell'utente o dalla `Verifica`; nessun comando in risposta ai cambi di altre app (niente
-  doppie riparazioni né comandi incrociati con launcher e MG4 Voice). Letture solo a schermata aperta o in verifica.
+  doppie riparazioni né comandi incrociati con launcher e MG4 Voice). Letture solo a schermata aperta, in verifica, mentre
+  un launcher legge il collegamento (60 s dall'ultima lettura) o nella sorveglianza della Radio Fix.
 - Su SWI69/SWI132 la ricerca FM (codice 8) ferma la musica: solo su richiesta, con conferma.
 
 ## Sostituzione dell'app originale
@@ -50,11 +52,7 @@
 - Disinstallazione (`Disinstalla`): `PackageInstaller.uninstall` come MG4 Store (permessi DELETE_PACKAGES), dopo
   `Guardiano.beforeUninstall`. Se non riesce: Guardiano e chiave rimessi, messaggio «Disinstalla da MG4 Store». Riga
   `disinstallazione esito` sempre nel log.
-- Modalità officina (`Officina` + `OfficinaStato` puro): Impostazioni → Sistema, 1/3/7 giorni e Termina. Scadenza
-  propria nelle preferenze (ora UTC, vale dopo un riavvio). Officina comune di MG4 Store: `Settings.Global
-  mg4_officina_fino` (ms UTC come testo; vuota/0/passata = no), letta all'avvio e seguita con ContentObserver; MG4
-  Radio non la scrive MAI. Meta-data `mg4.officina_comune` = 1. In officina: niente sostituzione (chiave a 0), niente
-  aggiornamenti automatici, avvisi e verifica automatica. Riga `verifica.officina`.
+- Modalità officina: dalla 0.1.9 vale la Regola Officina comune (vedi sotto).
 - Finestra Novità (regola comune del 20/12, `Novita` + `NovitaRegola` puro): come Confirm.notice del launcher SWI68
   2.0.x (riquadro 1000, angoli 28, fondo scurito 0x66000000/0xB3000000). Solo dopo un aggiornamento, una volta per
   versione, auto ferma in P, niente chiamata, niente officina. Voci in `Novita.VOCI` (2-5, testi `nv_*`). Riga
@@ -68,6 +66,36 @@
 - Prima dello sblocco: niente cartella comune, loghi, aggiornamenti automatici, verifica automatica né sostituzione;
   il Guardiano li fa partire allo sblocco (`ACTION_USER_UNLOCKED` o controllo di ogni minuto). Righe `radio.avvio`
   (prima dello sblocco sì/no, rimandati) e `verifica.avvioBloccato`.
+
+## Novità della 0.1.9 (regole)
+- Officina comune (Regola Officina comune, `Officina` + `OfficinaStato` puro): una sola officina per tutte le app MG4.
+  `Settings.Global mg4_officina_fino` (ms UTC come testo; vuota/«0»/non numerica/passata = spenta) e `mg4_officina_da`
+  (pacchetto, per i log). MG4 Radio la accende (1/3/7 giorni) e la spegne («Termina» scrive «0») con
+  WRITE_SECURE_SETTINGS; senza permesso solo stato e «Apri MG4 Store». La vecchia officina propria si passa una volta
+  alla comune (se più lontana). In officina: radio originale (chiave mg4_radio_attiva a 0), niente aggiornamenti,
+  Novità, avvisi e verifica automatica, Radio Fix tolta e rimessa alla fine. Log `officina.stato`, `verifica.officina`.
+- Tema dal launcher (`TemaFonte` puro): `Settings.Global mg4_tema` = «giorno»/«notte» vince su tutto, seguito dal vivo;
+  la scelta del tema si nasconde («Il tema segue MG4 Launcher») ma resta salvata. Log `tema.cambio`, `verifica.tema`.
+- «Salta questa versione» dello Store: `Settings.Global mg4_salta_com.mg4.radio` = versione saltata → niente
+  installazione automatica né proposta (una versione obbligatoria vince). `EsitoAggiornamento.saltata`.
+- Radio Fix (`RadioFix` + `RadioFixRegole` puro), in Impostazioni → Apertura «Correggi la radio originale». Elenco
+  `releases/radiofix.json` del repo MG4-Radio-Fix-SAIC1.0; per TUTTI i modelli la patch si scarica (decisione di
+  Ernesto del 27/12: niente patch dentro l'APK). Si propone solo se modello, pacchetto, versionName E sha256 dell'APK
+  originale in /system (MATCH_FACTORY_ONLY) combaciano. Solo a mano, auto ferma in P, conferma; «non provata» = avviso
+  giallo (F5B335). Download Wi-Fi subito, dati con ok e peso; controllo dimensione, sha256, pacchetto e firma;
+  PackageInstaller (REPLACE | INTERNAL | ALLOW_DOWNGRADE); dopo: versione riletta e sorveglianza 3 minuti (2 chiusure o
+  nessuna risposta in 60 s = tolta per sicurezza alla prima sosta in P, non si ripropone finché non c'è una fix più
+  nuova, avviso alla prossima apertura). A ogni accensione con la patch: firmware cambiato = tolta; sorveglianza. «Torna
+  all'originale» = disinstalla l'aggiornamento (resta /system). MAI disattivare servizio o app radio. Log
+  `radiofix.stato/installa/ritorno`, `verifica.radiofix`.
+- Collegamento col launcher (`Collegamento` provider, `Comandi` ricevitore, `CollegamentoRegole` puro): permesso
+  signature `com.mg4.radio.permission.COLLEGAMENTO`, meta-data `mg4.radio_collegamento` = 1, contratto in
+  `docs/collegamento-launcher.md` (non cambiarlo senza alzare la versione). Log `collegamento.launcher` (conteggio
+  giornaliero), `verifica.collegamento`.
+- Studio dell'hardware radio (`StudioRadio` + `StudioRadioRegole` puro): sola lettura di /sys/bus/usb/devices (MAI
+  «serial»), logcat -d limitato, nomi dei file dei driver, getprop «radio/tuner/dab» senza numeri identificativi. Una
+  volta per versione e poi al mese, auto accesa da 60 s e ferma in P, al più 5 s. Log `studio.moduloRadio*`,
+  `verifica.moduloRadio`. Nessun comando al modulo, nessuna voce nelle impostazioni.
 
 ## Cartella comune `/sdcard/MG4/` (condivisa con i launcher)
 - `loghi/<CC>/`, `loghi/indice.json`, `loghi/_stazioni/` (loghi DAB trasmessi), `radio/preferiti.json`,
@@ -132,7 +160,7 @@
   senza internet», niente ✗; ✗ solo per errori veri. Log al massimo una riga al giorno per lo stesso motivo. Verifica
   `verifica.aggiornamenti`.
 - Screenshot in `docs/` (Robolectric, 1920×720, giorno e notte) e `docs/hero.png` con `tools/make_hero.py`.
-- README: changelog IT + EN senza date, pulsante PayPal, nota ALPHA.
+- README: changelog IT + EN senza date, pulsante PayPal, nota BETA.
 
 ## A ogni nuova versione
 - Alzare `VERSION_CODE` e `VERSION_NAME` in `MG4Radio/version.properties`.

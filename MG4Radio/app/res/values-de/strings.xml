@@ -163,23 +163,63 @@
     <string name="u_download_pct">Lade herunter %1$d%%</string>
     <string name="u_downloading" formatted="false">Lade herunter…</string>
     <string name="u_uninstall_failed" formatted="false">Deinstallation fehlgeschlagen. Über MG4 Store deinstallieren</string>
-    <string name="of_title" formatted="false">Werkstattmodus</string>
-    <string name="of_sub" formatted="false">Einige Tage öffnet sich das Original-Radio, danach kehrt MG4 Radio von selbst zurück</string>
-    <string name="of_until">Werkstattmodus bis %1$s</string>
-    <string name="of_store_until">Werkstattmodus von MG4 Store bis %1$s</string>
+    <string name="of_title" formatted="false">Werkstattmodus (alle MG4-Apps)</string>
+    <string name="of_sub" formatted="false">Stellt die originalen MG-Apps wieder her und stoppt Updates und Hinweise aller MG4-Apps.</string>
+    <string name="of_until">Aktiv bis %1$s um %2$s</string>
     <string name="of_d1" formatted="false">1 Tag</string>
     <string name="of_d3" formatted="false">3 Tage</string>
     <string name="of_d7" formatted="false">7 Tage</string>
     <string name="of_go" formatted="false">Aktivieren</string>
     <string name="of_end" formatted="false">Beenden</string>
-    <string name="of_q_title" formatted="false">Werkstattmodus aktivieren?</string>
-    <string name="of_q_text">Bis %1$s öffnet sich das Original-Radio, Updates sind pausiert. Danach kehrt MG4 Radio von selbst zurück, wie zuvor.</string>
-    <string name="of_end_title" formatted="false">Werkstattmodus beenden?</string>
-    <string name="of_end_text">Er ist bis %1$s aktiv. MG4 Radio kehrt sofort zurück, wie zuvor.</string>
+    <string name="of_q_title" formatted="false">Werkstattmodus für alle MG4-Apps einschalten?</string>
+    <string name="of_q_text">Bis %1$s um %2$s: die originalen MG-Apps kommen zurück (auch das Radio), Updates und Hinweise aller MG4-Apps stoppen. Danach kehrt alles von selbst zurück.</string>
+    <string name="of_end_title" formatted="false">Werkstattmodus für alle MG4-Apps beenden?</string>
+    <string name="of_end_text">Er ist bis %1$s um %2$s aktiv. Die MG4-Apps kehren sofort zurück, wie zuvor.</string>
     <string name="of_replace">Werkstattmodus bis %1$s: das Original-Radio öffnet sich</string>
     <string name="nv_title">Neu in Version %1$s</string>
     <string name="nv_ok" formatted="false">OK</string>
-    <string name="nv_1" formatted="false">Absturz der App beim Einschalten des Autos behoben</string>
+    <string name="nv_1" formatted="false">Original-Radio korrigieren: die Korrekturen von Radio Fix werden in den Einstellungen installiert</string>
+    <string name="of_store" formatted="false">MG4 Store öffnen</string>
+    <string name="s_theme_launcher" formatted="false">Das Design folgt MG4 Launcher</string>
+    <string name="rf_group" formatted="false">Radio Fix</string>
+    <string name="rf_title" formatted="false">Original-Radio korrigieren</string>
+    <string name="rf_explain" formatted="false">Installiert die Korrekturen von Radio Fix auf dem Werks-Radiodienst. Zurück zum Original jederzeit.</string>
+    <string name="rf_reading" formatted="false">Radio des Autos wird gelesen…</string>
+    <string name="rf_no_service" formatted="false">Radiodienst des Autos nicht gefunden</string>
+    <string name="rf_none">Für deine Version des Radiodienstes nicht verfügbar (%1$s)</string>
+    <string name="rf_avail">Patch verfügbar (Fix %1$s, %2$s)</string>
+    <string name="rf_tested" formatted="false">getestet</string>
+    <string name="rf_untested" formatted="false">nicht getestet</string>
+    <string name="rf_inst_yes">installiert (Fix %1$s)</string>
+    <string name="rf_inst_old" formatted="false">installiert (alte Version)</string>
+    <string name="rf_inst_no" formatted="false">installiert: nein</string>
+    <string name="rf_status">Dienst %1$s · %2$s · %3$s</string>
+    <string name="rf_removed_safety">Fix %1$s aus Sicherheitsgründen in diesem Auto entfernt: wird mit einer neueren Korrektur wieder angeboten</string>
+    <string name="rf_install" formatted="false">Installieren</string>
+    <string name="rf_update" formatted="false">Aktualisieren</string>
+    <string name="rf_restore" formatted="false">Zurück zum Original</string>
+    <string name="rf_only_parked" formatted="false">Nur im Stand</string>
+    <string name="rf_untested_short" formatted="false">Diese Korrektur wurde noch nicht in einem Auto mit deiner Version getestet.</string>
+    <string name="rf_untested_long" formatted="false">Diese Korrektur wurde noch nicht in einem Auto mit deiner Version getestet. Das Radio könnte nicht mehr funktionieren: dann kehrt MG4 Radio von selbst zum Original zurück.</string>
+    <string name="rf_confirm_title" formatted="false">Radio Fix installieren?</string>
+    <string name="rf_confirm_title_untested" formatted="false">Nicht getestete Korrektur installieren?</string>
+    <string name="rf_confirm_text" formatted="false">Das Radio stoppt einige Sekunden und läuft dann weiter. Zurück zum Original jederzeit.</string>
+    <string name="rf_data_title" formatted="false">Mit den Daten des Autos herunterladen?</string>
+    <string name="rf_data_text">Die Korrektur hat %1$s MB und das Auto hat wenig Daten. Im WLAN wird ohne Nachfrage geladen.</string>
+    <string name="rf_restore_title" formatted="false">Zum originalen Radiodienst zurück?</string>
+    <string name="rf_restore_text" formatted="false">Die Korrektur wird entfernt, der Werksdienst bleibt. Das Radio stoppt einige Sekunden.</string>
+    <string name="rf_downloading" formatted="false">Korrektur wird geladen…</string>
+    <string name="rf_download_pct">Korrektur wird geladen %1$d%%</string>
+    <string name="rf_installing" formatted="false">Korrektur wird installiert…</string>
+    <string name="rf_restoring" formatted="false">Zurück zum Originaldienst…</string>
+    <string name="rf_done">Fix %1$s installiert</string>
+    <string name="rf_restored" formatted="false">Originaler Radiodienst ist zurück</string>
+    <string name="rf_failed">Fehlgeschlagen: %1$s</string>
+    <string name="rf_after_workshop">Nach dem Werkstattmodus wurde die Korrektur nicht wieder installiert: der Radiodienst hat sich geändert (%1$s)</string>
+    <string name="rf_safety_notice" formatted="false">Radio Fix wurde aus Sicherheitsgründen entfernt: das Original-Radio ist zurück</string>
+    <string name="nv_2" formatted="false">Verbindung mit MG4 Launcher</string>
+    <string name="nv_3" formatted="false">Ein Werkstattmodus für alle MG4-Apps</string>
+    <string name="nv_4" formatted="false">Das Tag- und Nachtdesign folgt MG4 Launcher</string>
     <string name="u_failed">Fehlgeschlagen: %1$s</string>
     <string name="u_install_failed">Installation fehlgeschlagen: %1$s</string>
     <string name="u_installing">Installiere %1$s…</string>

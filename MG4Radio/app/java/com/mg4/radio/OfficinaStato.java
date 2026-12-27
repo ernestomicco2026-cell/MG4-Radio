@@ -3,9 +3,9 @@
 package com.mg4.radio;
 
 /**
- * 0.1.7: regole della modalità officina, senza Android (provate sul banco). Due scadenze in ms (UTC): la propria di
- * MG4 Radio (nelle sue preferenze) e quella comune scritta da MG4 Store in Settings.Global «mg4_officina_fino». Vuota,
- * 0, non numerica o passata = non attiva. MG4 Radio è in officina se una delle due è attiva.
+ * 0.1.9 (Regola Officina comune): regole dell'officina comune a tutte le app MG4, senza Android (provate sul banco).
+ * Contratto: Settings.Global «mg4_officina_fino» = ora di fine in ms UTC come testo; vuota, «0», non numerica o passata
+ * = officina spenta. «mg4_officina_da» = pacchetto che l'ha accesa (solo per i log). Non esiste più l'officina propria.
  */
 final class OfficinaStato {
     private OfficinaStato() {
@@ -24,27 +24,27 @@ final class OfficinaStato {
         }
     }
 
-    static boolean attiva(long propria, long comune, long adesso) {
-        return propria > adesso || comune > adesso;
+    static boolean attiva(long comune, long adesso) {
+        return comune > adesso;
     }
 
-    /** Chi la tiene accesa: «Radio», «comune», «Radio e comune», null se nessuna. */
-    static String fonte(long propria, long comune, long adesso) {
-        boolean p = propria > adesso, c = comune > adesso;
-        return p && c ? "Radio e comune" : p ? "Radio" : c ? "comune" : null;
-    }
-
-    /** Fine dell'officina (la più lontana delle due attive); 0 se non attiva. */
-    static long fine(long propria, long comune, long adesso) {
-        long f = 0;
-        if (propria > adesso) f = propria;
-        if (comune > adesso && comune > f) f = comune;
-        return f;
-    }
-
-    /** Scadenza della propria officina per un numero di giorni (1, 3 o 7; altri valori = 3). */
+    /** Scadenza per un numero di giorni (1, 3 o 7; altri valori = 3). */
     static long scadenza(long adesso, int giorni) {
         int g = giorni == 1 || giorni == 3 || giorni == 7 ? giorni : 3;
         return adesso + g * 24L * 3600_000L;
+    }
+
+    /**
+     * Passaggio dalla vecchia officina propria (0.1.7/0.1.8): valore da scrivere nella chiave comune, oppure 0 se non
+     * va scritto niente (vecchia scaduta o non più lontana di quella già scritta).
+     */
+    static long daPassare(long vecchia, long comune, long adesso) {
+        if (vecchia <= adesso) return 0;
+        return vecchia > comune ? vecchia : 0;
+    }
+
+    /** Nel log mentre è attiva: al più una riga al giorno (giorno = «yyyy-MM-dd»). */
+    static boolean rigaDelGiorno(String ultimoGiorno, String oggi) {
+        return oggi != null && !oggi.equals(ultimoGiorno);
     }
 }

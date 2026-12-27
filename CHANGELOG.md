@@ -4,6 +4,14 @@
 
 ## Italiano
 
+#### 0.1.8 (ALPHA)
+
+**Correzioni**
+- Corretto l'arresto dell'app all'accensione dell'auto: prima che il sistema sbloccasse la memoria dell'utente, MG4 Radio
+  leggeva le impostazioni della modalità officina e si chiudeva. Ora officina, Novità e tema stanno nella memoria
+  disponibile fin dall'accensione (quelle già salvate si spostano da sole). Cartella comune, loghi, aggiornamenti e
+  verifica partono dopo lo sblocco. La pausa ricordata all'accensione funziona come prima.
+
 #### 0.1.7 (ALPHA, molto acerba)
 - **Loghi più precisi, come nel launcher 2.0.2**: il logo si sceglie solo se il nome della stazione è uguale a quello
   del logo, se ne è l'inizio esatto (almeno 4 caratteri, una parola intera, un solo logo possibile) o se il pacchetto
@@ -93,6 +101,14 @@
 - Impostazioni come nel launcher, tema giorno e notte, 8 lingue, log, aggiornamenti automatici in Wi-Fi.
 
 ## English
+
+#### 0.1.8 (ALPHA)
+
+**Fixes**
+- Fixed the app crash at power-on: before the system unlocked the user's storage, MG4 Radio read the service mode
+  settings and crashed. Service mode, What's new and theme now live in the storage available from power-on (values
+  already saved move by themselves). Shared folder, logos, updates and the check start after unlocking. The pause
+  remembered at power-on works as before.
 
 #### 0.1.7 (ALPHA, very early)
 - **More accurate logos, as in launcher 2.0.2**: a logo is chosen only if the station name is the same as the logo

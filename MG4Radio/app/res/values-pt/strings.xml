@@ -163,23 +163,63 @@
     <string name="u_download_pct">A transferir %1$d%%</string>
     <string name="u_downloading" formatted="false">A transferir…</string>
     <string name="u_uninstall_failed" formatted="false">Não foi possível desinstalar. Desinstala pela MG4 Store</string>
-    <string name="of_title" formatted="false">Modo oficina</string>
-    <string name="of_sub" formatted="false">Durante alguns dias abre-se o rádio original; depois o MG4 Radio volta sozinho</string>
-    <string name="of_until">Modo oficina até %1$s</string>
-    <string name="of_store_until">Modo oficina da MG4 Store até %1$s</string>
+    <string name="of_title" formatted="false">Modo oficina (todas as apps MG4)</string>
+    <string name="of_sub" formatted="false">Devolve as apps originais da MG e para atualizações e avisos de todas as apps MG4.</string>
+    <string name="of_until">Ativo até %1$s às %2$s</string>
     <string name="of_d1" formatted="false">1 dia</string>
     <string name="of_d3" formatted="false">3 dias</string>
     <string name="of_d7" formatted="false">7 dias</string>
     <string name="of_go" formatted="false">Ativar</string>
     <string name="of_end" formatted="false">Terminar</string>
-    <string name="of_q_title" formatted="false">Ativar o modo oficina?</string>
-    <string name="of_q_text">Até %1$s abre-se o rádio original e as atualizações ficam em pausa. No fim, o MG4 Radio volta sozinho, como antes.</string>
-    <string name="of_end_title" formatted="false">Terminar o modo oficina?</string>
-    <string name="of_end_text">Está ativo até %1$s. O MG4 Radio volta já, como antes.</string>
+    <string name="of_q_title" formatted="false">Ativar o modo oficina para todas as apps MG4?</string>
+    <string name="of_q_text">Até %1$s às %2$s: voltam as apps originais da MG (também o rádio) e param atualizações e avisos de todas as apps MG4. No fim tudo volta sozinho.</string>
+    <string name="of_end_title" formatted="false">Terminar o modo oficina para todas as apps MG4?</string>
+    <string name="of_end_text">Está ativo até %1$s às %2$s. As apps MG4 voltam já, como antes.</string>
     <string name="of_replace">Modo oficina até %1$s: abre-se o rádio original</string>
     <string name="nv_title">Novidades da versão %1$s</string>
     <string name="nv_ok" formatted="false">OK</string>
-    <string name="nv_1" formatted="false">Corrigido um encerramento da app ao ligar o carro</string>
+    <string name="nv_1" formatted="false">Corrigir o rádio original: as correções do Radio Fix instalam-se nas definições</string>
+    <string name="of_store" formatted="false">Abrir MG4 Store</string>
+    <string name="s_theme_launcher" formatted="false">O tema segue o MG4 Launcher</string>
+    <string name="rf_group" formatted="false">Radio Fix</string>
+    <string name="rf_title" formatted="false">Corrigir o rádio original</string>
+    <string name="rf_explain" formatted="false">Instala as correções do Radio Fix no serviço de rádio de fábrica. Volta-se ao original a qualquer momento.</string>
+    <string name="rf_reading" formatted="false">A ler o rádio do carro…</string>
+    <string name="rf_no_service" formatted="false">Serviço de rádio do carro não encontrado</string>
+    <string name="rf_none">Não disponível para a tua versão do serviço de rádio (%1$s)</string>
+    <string name="rf_avail">patch disponível (fix %1$s, %2$s)</string>
+    <string name="rf_tested" formatted="false">testado</string>
+    <string name="rf_untested" formatted="false">não testado</string>
+    <string name="rf_inst_yes">instalado (fix %1$s)</string>
+    <string name="rf_inst_old" formatted="false">instalado (versão antiga)</string>
+    <string name="rf_inst_no" formatted="false">instalado: não</string>
+    <string name="rf_status">Serviço %1$s · %2$s · %3$s</string>
+    <string name="rf_removed_safety">Fix %1$s retirado por segurança neste carro: volta a ser proposto com uma correção mais nova</string>
+    <string name="rf_install" formatted="false">Instalar</string>
+    <string name="rf_update" formatted="false">Atualizar</string>
+    <string name="rf_restore" formatted="false">Voltar ao original</string>
+    <string name="rf_only_parked" formatted="false">Só com o carro parado</string>
+    <string name="rf_untested_short" formatted="false">Esta correção ainda não foi testada num carro com a tua versão.</string>
+    <string name="rf_untested_long" formatted="false">Esta correção ainda não foi testada num carro com a tua versão. Pode fazer o rádio deixar de funcionar: nesse caso o MG4 Radio volta sozinho ao original.</string>
+    <string name="rf_confirm_title" formatted="false">Instalar o Radio Fix?</string>
+    <string name="rf_confirm_title_untested" formatted="false">Instalar uma correção não testada?</string>
+    <string name="rf_confirm_text" formatted="false">O rádio para alguns segundos e depois continua. Volta-se ao original quando quiseres.</string>
+    <string name="rf_data_title" formatted="false">Transferir com os dados do carro?</string>
+    <string name="rf_data_text">A correção tem %1$s MB e o carro tem poucos MB de dados. Em Wi-Fi transfere sem perguntar.</string>
+    <string name="rf_restore_title" formatted="false">Voltar ao serviço de rádio original?</string>
+    <string name="rf_restore_text" formatted="false">A correção é retirada e fica o serviço de fábrica. O rádio para alguns segundos.</string>
+    <string name="rf_downloading" formatted="false">A transferir a correção…</string>
+    <string name="rf_download_pct">A transferir a correção %1$d%%</string>
+    <string name="rf_installing" formatted="false">A instalar a correção…</string>
+    <string name="rf_restoring" formatted="false">A voltar ao serviço original…</string>
+    <string name="rf_done">Fix %1$s instalado</string>
+    <string name="rf_restored" formatted="false">Voltou o serviço de rádio original</string>
+    <string name="rf_failed">Não foi possível: %1$s</string>
+    <string name="rf_after_workshop">Depois do modo oficina a correção não foi reposta: o serviço de rádio mudou (%1$s)</string>
+    <string name="rf_safety_notice" formatted="false">O Radio Fix foi retirado por segurança: voltou o rádio original</string>
+    <string name="nv_2" formatted="false">Ligação ao MG4 Launcher</string>
+    <string name="nv_3" formatted="false">Um só modo oficina para todas as apps MG4</string>
+    <string name="nv_4" formatted="false">O tema dia e noite segue o MG4 Launcher</string>
     <string name="u_failed">Falhou: %1$s</string>
     <string name="u_install_failed">Instalação falhou: %1$s</string>
     <string name="u_installing">A instalar %1$s…</string>

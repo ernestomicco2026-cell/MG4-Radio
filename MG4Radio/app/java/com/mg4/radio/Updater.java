@@ -127,6 +127,17 @@ final class Updater {
         if (System.currentTimeMillis() - autoAt > EVERY_MS) bg.post(this::autoCheck);
     }
 
+    static final String SKIP_PREFIX = "mg4_salta_";
+
+    /** 0.1.9: chiave «Salta questa versione» scritta da MG4 Store (null se assente). */
+    static String skipKey(Context c) {
+        try {
+            return android.provider.Settings.Global.getString(c.getContentResolver(), SKIP_PREFIX + c.getPackageName());
+        } catch (Throwable e) {
+            return null;
+        }
+    }
+
     String autoState() {
         return autoState;
     }
@@ -167,6 +178,12 @@ final class Updater {
                 return;
             }
             if (!busy) last = r;
+            String skip = skipKey(ctx);
+            if (EsitoAggiornamento.saltata(skip, r.version, forced)) {   // 0.1.9: «Salta questa versione» dello Store
+                autoState = base + " · versione " + r.version + " saltata in MG4 Store: niente installazione automatica né proposta";
+                offer = null;
+                return;
+            }
             int net = Rete.kind(ctx);
             Diag.put("aggiornamento.rete", Rete.name(net) + " · nuova " + r.version + " (" + Rete.mb(r.size) + " MB) · "
                     + (net == Rete.WIFI ? "si installa da sola a schermata chiusa" : "si chiede prima, col peso"));

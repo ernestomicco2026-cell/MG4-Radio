@@ -33,6 +33,12 @@
     <!-- 0.1.1: buffer dei crash di logcat (crash del promemoria DAB del servizio radio), come il launcher -->
     <uses-permission android:name="android.permission.READ_LOGS" />
 
+    <!-- 0.1.9: collegamento con il launcher MG4 (provider e comandi): solo app firmate con la stessa chiave -->
+    <permission android:name="com.mg4.radio.permission.COLLEGAMENTO"
+        android:protectionLevel="signature"
+        android:label="Collegamento MG4 Radio" />
+    <uses-permission android:name="com.mg4.radio.permission.COLLEGAMENTO" />
+
     <application
         android:label="@string/app_name"
         android:icon="@drawable/ic_app"
@@ -47,8 +53,30 @@
         <!-- 0.1.5 (regola comune delle icone): android:icon è la scura, la chiara la leggono launcher, Store e Task
              Manager da questo meta-data quando il tema è chiaro -->
         <meta-data android:name="mg4.icona_giorno" android:resource="@drawable/ic_app_giorno" />
-        <!-- 0.1.7: segue la modalità officina comune di MG4 Store (Settings.Global mg4_officina_fino) -->
+        <!-- 0.1.9 (Regola Officina comune): una sola officina per tutte le app MG4 (Settings.Global mg4_officina_fino) -->
         <meta-data android:name="mg4.officina_comune" android:value="1" />
+        <!-- 0.1.9: versione del contratto del collegamento con il launcher (docs/collegamento-launcher.md) -->
+        <meta-data android:name="mg4.radio_collegamento" android:value="1" />
+
+        <!-- 0.1.9: stato, preferite e loghi per il launcher MG4 (sola lettura) -->
+        <provider
+            android:name=".Collegamento"
+            android:authorities="com.mg4.radio.collegamento"
+            android:exported="true"
+            android:directBootAware="true"
+            android:readPermission="com.mg4.radio.permission.COLLEGAMENTO"
+            android:writePermission="com.mg4.radio.permission.COLLEGAMENTO" />
+
+        <!-- 0.1.9: comandi dal launcher MG4 -->
+        <receiver
+            android:name=".Comandi"
+            android:exported="true"
+            android:directBootAware="true"
+            android:permission="com.mg4.radio.permission.COLLEGAMENTO">
+            <intent-filter>
+                <action android:name="com.mg4.radio.action.COMANDO" />
+            </intent-filter>
+        </receiver>
 
         <activity
             android:name=".RadioActivity"

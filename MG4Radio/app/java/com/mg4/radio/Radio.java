@@ -168,11 +168,30 @@ abstract class Radio {
         }
     }
 
+    // ---- 0.1.9: letture senza schermata, solo per il launcher collegato e la sorveglianza della Radio Fix ----------
+    private volatile long remoteUntil;
+
+    /** Letture anche a schermata chiusa per i prossimi ms (launcher che legge /stato, controllo della Radio Fix). */
+    void remote(long ms) {
+        long until = SystemClock.uptimeMillis() + ms;
+        boolean was = remoteUntil > SystemClock.uptimeMillis() || visible;
+        if (until > remoteUntil) remoteUntil = until;
+        if (!was) {
+            start();
+            bg.removeCallbacks(tick);
+            bg.post(tick);
+        }
+    }
+
+    boolean reading() {
+        return visible || remoteUntil > SystemClock.uptimeMillis();
+    }
+
     private int round;
     private final Runnable tick = new Runnable() {
         @Override
         public void run() {
-            if (!visible) return;
+            if (!reading()) return;
             refreshNow((round++ % 20) == 0);
             bg.postDelayed(this, 1500);
         }
@@ -197,7 +216,8 @@ abstract class Radio {
         if (s.current != null && (before == null || !s.current.same(before))) changedAt = SystemClock.uptimeMillis();
         last = s;
         if (s.why == OK) bootCheck(s);   // 0.1.7: prima lettura dopo l'accensione
-        Loghi.get(ctx).noteListened(s.current, s.dabLogo);
+        if (Memoria.sbloccato(ctx)) Loghi.get(ctx).noteListened(s.current, s.dabLogo);   // 0.1.9: file solo dopo lo sblocco
+        Collegamento.changed(ctx, s);   // 0.1.9: notifyChange per il launcher collegato (al più ogni 250 ms)
         Listener l = listener;
         if (l != null) main.post(l::changed);
     }

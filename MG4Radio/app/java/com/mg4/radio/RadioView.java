@@ -54,7 +54,7 @@ final class RadioView extends View {
             Z_LANG = 27, Z_UPDATE = 28, Z_LOG = 29, Z_CHECKS = 30, Z_UNINSTALL = 31,
             Z_LICENSE = 32, Z_LIC_CLOSE = 33, Z_LIC_FULL = 34, Z_LIC_TEXT = 35,
             Z_DLG_OK = 40, Z_DLG_CANCEL = 41, Z_BLOCK = 42,
-            Z_NEWS_OK = 43, Z_NEWS_LIST = 44, Z_OFF_DAYS = 45, Z_OFF_GO = 46, Z_OFF_END = 47;
+            Z_NEWS_OK = 43, Z_NEWS_LIST = 44, Z_OFF_DAYS = 45, Z_OFF_GO = 46, Z_OFF_END = 47, Z_OFF_STORE = 48, Z_FIX_INSTALL = 49, Z_FIX_RESTORE = 50;
 
     private static final class Zone {
         final RectF r;
@@ -674,32 +674,134 @@ final class RadioView extends View {
     private void secOpen() {
         boolean has = Guardiano.hasOriginal(ctx), known = radio().tableKnown();
         boolean active = Guardiano.active(ctx);
-        float top = group(122, R.string.g_open, 3, 96);
+        float h = 84;   // 0.1.9: righe da 84 per far stare «Correggi la radio originale»
+        float top = group(122, R.string.g_open, 3, h);
         String sub = !known ? L.s(R.string.s_replace_unknown) : Officina.active(ctx) ? L.f(R.string.of_replace, Officina.date(Officina.until(ctx)))
                 : active ? L.s(R.string.s_replace_ok) : L.s(R.string.s_replace_wait);
-        toggleRow(top, 96, L.s(R.string.s_replace), sub, Store.replace(ctx), Z_REPLACE, 0, has && known);
+        toggleRow(top, h, L.s(R.string.s_replace), sub, Store.replace(ctx), Z_REPLACE, 0, has && known);
         // esito tradotto (la riga completa, in italiano, è nel log)
         String vr = Store.verifyResult(ctx);
         String vs = Verifica.running() ? L.s(R.string.s_verify_running) : Guardiano.verified(ctx) ? L.s(R.string.s_verify_ok)
                 : vr == null || vr.isEmpty() ? L.s(R.string.s_verify_never)
                 : vr.startsWith("non riuscita") ? L.f(R.string.s_verify_fail, Store.verifyTries(ctx, radio().verifyKey()))
                 : L.s(R.string.s_verify_later);
-        line2(top + 96, 96, L.s(R.string.s_verify), vs, 1000);
-        rowButton(top + 96, 96, L.s(R.string.s_verify_btn), Z_VERIFY, 0, has && known && !Verifica.running(), false);
+        line2(top + h, h, L.s(R.string.s_verify), vs, 1000);
+        rowButton(top + h, h, L.s(R.string.s_verify_btn), Z_VERIFY, 0, has && known && !Verifica.running(), false);
         String av = radio().appVersion();
-        line2(top + 192, 96, L.s(R.string.s_orig_app), has && !"assente".equals(av) ? av : L.s(R.string.s_absent), 1000);
-        rowButton(top + 192, 96, L.s(R.string.s_open), Z_ORIGINAL, 0, has, false);
+        line2(top + 2 * h, h, L.s(R.string.s_orig_app), has && !"assente".equals(av) ? av : L.s(R.string.s_absent), 1000);
+        rowButton(top + 2 * h, h, L.s(R.string.s_open), Z_ORIGINAL, 0, has, false);
+        fixBox(top + 3 * h + 14);
+    }
+
+    // ---- 0.1.9: «Correggi la radio originale» (Radio Fix installata solo a mano) ---------------------------------
+
+    /** Stato della Radio Fix (test: si può forzare per le schermate). */
+    RadioFix.Info fixInfo;
+
+    private void fixBox(float y) {
+        RadioFix.Info in = fixInfo != null ? fixInfo : RadioFix.info();
+        float h = 96, top = group(y, R.string.rf_group, 2, h);
+        String busy = RadioFix.busy();
+        String status;
+        if (in == null) status = L.s(R.string.rf_reading);
+        else if (!in.presente) status = L.s(R.string.rf_no_service);
+        else {
+            String patch = in.disp == null ? L.f(R.string.rf_none, in.servizio)
+                    : L.f(R.string.rf_avail, in.disp.fix, L.s(in.disp.provata() ? R.string.rf_tested : R.string.rf_untested));
+            String inst = in.installato ? (in.inst != null ? L.f(R.string.rf_inst_yes, in.inst.fix) : L.s(R.string.rf_inst_old)) : L.s(R.string.rf_inst_no);
+            status = in.disp == null ? patch + (in.installato ? " · " + inst : "") : L.f(R.string.rf_status, in.servizio, patch, inst);
+            if (in.azione == RadioFixRegole.Azione.TOLTA_PER_SICUREZZA) status = L.f(R.string.rf_removed_safety, in.disp.fix);
+        }
+        if (busy != null) status = busy;
+        boolean parked = parkedForFix();
+        boolean canAct = busy == null && in != null && in.presente;
+        // tasti a destra: Installa / Aggiorna (se c'è una patch da mettere) e Torna all'originale (se installata)
+        float right = RR - 28;
+        String back = L.s(R.string.rf_restore);
+        float bw = Math.max(170, ui.width(back, 24, Ui.REG) + 56);
+        boolean installed = in != null && in.installato;
+        if (installed) {
+            ui.choice(back, right - bw, top + (h - 60) / 2, bw, 60, false, canAct, false);
+            if (canAct) zones.add(new Zone(right - bw, top, right, top + h, Z_FIX_RESTORE, 0));
+            right -= bw + 12;
+        }
+        boolean offer = in != null && (in.azione == RadioFixRegole.Azione.INSTALLA || in.azione == RadioFixRegole.Azione.AGGIORNA);
+        if (offer) {
+            String go = !parked ? L.s(R.string.rf_only_parked) : L.s(in.azione == RadioFixRegole.Azione.AGGIORNA ? R.string.rf_update : R.string.rf_install);
+            float gw = Math.max(170, ui.width(go, 24, Ui.REG) + 56);
+            boolean en = canAct && parked;
+            ui.choice(go, right - gw, top + (h - 60) / 2, gw, 60, false, en, false);
+            if (en) zones.add(new Zone(right - gw, top, right, top + h, Z_FIX_INSTALL, 0));
+            right -= gw + 12;
+        }
+        line2(top, h, L.s(R.string.rf_title), status, right - RL - 56);
+        // seconda riga: spiegazione; con una patch non provata il triangolo giallo come le app ALPHA dello Store
+        boolean untested = in != null && in.disp != null && !in.disp.provata() && offer;
+        String nota = RadioFix.officinaNota(ctx);
+        String expl = nota != null ? L.f(R.string.rf_after_workshop, nota) : untested ? L.s(R.string.rf_untested_short)
+                : RadioFix.lastOutcome().isEmpty() ? L.s(R.string.rf_explain) : RadioFix.lastOutcome();
+        float tx = RL + 28;
+        if (untested) {
+            warnTriangle(tx + 18, top + h + h / 2, 18);
+            tx += 52;
+        }
+        ui.textFit(expl, tx, top + h + h / 2 + 8, 22, RR - 28 - tx, untested ? ui.text : ui.sub, Ui.REG);
+    }
+
+    /** Triangolo giallo (palette MG4, BETA F5B335) con il punto esclamativo, come l'avviso delle app ALPHA dello Store. */
+    private void warnTriangle(float cx, float cy, float r) {
+        android.graphics.Path p = new android.graphics.Path();
+        p.moveTo(cx, cy - r);
+        p.lineTo(cx + r * 1.1f, cy + r * 0.85f);
+        p.lineTo(cx - r * 1.1f, cy + r * 0.85f);
+        p.close();
+        android.graphics.Paint pa = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+        pa.setColor(ui.beta);
+        ui.c.drawPath(p, pa);
+        ui.rect(cx - 2, cy - r * 0.35f, cx + 2, cy + r * 0.35f, 2, 0xFF111318);
+        ui.rect(cx - 2, cy + r * 0.5f, cx + 2, cy + r * 0.62f, 2, 0xFF111318);
+    }
+
+    /** Auto ferma in P (o quadro spento); test: forzabile. */
+    Boolean fixParked;
+
+    private boolean parkedForFix() {
+        if (fixParked != null) return fixParked;
+        try {
+            return Veicolo.get(ctx).parked();
+        } catch (Throwable e) {
+            return false;
+        }
+    }
+
+    private void fixInstallAsk() {
+        RadioFix.Info in = RadioFix.info();
+        if (in == null || in.disp == null) return;
+        RadioFixRegole.Voce v = in.disp;
+        Runnable go = () -> {
+            if (Rete.kind(ctx) != Rete.WIFI && !RadioFix.haveFile(ctx, v)) {
+                // con i dati dell'auto prima l'ok, col peso
+                confirm(L.s(R.string.rf_data_title), L.f(R.string.rf_data_text, Rete.mb(v.size)), () -> RadioFix.install(ctx));
+            } else RadioFix.install(ctx);
+        };
+        String text = L.s(R.string.rf_confirm_text) + (v.provata() ? "" : " " + L.s(R.string.rf_untested_long));
+        if (v.provata()) confirm(L.s(R.string.rf_confirm_title), text, go);
+        else confirmWarn(L.s(R.string.rf_confirm_title_untested), text, go);
     }
 
     private void secLook() {
         float top = group(122, R.string.g_theme, 1, 96);
-        line2(top, 96, L.s(R.string.s_theme), L.s(R.string.s_theme_sub), 700);
-        int tm = Store.themeMode(ctx);
-        int[] names = {R.string.s_auto, R.string.s_light, R.string.s_dark};
-        for (int i = 0; i < 3; i++) {
-            float x = RR - 28 - (3 - i) * 182 + 12;
-            ui.choice(L.s(names[i]), x, top + 18, 170, 60, tm == i, true, false);
-            zones.add(new Zone(x, top, x + 170, top + 96, Z_THEME, i));
+        if (Tema.fromLauncher(ctx)) {   // 0.1.9: Regola Tema dal launcher; la scelta salvata resta
+            line2(top, 96, L.s(R.string.s_theme), L.s(R.string.s_theme_launcher), 1000);
+        } else {
+            line2(top, 96, L.s(R.string.s_theme), L.s(R.string.s_theme_sub), 700);
+            int tm = Store.themeMode(ctx);
+            int[] names = {R.string.s_auto, R.string.s_light, R.string.s_dark};
+            for (int i = 0; i < 3; i++) {
+                float x = RR - 28 - (3 - i) * 182 + 12;
+                ui.choice(L.s(names[i]), x, top + 18, 170, 60, tm == i, true, false);
+                zones.add(new Zone(x, top, x + 170, top + 96, Z_THEME, i));
+            }
         }
         float t2 = group(top + 96 + 20, R.string.g_lang, 1, 96);
         String lang = Store.language(ctx);
@@ -742,21 +844,25 @@ final class RadioView extends View {
         rowButton(t3 + h, h, L.s(R.string.s_uninstall_btn), Z_UNINSTALL, 0, true, true);
     }
 
-    /** 0.1.7: Modalità officina, come nel launcher: 1 / 3 / 7 giorni e Attiva, oppure Termina. */
+    /** 0.1.9: Modalità officina (tutte le app MG4), regola comune: 1 / 3 / 7 giorni e Attiva, oppure Termina. */
     private void officinaRow(float top, float h) {
-        boolean own = Officina.ownActive(ctx);
-        long now = System.currentTimeMillis(), common = Officina.comune(ctx);
-        String sub = own ? L.f(R.string.of_until, Officina.date(Officina.propria(ctx)))
-                : common > now ? L.f(R.string.of_store_until, Officina.date(common)) : L.s(R.string.of_sub);
-        if (own) {
-            line2(top, h, L.s(R.string.of_title), sub, 1000);
-            rowButton(top, h, L.s(R.string.of_end), Z_OFF_END, 0, true, false);
+        long k = Officina.until(ctx);
+        boolean write = Officina.canWrite(ctx);
+        if (k > 0) {
+            line2(top, h, L.s(R.string.of_title), L.f(R.string.of_until, Officina.date(k), Officina.time(k)), 1000);
+            if (write) rowButton(top, h, L.s(R.string.of_end), Z_OFF_END, 0, true, false);
+            else rowButton(top, h, L.s(R.string.of_store), Z_OFF_STORE, 0, true, false);
+            return;
+        }
+        if (!write) {   // senza permesso: solo lo stato e «Apri MG4 Store», mai un errore in rosso
+            line2(top, h, L.s(R.string.of_title), L.s(R.string.of_sub), 1000);
+            rowButton(top, h, L.s(R.string.of_store), Z_OFF_STORE, 0, true, false);
             return;
         }
         String go = L.s(R.string.of_go);
         float bw = Math.max(170, ui.width(go, 24, Ui.REG) + 56), cw = 130, gap = 10;
         float bx = RR - 28 - bw, cx0 = bx - 16 - 3 * cw - 2 * gap;
-        line2(top, h, L.s(R.string.of_title), sub, cx0 - RL - 56);
+        line2(top, h, L.s(R.string.of_title), L.s(R.string.of_sub), cx0 - RL - 56);
         int[] days = {1, 3, 7};
         int[] names = {R.string.of_d1, R.string.of_d3, R.string.of_d7};
         for (int i = 0; i < 3; i++) {
@@ -764,7 +870,18 @@ final class RadioView extends View {
             ui.choice(L.s(names[i]), cx, top + (h - 60) / 2, cw, 60, offDays == days[i], true, false);
             zones.add(new Zone(cx, top, cx + cw, top + h, Z_OFF_DAYS, days[i]));
         }
-        rowButton(top, h, go, Z_OFF_GO, 0, true, false);   // con l'officina comune di MG4 Store attiva si può aggiungere la propria
+        rowButton(top, h, go, Z_OFF_GO, 0, true, false);
+    }
+
+    /** Apre MG4 Store (officina senza permesso di scrivere, Radio Fix). */
+    private void openStore() {
+        try {
+            android.content.Intent i = ctx.getPackageManager().getLaunchIntentForPackage("com.mg4.store");
+            if (i != null) ctx.startActivity(i.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK));
+            Store.event(ctx, "officina.stato = apro MG4 Store" + (i == null ? " (non installato)" : ""));
+        } catch (Throwable e) {
+            Store.event(ctx, "officina.stato = MG4 Store non apribile " + e.getClass().getSimpleName());
+        }
     }
 
     // ---- 0.1.5: licenza (GNU GPL-3.0 o successive) ----------------------------------------------------------------
@@ -866,7 +983,12 @@ final class RadioView extends View {
             ui.rect(0, 0, W, H, 0, ui.overlay);
             zones.add(new Zone(0, 0, W, H, Z_BLOCK, 0));
             ui.panel(470, 150, 1450, 580);
-            float y = ui.wrap(dlgTitle, 520, 220, 34, 880, 44, ui.text, Ui.BOLD);
+            float tx = 520;
+            if (dlgWarn) {   // 0.1.9: avviso giallo come le app ALPHA dello Store (Radio Fix non provata)
+                warnTriangle(540, 206, 22);
+                tx = 584;
+            }
+            float y = ui.wrap(dlgTitle, tx, 220, 34, 1400 - tx, 44, ui.text, Ui.BOLD);
             if (dlgText != null) ui.wrap(dlgText, 520, y + 10, 24, 880, 34, ui.sub, Ui.REG);
             ui.button(L.s(R.string.d_cancel), 560, 476, 380, 72, false, true);
             ui.button(L.s(R.string.d_confirm), 980, 476, 380, 72, true, true);
@@ -976,7 +1098,15 @@ final class RadioView extends View {
         postDelayed(this::invalidate, 4600);
     }
 
+    private boolean dlgWarn;
+
+    private void confirmWarn(String title, String text, Runnable ok) {
+        confirm(title, text, ok);
+        dlgWarn = true;
+    }
+
     private void confirm(String title, String text, Runnable ok) {
+        dlgWarn = false;
         dlgTitle = title;
         dlgText = text;
         dlgOk = ok;
@@ -1151,6 +1281,7 @@ final class RadioView extends View {
                 break;
             case Z_SEC:
                 setSec = z.arg;
+                if (setSec == 2) RadioFix.refresh(ctx, true);   // 0.1.9: Apertura: si rilegge l'elenco della Radio Fix
                 invalidate();
                 break;
             case Z_SET_CLOSE:
@@ -1265,12 +1396,23 @@ final class RadioView extends View {
                 break;
             case Z_OFF_GO: {
                 int d = offDays;
-                confirm(L.s(R.string.of_q_title), L.f(R.string.of_q_text, Officina.date(OfficinaStato.scadenza(System.currentTimeMillis(), d))),
+                long end = OfficinaStato.scadenza(System.currentTimeMillis(), d);
+                confirm(L.s(R.string.of_q_title), L.f(R.string.of_q_text, Officina.date(end), Officina.time(end)),
                         () -> Officina.start(ctx, d));
                 break;
             }
             case Z_OFF_END:
-                confirm(L.s(R.string.of_end_title), L.f(R.string.of_end_text, Officina.date(Officina.propria(ctx))), () -> Officina.stop(ctx));
+                confirm(L.s(R.string.of_end_title), L.f(R.string.of_end_text, Officina.date(Officina.until(ctx)), Officina.time(Officina.until(ctx))),
+                        () -> Officina.stop(ctx));
+                break;
+            case Z_OFF_STORE:
+                openStore();
+                break;
+            case Z_FIX_INSTALL:
+                fixInstallAsk();
+                break;
+            case Z_FIX_RESTORE:
+                confirm(L.s(R.string.rf_restore_title), L.s(R.string.rf_restore_text), () -> RadioFix.restore(ctx));
                 break;
             case Z_DLG_CANCEL:
                 dlgTitle = null;

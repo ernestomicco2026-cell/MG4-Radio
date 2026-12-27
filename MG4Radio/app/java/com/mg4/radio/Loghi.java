@@ -117,14 +117,7 @@ final class Loghi {
             Long until = misses.get(key);
             if (until != null && until > System.currentTimeMillis()) return null;
         }
-        File f = find(s.name);
-        if (f == null && s.dab() && s.sid != 0) {
-            // 0.1.7: i loghi aggiunti da MG4 Radio hanno il nome normalizzato esatto della stazione; si leggono
-            // ancora quelli vecchi salvati col codice del servizio (dab_<sid>)
-            File st = norm.isEmpty() ? null : new File(new File(root(), STATIONS), norm + ".png");
-            if (st == null || !st.isFile()) st = new File(new File(root(), STATIONS), key + ".png");
-            if (st.isFile()) f = st;
-        }
+        File f = fileFor(s);
         if (f != null) {
             try {
                 BitmapFactory.Options o = new BitmapFactory.Options();
@@ -138,6 +131,25 @@ final class Loghi {
             misses.put(key, System.currentTimeMillis() + 30_000);
         }
         return b;
+    }
+
+    /**
+     * 0.1.9: file del logo della stazione con lo stesso abbinamento della schermata (pacchetto, poi logo DAB salvato),
+     * null se non c'è. Anche per il collegamento col launcher. Prima dello sblocco nessun file (memoria cifrata).
+     */
+    File fileFor(Stazione s) {
+        if (s == null || !Memoria.sbloccato(ctx)) return null;
+        String norm = Stazione.norm(s.name);
+        if (norm.isEmpty() && !s.dab()) return null;
+        File f = find(s.name);
+        if (f == null && s.dab() && s.sid != 0) {
+            // 0.1.7: i loghi aggiunti da MG4 Radio hanno il nome normalizzato esatto della stazione; si leggono
+            // ancora quelli vecchi salvati col codice del servizio (dab_<sid>)
+            File st = norm.isEmpty() ? null : new File(new File(root(), STATIONS), norm + ".png");
+            if (st == null || !st.isFile()) st = new File(new File(root(), STATIONS), s.logoKey() + ".png");
+            if (st.isFile()) f = st;
+        }
+        return f;
     }
 
     // 0.1.7: abbinamento come il launcher 2.0.2 (AbbinaLogo): esatto, alias, inizio parola sicuro; niente «furbizie».
@@ -207,6 +219,7 @@ final class Loghi {
      */
     void noteListened(Stazione s, Bitmap dabLogo) {
         if (s == null || (s.name.isEmpty() && !s.dab())) return;
+        if (!Memoria.sbloccato(ctx)) return;   // 0.1.9: letture per il launcher anche prima dello sblocco: niente file
         String key = s.logoKey();
         boolean inPack = find(s.name) != null;
         String exact = Stazione.norm(s.name);
