@@ -3,7 +3,7 @@
 # Copyright © 2026 ernestomicco2026-cell e gli autori dei contributi
 """Immagine di testa del README: docs/hero.png (1920x720).
 
-Uso:  python3 tools/make_hero.py SCHERMATA_NOTTE SCHERMATA_GIORNO [uscita]
+Uso:  python3 tools/make_hero.py SCHERMATA_NOTTE SCHERMATA_GIORNO [uscita] [ICONA_SCURA ICONA_CHIARA]
 
 Le due schermate sono quelle vere di MG4 Radio (1920x720, fatte con Robolectric). Vanno dentro una cornice
 che ricorda lo schermo dell'auto, con i colori della palette MG4 (Ui.java) (Theme.java). Nessun logo MG/SAIC:
@@ -99,12 +99,17 @@ def main():
 
     d = ImageDraw.Draw(hero)
     x = 96
-    d.text((x, 150), "MG4 Radio", font=medium(86), fill=TEXT)
+    # icona dell'app, scura (android:icon) e chiara (mg4.icona_giorno), come le mostra il launcher col tema
+    if len(sys.argv) > 5:
+        for i, ic in enumerate(sys.argv[4:6]):
+            icon = Image.open(ic).convert("RGBA").resize((88, 88), Image.LANCZOS)
+            hero.alpha_composite(icon, (x + i * 108, 44))
+    d.text((x, 160), "MG4 Radio", font=medium(86), fill=TEXT)
     # versione ALPHA (richiesta di Ernesto, 06/12): etichetta accanto al nome
     tw = d.textlength("MG4 Radio", font=medium(86))
     lab = "ALPHA"
     lw = d.textlength(lab, font=medium(34))
-    px, py = x + tw + 28, 178
+    px, py = x + tw + 28, 188
     d.rounded_rectangle((px, py, px + lw + 40, py + 56), radius=28, fill=BLUE)
     d.text((px + 20, py + 7), lab, font=medium(34), fill=(255, 255, 255))
     d.text((x, 258), "SWI68 · SWI69 · SWI132 · SWI133", font=regular(40), fill=SUB)
@@ -114,7 +119,7 @@ def main():
     d.text((x, 488), "FM and DAB radio", font=italic(32), fill=SUB)
     d.text((x, 530), "with the MG4 look", font=italic(32), fill=SUB)
 
-    hero.convert("RGB").save(out, optimize=True)
+    hero.convert("RGB").save(out)
     print("scritta", os.path.normpath(out))
 
 

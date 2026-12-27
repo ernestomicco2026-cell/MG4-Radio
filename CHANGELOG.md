@@ -1,4 +1,4 @@
-# MG4 Radio — versioni / changelog
+# MG4 Radio: versioni / changelog
 
 [Italiano](#italiano) · [English](#english)
 
