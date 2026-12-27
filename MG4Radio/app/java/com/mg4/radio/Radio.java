@@ -233,7 +233,8 @@ abstract class Radio {
             Avvio.Decisione d = Avvio.decidi(Store.lastSound(ctx), since, s.playing, userCommand,
                     SystemClock.uptimeMillis() - Guardiano.voiceSeenAt < 60_000, Store.lastSoundBeforeOff(ctx));
             avvio = Controlli.SI + " " + d.riga;
-            Store.event(ctx, "radio.avvio: " + d.riga + " · " + (since / 1000) + " s dall'accensione");
+            Store.event(ctx, "radio.avvio: " + d.riga + " · " + (since / 1000) + " s dall'accensione · prima dello sblocco: "
+                    + (Memoria.sbloccato(ctx) ? "no" : "sì"));
             if (d.azione == Avvio.Azione.PAUSA && RadioVecchia.blocked(ctx)) {   // stesse protezioni dei comandi
                 Store.event(ctx, "radio.avvio: pausa non mandata, comandi fermi: " + RadioVecchia.reason());
             } else if (d.azione == Avvio.Azione.PAUSA) {

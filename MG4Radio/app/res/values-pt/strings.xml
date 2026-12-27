@@ -179,9 +179,7 @@
     <string name="of_replace">Modo oficina até %1$s: abre-se o rádio original</string>
     <string name="nv_title">Novidades da versão %1$s</string>
     <string name="nv_ok" formatted="false">OK</string>
-    <string name="nv_1" formatted="false">Logótipos das estações mais precisos: acabaram os logótipos errados</string>
-    <string name="nv_2" formatted="false">Ao ligar, o rádio já não arranca sozinho se o tinhas posto em pausa</string>
-    <string name="nv_3" formatted="false">Novo modo oficina em Definições → Sistema</string>
+    <string name="nv_1" formatted="false">Corrigido um encerramento da app ao ligar o carro</string>
     <string name="u_failed">Falhou: %1$s</string>
     <string name="u_install_failed">Instalação falhou: %1$s</string>
     <string name="u_installing">A instalar %1$s…</string>

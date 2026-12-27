@@ -179,9 +179,7 @@
     <string name="of_replace">Tryb serwisowy do %1$s: otwiera się oryginalne radio</string>
     <string name="nv_title">Nowości w wersji %1$s</string>
     <string name="nv_ok" formatted="false">OK</string>
-    <string name="nv_1" formatted="false">Dokładniejsze logo stacji: koniec z błędnymi logo</string>
-    <string name="nv_2" formatted="false">Po włączeniu radio nie startuje już samo, jeśli było wstrzymane</string>
-    <string name="nv_3" formatted="false">Nowy tryb serwisowy w Ustawienia → System</string>
+    <string name="nv_1" formatted="false">Naprawiono zamykanie się aplikacji po włączeniu auta</string>
     <string name="u_failed">Niepowodzenie: %1$s</string>
     <string name="u_install_failed">Instalacja nie powiodła się: %1$s</string>
     <string name="u_installing">Instalowanie %1$s…</string>

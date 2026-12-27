@@ -134,6 +134,10 @@ final class Updater {
     /** Sul thread di sfondo. */
     private void autoCheck() {
         autoAt = System.currentTimeMillis();
+        if (!Memoria.sbloccato(ctx)) {   // 0.1.8: lo scaricamento usa la cache dell'app (memoria cifrata)
+            autoState = "controllo automatico rimandato: prima dello sblocco";
+            return;
+        }
         if (Officina.active(ctx)) {   // 0.1.7: in officina niente aggiornamenti automatici (riprende da solo alla scadenza)
             autoState = "controllo automatico sospeso: modalità officina fino al " + Officina.date(Officina.until(ctx));
             offer = null;

@@ -387,7 +387,14 @@ final class Loghi {
 
     // ---- caricamento ---------------------------------------------------------------------------------------------
 
+    private volatile boolean loadPending;   // 0.1.8: caricamento rimandato allo sblocco
+
     private void loadAll() {
+        if (!Memoria.cifrata(ctx, "loghi")) {   // 0.1.8: file dell'app e cartella comune solo dopo lo sblocco
+            loadPending = true;
+            return;
+        }
+        loadPending = false;
         Map<String, Pack> out = new HashMap<>();
         File[] dirs = root().listFiles();
         JSONObject idx = localIndex();
@@ -536,6 +543,8 @@ final class Loghi {
 
     /** Controllo: subito se manca il paese, altrimenti al massimo una volta alla settimana; force = "Aggiorna" a mano. */
     void tick(boolean force) {
+        if (!Memoria.sbloccato(ctx)) return;   // 0.1.8
+        if (loadPending) bg.post(this::loadAll);
         if (force) {   // 0.1.7: riscaricamento chiesto dall'utente: si svuotano anche gli abbinamenti stazione → logo
             clearMatches();
             cache.evictAll();

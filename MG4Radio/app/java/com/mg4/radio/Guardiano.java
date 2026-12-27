@@ -179,10 +179,11 @@ public final class Guardiano extends AccessibilityService {
         @Override
         public void run() {
             Officina.check(Guardiano.this, "controllo periodico");
-            if (!Officina.active(Guardiano.this)) Verifica.maybeAuto(Guardiano.this);   // 0.1.7: niente verifica in officina
+            boolean unlocked = afterUnlock("controllo periodico");   // 0.1.8: fino allo sblocco solo memoria protetta
+            if (unlocked && !Officina.active(Guardiano.this)) Verifica.maybeAuto(Guardiano.this);   // 0.1.7: niente verifica in officina
             updateKey(Guardiano.this, "controllo periodico");
             LogSend.daily(Guardiano.this);
-            Loghi.get(Guardiano.this).tick(false);
+            if (unlocked) Loghi.get(Guardiano.this).tick(false);
             handler.postDelayed(this, 60_000);
         }
     };
@@ -195,13 +196,50 @@ public final class Guardiano extends AccessibilityService {
         pkg = originalPkg(this);
         cls = originalCls(this);
         Store.event(this, "servizio collegato · " + Model.get(this) + " · originale " + originalLine(this));
-        Context app = getApplicationContext();
-        new Thread(() -> Condivisa.check(app, Tentativi.Quando.AVVIO), "mg4-radio-cartella").start();   // file e permesso: fuori dal thread principale
+        Memoria.avvio(this);   // 0.1.8
         Tema.start(this);
         Officina.observe(this);   // 0.1.7: prima della chiave (in officina resta a 0)
-        Updater.get(this).startAuto();
         updateKey(this, "avvio");
+        if (!afterUnlock("servizio collegato")) {
+            Store.event(this, "radio.avvio: prima dello sblocco: sì · rimandati allo sblocco: " + String.join(", ", Sblocco.rimandati(false)));
+            try {   // lo sblocco arriva qui (in più c'è il controllo di ogni minuto)
+                unlockReceiver = new android.content.BroadcastReceiver() {
+                    @Override
+                    public void onReceive(Context c, android.content.Intent i) {
+                        afterUnlock("utente sbloccato");
+                    }
+                };
+                registerReceiver(unlockReceiver, new android.content.IntentFilter(android.content.Intent.ACTION_USER_UNLOCKED));
+            } catch (Throwable e) {
+                unlockReceiver = null;
+            }
+        }
         handler.postDelayed(every, 60_000);
+    }
+
+    // ---- 0.1.8: lavori che toccano la memoria cifrata, solo dopo lo sblocco ------------------------------------------
+
+    private boolean unlockedDone;
+    private android.content.BroadcastReceiver unlockReceiver;
+
+    /** Fa una volta sola, appena sbloccati, quello che era rimandato. true se sbloccati. */
+    private boolean afterUnlock(String why) {
+        if (unlockedDone) return true;
+        if (!Memoria.sbloccato(this)) return false;
+        unlockedDone = true;
+        Store.event(this, "radio.avvio: sbloccato (" + why + ") · avvio di cartella comune, aggiornamenti automatici e loghi");
+        Context app = getApplicationContext();
+        Officina.check(app, "utente sbloccato");   // spostamento delle preferenze vecchie e officina propria della 0.1.7
+        new Thread(() -> Condivisa.check(app, Tentativi.Quando.AVVIO), "mg4-radio-cartella").start();   // file e permesso: fuori dal thread principale
+        Updater.get(this).startAuto();
+        if (unlockReceiver != null) {
+            try {
+                unregisterReceiver(unlockReceiver);
+            } catch (Throwable ignored) {
+            }
+            unlockReceiver = null;
+        }
+        return true;
     }
 
     @Override
@@ -216,6 +254,10 @@ public final class Guardiano extends AccessibilityService {
         if (c == null || !cls.contentEquals(c)) return;   // solo la schermata principale della radio
         if (!Store.replace(this)) {
             Store.event(this, "radio originale lasciata (sostituzione spenta)");
+            return;
+        }
+        if (!Memoria.sbloccato(this)) {   // 0.1.8: prima dello sblocco MG4 Radio non si apre (la sua memoria non è pronta)
+            Store.event(this, "radio originale lasciata (prima dello sblocco)");
             return;
         }
         if (Officina.active(this)) {   // 0.1.7
@@ -268,6 +310,13 @@ public final class Guardiano extends AccessibilityService {
     public void onDestroy() {
         connected = false;
         handler.removeCallbacksAndMessages(null);
+        if (unlockReceiver != null) {   // 0.1.8
+            try {
+                unregisterReceiver(unlockReceiver);
+            } catch (Throwable ignored) {
+            }
+            unlockReceiver = null;
+        }
         super.onDestroy();
     }
 }

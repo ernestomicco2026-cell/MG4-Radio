@@ -96,6 +96,7 @@ final class Condivisa {
      */
     static synchronized boolean check(Context c, Tentativi.Quando q) {
         if (Boolean.TRUE.equals(usable)) return true;
+        if (!Memoria.cifrata(c, "cartella comune")) return false;   // 0.1.8: prima dello sblocco niente prove (né tentativi)
         long now = android.os.SystemClock.elapsedRealtime();
         if (!TRY.mayTry(q, now)) {
             if (usable == null) usable = false;

@@ -68,6 +68,7 @@ final class Controlli {
         out[i++] = new String[]{"verifica.testi", testi(c)};
         out[i++] = new String[]{"verifica.loghi", Loghi.get(c).matchLine(s.current)};   // 0.1.7
         out[i++] = new String[]{"verifica.avvio", Radio.avvio};
+        out[i++] = new String[]{"verifica.avvioBloccato", Memoria.riga(c)};   // 0.1.8
         out[i++] = new String[]{"verifica.officina", Officina.line(c)};
         out[i++] = new String[]{"verifica.novita", Novita.line()};
         out[i++] = new String[]{"disinstallazione", Disinstalla.line()};

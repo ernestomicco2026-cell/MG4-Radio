@@ -4,6 +4,25 @@
 
 ## Italiano
 
+#### 0.1.7 (ALPHA, molto acerba)
+- **Loghi più precisi, come nel launcher 2.0.2**: il logo si sceglie solo se il nome della stazione è uguale a quello
+  del logo, se ne è l'inizio esatto (almeno 4 caratteri, una parola intera, un solo logo possibile) o se il pacchetto
+  ha un alias. Niente più abbinamenti «a intuito», che davano loghi sbagliati. Una stazione con la sola frequenza,
+  senza nome RDS, resta senza logo. I loghi DAB salvati dall'app hanno il nome esatto della stazione e, quando si
+  riscaricano i loghi, gli abbinamenti si rifanno da capo. Nuova verifica `verifica.loghi`.
+- **All'accensione la radio non parte più da sola** (segnalazione su SWI133): MG4 Radio non dà mai il play da sola.
+  Se la radio era in pausa quando l'auto si è spenta e all'accensione riparte da sola, MG4 Radio la rimette in pausa
+  una volta, solo nei primi 2 minuti e solo se tu non hai toccato niente. Nuove righe `radio.avvio` e `verifica.avvio`.
+- **Disinstallazione con la strada di MG4 Store** (segnalazione su SWI133, dove non partiva): niente più schermata di
+  sistema. Prima rimette tutto com'era
+  (radio originale, chiave del launcher, accessibilità); se non riesce rimette a posto l'app e dice di disinstallarla
+  da MG4 Store. L'esito va sempre nel log.
+- **Modalità officina**: in Impostazioni → Sistema, per 1, 3 o 7 giorni, con «Termina». In officina si apre la radio
+  originale e si fermano aggiornamenti automatici e avvisi; alla scadenza torna tutto da solo, anche dopo un riavvio.
+  MG4 Radio segue anche l'officina comune di MG4 Store. Nuova verifica `verifica.officina`.
+- **Finestra Novità**: dopo un aggiornamento, alla prima apertura, un riquadro con le novità della versione (mai alla
+  prima installazione, mai in marcia, in retromarcia o durante una chiamata). Nuova verifica `verifica.novita`.
+
 #### 0.1.6 (ALPHA, molto acerba)
 - **Copyright con il nome dell'account**: nella voce Licenza, nel README e in cima ai file di codice il copyright ora è
   «ernestomicco2026-cell e gli autori dei contributi». La prova automatica controlla anche che il nome della persona non
@@ -74,6 +93,25 @@
 - Impostazioni come nel launcher, tema giorno e notte, 8 lingue, log, aggiornamenti automatici in Wi-Fi.
 
 ## English
+
+#### 0.1.7 (ALPHA, very early)
+- **More accurate logos, as in launcher 2.0.2**: a logo is chosen only if the station name is the same as the logo
+  name, if it is its exact start (at least 4 characters, a whole word, a single possible logo) or if the pack has an
+  alias. No more "best guess" matches, which gave wrong logos. A station with only its frequency and no RDS name has
+  no logo. DAB logos saved by the app use the exact station name, and when logos are downloaded again the matches start
+  from scratch. New check `verifica.loghi`.
+- **The radio no longer starts by itself at power-on** (reported on SWI133): MG4 Radio never presses play by itself.
+  If the radio was paused when the car was switched off and it starts by itself at power-on, MG4 Radio pauses it again
+  once, only in the first 2 minutes and only if you have not touched anything. New lines `radio.avvio` and
+  `verifica.avvio`.
+- **Uninstall through the MG4 Store route** (reported on SWI133, where it did not start): no more system screen. It first puts everything back
+  (original radio, launcher key, accessibility); if it fails it restores the app and tells you to uninstall it from
+  MG4 Store. The result always goes to the log.
+- **Service mode**: in Settings → System, for 1, 3 or 7 days, with "End". In service mode the original radio opens and
+  automatic updates and notices stop; when it expires everything comes back by itself, even after a restart. MG4 Radio
+  also follows the shared service mode of MG4 Store. New check `verifica.officina`.
+- **What's new window**: after an update, on first opening, a box with the version's news (never on first install,
+  never while driving, reversing or during a call). New check `verifica.novita`.
 
 #### 0.1.6 (ALPHA, very early)
 - **Copyright with the account name**: in the License item, in the README and at the top of the code files the

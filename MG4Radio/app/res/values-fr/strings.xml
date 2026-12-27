@@ -179,9 +179,7 @@
     <string name="of_replace">Mode atelier jusqu\'au %1$s : la radio d\'origine s\'ouvre</string>
     <string name="nv_title">Nouveautés de la version %1$s</string>
     <string name="nv_ok" formatted="false">OK</string>
-    <string name="nv_1" formatted="false">Logos des stations plus précis : fini les mauvais logos</string>
-    <string name="nv_2" formatted="false">Au démarrage, la radio ne se lance plus toute seule si tu l\'avais mise en pause</string>
-    <string name="nv_3" formatted="false">Nouveau mode atelier dans Réglages → Système</string>
+    <string name="nv_1" formatted="false">Correction d\'un arrêt de l\'app au démarrage de la voiture</string>
     <string name="u_failed">Échec : %1$s</string>
     <string name="u_install_failed">Installation échouée : %1$s</string>
     <string name="u_installing">Installation de la %1$s…</string>

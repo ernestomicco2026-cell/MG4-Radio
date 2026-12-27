@@ -55,7 +55,7 @@ final class Tema {
     }
 
     private static SharedPreferences sp(Context c) {
-        return c.getSharedPreferences("mg4radio_tema", Context.MODE_PRIVATE);
+        return Memoria.prefs(c, "mg4radio_tema");   // 0.1.8: Guardiano lo usa anche prima dello sblocco
     }
 
     /** Tema da usare adesso (true = giorno). Alla prima chiamata si calcola subito. */

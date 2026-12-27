@@ -179,9 +179,7 @@
     <string name="of_replace">Service mode until %1$s: the original radio opens</string>
     <string name="nv_title">What\'s new in version %1$s</string>
     <string name="nv_ok" formatted="false">OK</string>
-    <string name="nv_1" formatted="false">More accurate station logos: no more wrong logos</string>
-    <string name="nv_2" formatted="false">At power-on the radio no longer starts by itself if you had paused it</string>
-    <string name="nv_3" formatted="false">New service mode in Settings → System</string>
+    <string name="nv_1" formatted="false">Fixed an app crash when the car is switched on</string>
     <string name="u_failed">Failed: %1$s</string>
     <string name="u_install_failed">Install failed: %1$s</string>
     <string name="u_installing">Installing %1$s…</string>

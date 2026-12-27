@@ -220,7 +220,8 @@ public final class Store {
                 .append(" · chiave ").append(Guardiano.KEY).append(" = ").append(Guardiano.keyValue(c)).append('\n');
         sb.append("verifica: ").append(verifyResult(c).isEmpty() ? "mai fatta" : verifyResult(c)).append('\n');
         sb.append("cartella comune: ").append(Condivisa.state(c)).append('\n');
-        sb.append("loghi: ").append(Loghi.get(c).stateLine()).append('\n');
+        // 0.1.8: prima dello sblocco i loghi non si toccano (file dell'app nella memoria cifrata)
+        sb.append("loghi: ").append(Memoria.sbloccato(c) ? Loghi.get(c).stateLine() : "rimandati allo sblocco").append('\n');
         sb.append("aggiornamenti: ").append(Updater.get(c).autoState()).append('\n');
         sb.append("\n== CONTROLLI ==\n").append(Controlli.lines(c)).append('\n');
         synchronized (Store.class) {
@@ -247,6 +248,7 @@ public final class Store {
             if (now - lastWrite < 2000) return;   // al massimo un file ogni 2 s: gli eventi restano in memoria
             lastWrite = now;
         }
+        if (!Memoria.sbloccato(c)) return;   // 0.1.8: memoria dell'utente non pronta: gli eventi restano in memoria
         try {
             File dir = c.getApplicationContext().getExternalFilesDir(null);
             if (dir == null) return;

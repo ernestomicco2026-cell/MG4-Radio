@@ -32,7 +32,7 @@
 </p>
 
 <p align="center">
-<a href="releases/MG4Radio-0.1.7.apk"><img alt="Scarica / Download 0.1.7 ALPHA" src="https://img.shields.io/badge/Scarica%20%2F%20Download-0.1.7%20ALPHA-0B6BCB?style=for-the-badge&logo=android&logoColor=white"></a>
+<a href="releases/MG4Radio-0.1.8.apk"><img alt="Scarica / Download 0.1.8 ALPHA" src="https://img.shields.io/badge/Scarica%20%2F%20Download-0.1.8%20ALPHA-0B6BCB?style=for-the-badge&logo=android&logoColor=white"></a>
 <a href="https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT"><img alt="Sostieni il progetto con PayPal · Support the project with PayPal" src="https://img.shields.io/badge/Sostieni%20%2F%20Support-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white"></a>
 </p>
 
@@ -164,7 +164,7 @@ così anche il launcher MG4 sa che può aprirla.
 ### Installazione
 
 ```bash
-adb install -r -f MG4Radio-0.1.7.apk
+adb install -r -f MG4Radio-0.1.8.apk
 ```
 
 L'APK è firmato con la chiave di piattaforma, come le altre app MG4. Alla prima apertura MG4 Radio attiva da sola il suo
@@ -205,24 +205,13 @@ Anche solo **2 €** sono un aiuto prezioso per continuare a sviluppare e provar
 
 ### Versioni
 
-#### 0.1.7 (ALPHA, molto acerba)
-- **Loghi più precisi, come nel launcher 2.0.2**: il logo si sceglie solo se il nome della stazione è uguale a quello
-  del logo, se ne è l'inizio esatto (almeno 4 caratteri, una parola intera, un solo logo possibile) o se il pacchetto
-  ha un alias. Niente più abbinamenti «a intuito», che davano loghi sbagliati. Una stazione con la sola frequenza,
-  senza nome RDS, resta senza logo. I loghi DAB salvati dall'app hanno il nome esatto della stazione e, quando si
-  riscaricano i loghi, gli abbinamenti si rifanno da capo. Nuova verifica `verifica.loghi`.
-- **All'accensione la radio non parte più da sola** (segnalazione su SWI133): MG4 Radio non dà mai il play da sola.
-  Se la radio era in pausa quando l'auto si è spenta e all'accensione riparte da sola, MG4 Radio la rimette in pausa
-  una volta, solo nei primi 2 minuti e solo se tu non hai toccato niente. Nuove righe `radio.avvio` e `verifica.avvio`.
-- **Disinstallazione con la strada di MG4 Store** (segnalazione su SWI133, dove non partiva): niente più schermata di
-  sistema. Prima rimette tutto com'era
-  (radio originale, chiave del launcher, accessibilità); se non riesce rimette a posto l'app e dice di disinstallarla
-  da MG4 Store. L'esito va sempre nel log.
-- **Modalità officina**: in Impostazioni → Sistema, per 1, 3 o 7 giorni, con «Termina». In officina si apre la radio
-  originale e si fermano aggiornamenti automatici e avvisi; alla scadenza torna tutto da solo, anche dopo un riavvio.
-  MG4 Radio segue anche l'officina comune di MG4 Store. Nuova verifica `verifica.officina`.
-- **Finestra Novità**: dopo un aggiornamento, alla prima apertura, un riquadro con le novità della versione (mai alla
-  prima installazione, mai in marcia, in retromarcia o durante una chiamata). Nuova verifica `verifica.novita`.
+#### 0.1.8 (ALPHA, molto acerba)
+- **Corretto l'arresto all'accensione dell'auto** della 0.1.7: all'avvio, prima che il sistema sbloccasse la memoria
+  dell'utente, l'app leggeva le impostazioni della modalità officina e si chiudeva. Ora officina, Novità e tema stanno
+  nella memoria disponibile fin dall'accensione (quelle già salvate si spostano da sole, una volta). Cartella comune,
+  loghi, aggiornamenti automatici e verifica partono solo dopo lo sblocco, e prima dello sblocco MG4 Radio non si apre
+  al posto dell'originale. La pausa ricordata all'accensione funziona come prima. Nuova verifica
+  `verifica.avvioBloccato`; la riga `radio.avvio` dice se l'avvio è passato prima dello sblocco e cosa è stato rimandato.
 
 Le versioni precedenti sono in [`CHANGELOG.md`](CHANGELOG.md).
 
@@ -288,7 +277,7 @@ knows it can open it.
 ### Installation
 
 ```bash
-adb install -r -f MG4Radio-0.1.7.apk
+adb install -r -f MG4Radio-0.1.8.apk
 ```
 
 The APK is signed with the platform key, like the other MG4 apps. On first opening MG4 Radio turns on its accessibility
@@ -329,24 +318,13 @@ Even just **€2** is a real help to keep developing and testing new versions in
 
 ### Changelog
 
-#### 0.1.7 (ALPHA, very early)
-- **More accurate logos, as in launcher 2.0.2**: a logo is chosen only if the station name is the same as the logo
-  name, if it is its exact start (at least 4 characters, a whole word, a single possible logo) or if the pack has an
-  alias. No more "best guess" matches, which gave wrong logos. A station with only its frequency and no RDS name has
-  no logo. DAB logos saved by the app use the exact station name, and when logos are downloaded again the matches start
-  from scratch. New check `verifica.loghi`.
-- **The radio no longer starts by itself at power-on** (reported on SWI133): MG4 Radio never presses play by itself.
-  If the radio was paused when the car was switched off and it starts by itself at power-on, MG4 Radio pauses it again
-  once, only in the first 2 minutes and only if you have not touched anything. New lines `radio.avvio` and
-  `verifica.avvio`.
-- **Uninstall through the MG4 Store route** (reported on SWI133, where it did not start): no more system screen. It first puts everything back
-  (original radio, launcher key, accessibility); if it fails it restores the app and tells you to uninstall it from
-  MG4 Store. The result always goes to the log.
-- **Service mode**: in Settings → System, for 1, 3 or 7 days, with "End". In service mode the original radio opens and
-  automatic updates and notices stop; when it expires everything comes back by itself, even after a restart. MG4 Radio
-  also follows the shared service mode of MG4 Store. New check `verifica.officina`.
-- **What's new window**: after an update, on first opening, a box with the version's news (never on first install,
-  never while driving, reversing or during a call). New check `verifica.novita`.
+#### 0.1.8 (ALPHA, very early)
+- **Fixed the crash at power-on** in 0.1.7: at start-up, before the system unlocked the user's storage, the app read
+  the service mode settings and crashed. Service mode, What's new and theme now live in the storage that is available
+  from power-on (values already saved move by themselves, once). Shared folder, logos, automatic updates and the check
+  start only after unlocking, and before unlocking MG4 Radio does not open instead of the original. The pause
+  remembered at power-on works as before. New check `verifica.avvioBloccato`; the `radio.avvio` line says whether
+  start-up happened before unlocking and what was postponed.
 
 Earlier versions are in [`CHANGELOG.md`](CHANGELOG.md).
 

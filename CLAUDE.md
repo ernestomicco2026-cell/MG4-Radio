@@ -60,6 +60,15 @@
   versione, auto ferma in P, niente chiamata, niente officina. Voci in `Novita.VOCI` (2-5, testi `nv_*`). Riga
   `verifica.novita`.
 
+## Correzione della 0.1.8 (avvio prima dello sblocco)
+- L'app è directBootAware (riceve LOCKED_BOOT_COMPLETED, il Guardiano può partire prima dello sblocco): MAI memoria
+  cifrata prima dello sblocco. Preferenze sempre con `Memoria.prefs(c, nome)` o `createDeviceProtectedStorageContext`
+  (officina, novita, mg4radio_tema spostate una volta da `Memoria`, con `Sblocco.daSpostare`: vince la memoria protetta).
+  File dell'app, cache e cartella comune solo dopo `Memoria.cifrata(c, cosa)`, che prima dello sblocco rifiuta e annota.
+- Prima dello sblocco: niente cartella comune, loghi, aggiornamenti automatici, verifica automatica né sostituzione;
+  il Guardiano li fa partire allo sblocco (`ACTION_USER_UNLOCKED` o controllo di ogni minuto). Righe `radio.avvio`
+  (prima dello sblocco sì/no, rimandati) e `verifica.avvioBloccato`.
+
 ## Cartella comune `/sdcard/MG4/` (condivisa con i launcher)
 - `loghi/<CC>/`, `loghi/indice.json`, `loghi/_stazioni/` (loghi DAB trasmessi), `radio/preferiti.json`,
   `radio/dab-elenco.json`. Formati UGUALI a quelli del launcher (`SharedMg4` del launcher SWI68 1.3.3 / SWI69 0.6.3):

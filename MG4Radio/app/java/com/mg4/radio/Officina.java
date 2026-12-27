@@ -32,7 +32,7 @@ final class Officina {
     }
 
     private static SharedPreferences sp(Context c) {
-        return c.getApplicationContext().getSharedPreferences("officina", Context.MODE_PRIVATE);
+        return Memoria.prefs(c, "officina");   // 0.1.8: memoria protetta (leggibile prima dello sblocco)
     }
 
     static long propria(Context c) {

@@ -11,8 +11,8 @@ import java.util.List;
 
 /** 0.1.7: finestra Novità alla prima apertura dopo un aggiornamento (vedi {@link NovitaRegola}). */
 final class Novita {
-    /** Voci della versione attuale (2-5, brevi, senza dettagli tecnici). */
-    static final int[] VOCI = {R.string.nv_1, R.string.nv_2, R.string.nv_3};
+    /** Voci della versione attuale (brevi, senza dettagli tecnici). */
+    static final int[] VOCI = {R.string.nv_1};   // 0.1.8: versione correttiva, una voce sola
     private static final String P_VISTA = "novita_versione";
     private static volatile String line = Controlli.WAIT + " non ancora controllata (si controlla all'apertura della schermata)";
     private static volatile String lastLogged = "";
@@ -25,7 +25,7 @@ final class Novita {
     }
 
     private static SharedPreferences sp(Context c) {
-        return c.getApplicationContext().getSharedPreferences("novita", Context.MODE_PRIVATE);
+        return Memoria.prefs(c, "novita");   // 0.1.8
     }
 
     static boolean firstInstall(Context c) {

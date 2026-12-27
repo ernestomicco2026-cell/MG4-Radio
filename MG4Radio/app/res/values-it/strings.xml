@@ -179,9 +179,7 @@
     <string name="of_replace">Modalità officina fino al %1$s: si apre la radio originale</string>
     <string name="nv_title">Novità della versione %1$s</string>
     <string name="nv_ok" formatted="false">OK</string>
-    <string name="nv_1" formatted="false">Loghi delle stazioni più precisi: niente più loghi sbagliati</string>
-    <string name="nv_2" formatted="false">All\'accensione la radio non parte più da sola se l\'avevi messa in pausa</string>
-    <string name="nv_3" formatted="false">Nuova modalità officina in Impostazioni → Sistema</string>
+    <string name="nv_1" formatted="false">Corretto un arresto dell\'app all\'accensione dell\'auto</string>
     <string name="u_failed">Non riuscito: %1$s</string>
     <string name="u_install_failed">Installazione non riuscita: %1$s</string>
     <string name="u_installing">Installazione della %1$s…</string>

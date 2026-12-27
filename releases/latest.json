@@ -1,7 +1,7 @@
 {
-  "version": "0.1.7",
-  "apk": "releases/MG4Radio-0.1.7.apk",
+  "version": "0.1.8",
+  "apk": "releases/MG4Radio-0.1.8.apk",
   "size": 264378,
-  "sha256": "0663cd4671b7b23126d200e9d2643f9ae7ebaf3c2da26d1b5d514f1ae487948b",
-  "notes": "ALPHA. Loghi più precisi, niente partenza da sola all'accensione, disinstallazione come MG4 Store, modalità officina, finestra Novità."
+  "sha256": "6c8b713b335c5cbc61af46db9102deb46e03e1f09f76ac819732255d47c29002",
+  "notes": "ALPHA. Versione correttiva: corretto l'arresto dell'app all'accensione dell'auto (memoria non ancora sbloccata)."
 }
