@@ -8,7 +8,7 @@ import java.util.Locale;
 
 /**
  * 0.1.9: regole della Radio Fix installata da MG4 Radio, senza Android (provate sul banco).
- * Elenco: releases/radiofix.json del repository MG4-Radio-Fix-SAIC1.0, una voce per versione del servizio radio.
+ * Elenco: radiofix/radiofix.json del repository MG4-Radio (copia della Radio Fix), una voce per versione del servizio radio.
  * Una patch si propone SOLO se modello, pacchetto, versionName E sha256 dell'APK originale in /system combaciano.
  */
 final class RadioFixRegole {

@@ -178,6 +178,7 @@
     <string name="of_replace">Modo oficina até %1$s: abre-se o rádio original</string>
     <string name="nv_title">Novidades da versão %1$s</string>
     <string name="nv_ok" formatted="false">OK</string>
+    <string name="nv_0" formatted="false">Correção: «Corrigir o rádio original» agora encontra a correção para o teu carro</string>
     <string name="nv_1" formatted="false">Corrigir o rádio original: as correções do Radio Fix instalam-se nas definições</string>
     <string name="of_store" formatted="false">Abrir MG4 Store</string>
     <string name="s_theme_launcher" formatted="false">O tema segue o MG4 Launcher</string>

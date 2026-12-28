@@ -38,15 +38,16 @@ import java.util.List;
  * torna indietro disinstallando l'aggiornamento. Si installa SOLO a mano da qui (nessun avviso, nessuna installazione
  * da sola, nessuna notifica), tranne il ritorno automatico all'originale per sicurezza e il ripristino dopo l'officina.
  * <p>
- * Elenco: releases/radiofix.json del repository MG4-Radio-Fix-SAIC1.0. Per tutti i modelli la patch si scarica a parte
+ * Elenco: radiofix/radiofix.json del repository pubblico MG4-Radio (copia di quello privato della Radio Fix, tools/copia-radiofix.py). Per tutti i modelli la patch si scarica a parte
  * (decisione di Ernesto del 27/12: niente patch dentro l'APK di MG4 Radio). Regole pure in {@link RadioFixRegole}.
  * Mai disattivare il servizio radio o l'app radio originale.
  */
 final class RadioFix {
-    private static final String REPO = "ernestomicco2026-cell/MG4-Radio-Fix-SAIC1.0";
+    /** Repository PUBBLICO di MG4 Radio: quello della Radio Fix è privato e dall'auto risponde 404 (0.1.10). */
+    static final String REPO = "ernestomicco2026-cell/MG4-Radio";
     static final String RAW = "https://raw.githubusercontent.com/" + REPO + "/main/";
     private static final String API = "https://api.github.com/repos/" + REPO + "/contents/";
-    static final String LIST = "releases/radiofix.json";
+    static final String LIST = "radiofix/radiofix.json";
     static final String SAIC_SERVICE = "com.saicmotor.service.radio", CAR_APP = "com.saicmotor.radio";
     private static final String ACTION_INSTALL = "com.mg4.radio.RADIOFIX_INSTALL", ACTION_REMOVE = "com.mg4.radio.RADIOFIX_REMOVE";
     /** PackageManager.MATCH_FACTORY_ONLY (API 24, nascosto nell'SDK): la versione in /system, non l'aggiornamento. */

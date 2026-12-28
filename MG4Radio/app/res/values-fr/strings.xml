@@ -178,6 +178,7 @@
     <string name="of_replace">Mode atelier jusqu\'au %1$s : la radio d\'origine s\'ouvre</string>
     <string name="nv_title">Nouveautés de la version %1$s</string>
     <string name="nv_ok" formatted="false">OK</string>
+    <string name="nv_0" formatted="false">Correction : «Corriger la radio d\'origine» trouve maintenant la correction pour ta voiture</string>
     <string name="nv_1" formatted="false">Corriger la radio d\'origine : les corrections de Radio Fix s\'installent depuis les réglages</string>
     <string name="of_store" formatted="false">Ouvrir MG4 Store</string>
     <string name="s_theme_launcher" formatted="false">Le thème suit MG4 Launcher</string>

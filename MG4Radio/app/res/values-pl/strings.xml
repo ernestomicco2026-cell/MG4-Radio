@@ -178,6 +178,7 @@
     <string name="of_replace">Tryb serwisowy do %1$s: otwiera się oryginalne radio</string>
     <string name="nv_title">Nowości w wersji %1$s</string>
     <string name="nv_ok" formatted="false">OK</string>
+    <string name="nv_0" formatted="false">Poprawka: «Popraw oryginalne radio» znajduje teraz poprawkę dla twojego auta</string>
     <string name="nv_1" formatted="false">Popraw oryginalne radio: poprawki Radio Fix instalują się z ustawień</string>
     <string name="of_store" formatted="false">Otwórz MG4 Store</string>
     <string name="s_theme_launcher" formatted="false">Motyw podąża za MG4 Launcher</string>

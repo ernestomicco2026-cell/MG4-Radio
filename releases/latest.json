@@ -1,7 +1,7 @@
 {
-  "version": "0.1.9",
-  "apk": "releases/MG4Radio-0.1.9.apk",
+  "version": "0.1.10",
+  "apk": "releases/MG4Radio-0.1.10.apk",
   "size": 313530,
-  "sha256": "bd057a4618701067088ea315174112b35f457c06c7ab6376c13584db46aa2665",
-  "notes": "BETA. Correggi la radio originale (Radio Fix dalle impostazioni), collegamento con MG4 Launcher, officina unica per tutte le app MG4, tema dal launcher."
+  "sha256": "2914ce730a76d8e31e7cb0492a9ee95b2fe849864e3e567bc9e2cdcc94a94ba3",
+  "notes": "BETA. Correzione: «Correggi la radio originale» ora trova la correzione adatta alla tua auto."
 }

@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-<a href="releases/MG4Radio-0.1.9.apk"><img alt="Scarica / Download 0.1.9 BETA" src="https://img.shields.io/badge/Scarica%20%2F%20Download-0.1.9%20BETA-2ea44f?style=for-the-badge&logo=android&logoColor=white"></a>
+<a href="releases/MG4Radio-0.1.10.apk"><img alt="Scarica / Download 0.1.10 BETA" src="https://img.shields.io/badge/Scarica%20%2F%20Download-0.1.10%20BETA-2ea44f?style=for-the-badge&logo=android&logoColor=white"></a>
 <a href="https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT"><img alt="Sostieni il progetto con PayPal · Support the project with PayPal" src="https://img.shields.io/badge/Sostieni%20%2F%20Support-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white"></a>
 </p>
 
@@ -113,7 +113,7 @@ originale** dell'auto, lo stesso dell'app radio di serie, e non lo modifica mai.
 **Da computer, con [adb](https://developer.android.com/tools/releases/platform-tools)**
 
 ```bash
-adb install -r -f MG4Radio-0.1.9.apk
+adb install -r -f MG4Radio-0.1.10.apk
 ```
 
 Alla prima apertura MG4 Radio attiva da sola il suo servizio di accessibilità: serve solo a sapere quando si apre l'app
@@ -147,18 +147,12 @@ MG4 Radio è e resterà **gratuita**. Se ti è utile puoi lasciare un'offerta **
 
 ### Versioni
 
-#### 0.1.9
+#### 0.1.10
 
-**Novità**
-- **Correggi la radio originale** (Impostazioni → Apertura): le correzioni della Radio Fix si installano da qui,
-  solo a mano e ad auto ferma, e si torna all'originale quando vuoi. La correzione si propone solo se combacia con la
-  versione esatta del servizio radio dell'auto; quelle non ancora provate hanno un avviso giallo. Se dopo
-  l'installazione la radio non risponde, MG4 Radio torna da sola all'originale.
-- **Collegamento con MG4 Launcher**: il launcher può prendere da MG4 Radio stazione, preferite, loghi e comandi.
-- **Una sola modalità officina per tutte le app MG4**, accendibile da qui o da MG4 Store.
-- **Il tema giorno e notte segue MG4 Launcher** quando c'è.
-- Rispetta «Salta questa versione» di MG4 Store.
-- Studio in sola lettura dell'hardware radio, solo nei log.
+**Correzioni**
+- «Correggi la radio originale» diceva «Non disponibile per la tua versione» su tutte le auto: l'elenco delle
+  correzioni stava in un repository privato, che l'auto non riesce a leggere. Ora l'elenco e le correzioni stanno
+  nella cartella `radiofix/` di questo repository, che è pubblico.
 
 Versioni precedenti: [CHANGELOG.md](CHANGELOG.md).
 
@@ -204,7 +198,7 @@ MG4 Radio is an FM and DAB radio with the MG4 launcher look. It has no radio of 
 **From a computer, with [adb](https://developer.android.com/tools/releases/platform-tools)**
 
 ```bash
-adb install -r -f MG4Radio-0.1.9.apk
+adb install -r -f MG4Radio-0.1.10.apk
 ```
 
 On first opening MG4 Radio turns on its accessibility service by itself: it is only used to know when the original radio
@@ -238,18 +232,11 @@ amount: even **€2** is a real help. So is a star on the repository or a bug re
 
 ### Changelog
 
-#### 0.1.9
+#### 0.1.10
 
-**What's new**
-- **Fix the original radio** (Settings → Opening): the Radio Fix corrections install from here, by hand only and with
-  the car parked, and you can go back to the original whenever you want. A fix is offered only if it matches the exact
-  version of the car's radio service; untested ones carry a yellow warning. If the radio stops answering after the
-  installation, MG4 Radio goes back to the original by itself.
-- **Link with MG4 Launcher**: the launcher can take station, favourites, logos and commands from MG4 Radio.
-- **One service mode for all MG4 apps**, turned on from here or from MG4 Store.
-- **The day and night theme follows MG4 Launcher** when it is there.
-- Respects MG4 Store's «Skip this version».
-- Read-only study of the radio hardware, in the logs only.
+**Fixes**
+- «Fix the original radio» said «Not available for your version» on every car: the list of fixes was in a private
+  repository the car cannot read. The list and the fixes are now in the `radiofix/` folder of this public repository.
 
 Earlier versions: [CHANGELOG.md](CHANGELOG.md).
 

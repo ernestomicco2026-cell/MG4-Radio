@@ -178,6 +178,7 @@
     <string name="of_replace">Servis modu %1$s tarihine kadar: orijinal radyo açılır</string>
     <string name="nv_title">%1$s sürümündeki yenilikler</string>
     <string name="nv_ok" formatted="false">Tamam</string>
+    <string name="nv_0" formatted="false">Düzeltme: «Orijinal radyoyu düzelt» artık aracına uygun düzeltmeyi buluyor</string>
     <string name="nv_1" formatted="false">Orijinal radyoyu düzelt: Radio Fix düzeltmeleri ayarlardan kurulur</string>
     <string name="of_store" formatted="false">MG4 Store\'u aç</string>
     <string name="s_theme_launcher" formatted="false">Tema MG4 Launcher\'ı izler</string>

@@ -178,6 +178,7 @@
     <string name="of_replace">Werkstattmodus bis %1$s: das Original-Radio öffnet sich</string>
     <string name="nv_title">Neu in Version %1$s</string>
     <string name="nv_ok" formatted="false">OK</string>
+    <string name="nv_0" formatted="false">Korrektur: «Original-Radio korrigieren» findet jetzt die passende Korrektur für dein Auto</string>
     <string name="nv_1" formatted="false">Original-Radio korrigieren: die Korrekturen von Radio Fix werden in den Einstellungen installiert</string>
     <string name="of_store" formatted="false">MG4 Store öffnen</string>
     <string name="s_theme_launcher" formatted="false">Das Design folgt MG4 Launcher</string>

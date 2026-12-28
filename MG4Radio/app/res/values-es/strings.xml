@@ -178,6 +178,7 @@
     <string name="of_replace">Modo taller hasta el %1$s: se abre la radio original</string>
     <string name="nv_title">Novedades de la versión %1$s</string>
     <string name="nv_ok" formatted="false">OK</string>
+    <string name="nv_0" formatted="false">Corrección: «Corregir la radio original» ahora encuentra la corrección para tu coche</string>
     <string name="nv_1" formatted="false">Corregir la radio original: las correcciones de Radio Fix se instalan desde los ajustes</string>
     <string name="of_store" formatted="false">Abrir MG4 Store</string>
     <string name="s_theme_launcher" formatted="false">El tema sigue a MG4 Launcher</string>

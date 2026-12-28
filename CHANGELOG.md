@@ -4,6 +4,19 @@
 
 ## Italiano
 
+#### 0.1.9
+
+**Novità**
+- **Correggi la radio originale** (Impostazioni → Apertura): le correzioni della Radio Fix si installano da qui,
+  solo a mano e ad auto ferma, e si torna all'originale quando vuoi. La correzione si propone solo se combacia con la
+  versione esatta del servizio radio dell'auto; quelle non ancora provate hanno un avviso giallo. Se dopo
+  l'installazione la radio non risponde, MG4 Radio torna da sola all'originale.
+- **Collegamento con MG4 Launcher**: il launcher può prendere da MG4 Radio stazione, preferite, loghi e comandi.
+- **Una sola modalità officina per tutte le app MG4**, accendibile da qui o da MG4 Store.
+- **Il tema giorno e notte segue MG4 Launcher** quando c'è.
+- Rispetta «Salta questa versione» di MG4 Store.
+- Studio in sola lettura dell'hardware radio, solo nei log.
+
 #### 0.1.8 (ALPHA)
 
 **Correzioni**
@@ -101,6 +114,19 @@
 - Impostazioni come nel launcher, tema giorno e notte, 8 lingue, log, aggiornamenti automatici in Wi-Fi.
 
 ## English
+
+#### 0.1.9
+
+**What's new**
+- **Fix the original radio** (Settings → Opening): the Radio Fix corrections install from here, by hand only and with
+  the car parked, and you can go back to the original whenever you want. A fix is offered only if it matches the exact
+  version of the car's radio service; untested ones carry a yellow warning. If the radio stops answering after the
+  installation, MG4 Radio goes back to the original by itself.
+- **Link with MG4 Launcher**: the launcher can take station, favourites, logos and commands from MG4 Radio.
+- **One service mode for all MG4 apps**, turned on from here or from MG4 Store.
+- **The day and night theme follows MG4 Launcher** when it is there.
+- Respects MG4 Store's «Skip this version».
+- Read-only study of the radio hardware, in the logs only.
 
 #### 0.1.8 (ALPHA)
 

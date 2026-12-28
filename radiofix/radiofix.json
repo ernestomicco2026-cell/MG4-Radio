@@ -1,0 +1,262 @@
+{
+  "formato": 1,
+  "fix": "1.8",
+  "voci": [
+    {
+      "servizio": "1.0.0_EH32_SOP_2502201114",
+      "pacchetto": "com.saicmotor.service.radio",
+      "originale_sha256": "1ec37f720c4e5efd1ded8c0924d5d9b4ddcfe52f1e3cdb584a6344f07813def3",
+      "versionCode_originale": 1,
+      "apk": "radiofix/MG4RadioFix-1.8-1.0.0_EH32_SOP_2502201114.apk",
+      "size": 2760163,
+      "sha256": "9e4ddc967d0e609a3d5003339f6f1f57f5320d625b7de7b941d7c84f5ff8f81a",
+      "fix": "1.8",
+      "versionCode": 1,
+      "stato": "non provata",
+      "modello": "SWI68",
+      "auto": "SWI68 R67, R69, R73",
+      "correzioni_saltate": [],
+      "note": {
+        "it": "Versione di riferimento: la 1.8 e' in prova sull'auto dello sviluppatore.",
+        "en": "Reference version: 1.8 is being tested on the developer's car."
+      }
+    },
+    {
+      "servizio": "1.0.0_EH32_SOP_2407251340",
+      "pacchetto": "com.saicmotor.service.radio",
+      "originale_sha256": "4af5a4e42ed0440d917618864e481dad6da9ecaca1f7444ef022e61383f48ebd",
+      "versionCode_originale": 1,
+      "apk": "radiofix/MG4RadioFix-1.8-1.0.0_EH32_SOP_2407251340.apk",
+      "size": 2760053,
+      "sha256": "28fea7ec0e6bdfcb8168d99dc5bfda3512d6ead8c2748460684b2994d6014a34",
+      "fix": "1.8",
+      "versionCode": 1,
+      "stato": "non provata",
+      "modello": "SWI68",
+      "auto": "SWI68 R63",
+      "correzioni_saltate": [],
+      "note": {
+        "it": "Stesso codice della R69 (cambiano solo i numeri di riga).",
+        "en": "Same code as R69 (only line numbers differ)."
+      }
+    },
+    {
+      "servizio": "1.0.0_EH32_SOP_TUR_20241128_2501131436",
+      "pacchetto": "com.saicmotor.service.radio",
+      "originale_sha256": "ecf30f87f599318e8353d67d20d0b5cf9c3c0b52236983ad71814f323085d1f7",
+      "versionCode_originale": 1,
+      "apk": "radiofix/MG4RadioFix-1.8-1.0.0_EH32_SOP_TUR_20241128_2501131436.apk",
+      "size": 2765757,
+      "sha256": "b2d5274d778dbe0b5c0cf9365cb71bdcbe7132eab59d4487d335fa445ac04eac",
+      "fix": "1.8",
+      "versionCode": 1,
+      "stato": "non provata",
+      "modello": "SWI68",
+      "auto": "DBI68 / Turchia",
+      "correzioni_saltate": [],
+      "note": {
+        "it": "Firmware turco: stesso codice della R69.",
+        "en": "Turkish firmware: same code as R69."
+      }
+    },
+    {
+      "servizio": "RadioService.4C051",
+      "pacchetto": "com.saicmotor.service.radio",
+      "originale_sha256": "f4534bbd3517d744f4707f6c580d43b062c7593df46c783cdb4a24b708db6360",
+      "versionCode_originale": 1,
+      "apk": "radiofix/MG4RadioFix-1.8-RadioService.4C051.apk",
+      "size": 2759351,
+      "sha256": "cfcae98d59682abe89b3d5d74b6e31746eb87279b9b146156b04f54b23c64c4d",
+      "fix": "1.8",
+      "versionCode": 1,
+      "stato": "non provata",
+      "modello": "SWI68",
+      "auto": "SWI68 R59",
+      "correzioni_saltate": [],
+      "note": {
+        "it": "Servizio vecchio e piu' fragile: provare con il Remover a portata di mano.",
+        "en": "Older, more fragile service: test with the Remover at hand."
+      }
+    },
+    {
+      "servizio": "RadioService.44231",
+      "pacchetto": "com.saicmotor.service.radio",
+      "originale_sha256": "c517e446a66e927722770eca5cdf2cc398edec78be4c7430c4a31a7a7c1c0628",
+      "versionCode_originale": 1,
+      "apk": "radiofix/MG4RadioFix-1.8-RadioService.44231.apk",
+      "size": 2759366,
+      "sha256": "35b2c28aa387703f3477d4b7ea3d39a0897d5e958346a865c1c5408c535111ba",
+      "fix": "1.8",
+      "versionCode": 1,
+      "stato": "non provata",
+      "modello": "SWI68",
+      "auto": "SWI68 R46",
+      "correzioni_saltate": [],
+      "note": {
+        "it": "Servizio vecchio e piu' fragile: provare con il Remover a portata di mano.",
+        "en": "Older, more fragile service: test with the Remover at hand."
+      }
+    },
+    {
+      "servizio": "RadioService.3A111",
+      "pacchetto": "com.saicmotor.service.radio",
+      "originale_sha256": "93bc46d00ae7d23b9d08b8345b6ae92a02eccfbf45263a3962d37161459806bf",
+      "versionCode_originale": 1,
+      "apk": "radiofix/MG4RadioFix-1.8-RadioService.3A111.apk",
+      "size": 2757951,
+      "sha256": "c4e6d9c3aa1e5fd0ce560115a342fdef5e98553ee1dabb5aba82527ab4c854ad",
+      "fix": "1.8",
+      "versionCode": 1,
+      "stato": "non provata",
+      "modello": "SWI68",
+      "auto": "SWI68 R40",
+      "correzioni_saltate": [],
+      "note": {
+        "it": "Servizio vecchio e piu' fragile: provare con il Remover a portata di mano.",
+        "en": "Older, more fragile service: test with the Remover at hand."
+      }
+    },
+    {
+      "servizio": "RadioService.35301",
+      "pacchetto": "com.saicmotor.service.radio",
+      "originale_sha256": "526619970539b7206d6a95ec246e2fe5203a7b79d8907d79f95b086797ded9b8",
+      "versionCode_originale": 1,
+      "apk": "radiofix/MG4RadioFix-1.8-RadioService.35301.apk",
+      "size": 2756764,
+      "sha256": "816ae7a41b57bd08b909763f9f302268172c39648084a9425a1154b7f6a2bbca",
+      "fix": "1.8",
+      "versionCode": 1,
+      "stato": "non provata",
+      "modello": "SWI68",
+      "auto": "SWI68 (release non nota)",
+      "correzioni_saltate": [],
+      "note": {
+        "it": "Manca il punto di avvio del firmware: la patch parte alla fine dell'avvio del servizio.",
+        "en": "The firmware start hook is missing: the patch starts at the end of the service start."
+      }
+    },
+    {
+      "servizio": "RadioService.48071",
+      "pacchetto": "com.saicmotor.service.radio",
+      "originale_sha256": "edde119d206246673a08969af9a79e6ff3cc864689839da19b93877d70f7f3e2",
+      "versionCode_originale": 1,
+      "apk": "radiofix/MG4RadioFix-1.8-RadioService.48071.apk",
+      "size": 2759326,
+      "sha256": "05d2810a08463778c3a9b77f21967bab4a76f8762f3e0344842de7507f132f67",
+      "fix": "1.8",
+      "versionCode": 1,
+      "stato": "non provata",
+      "modello": "SWI68",
+      "auto": "SWI68 Israele, Australia, Malesia",
+      "correzioni_saltate": [],
+      "note": {
+        "it": "Stesso APK originale nei tre mercati.",
+        "en": "Same original APK in the three markets."
+      }
+    },
+    {
+      "servizio": "1.0.2_EH32_MCE24_SOP_20240227_2502201121",
+      "pacchetto": "com.saicmotor.service.radio",
+      "originale_sha256": "ddbfb78335f1f556ecd11288d484f7eb3e1cb4e897628d3440b85e4f0872b0d3",
+      "versionCode_originale": 1,
+      "apk": "radiofix/MG4RadioFix-1.8-1.0.2_EH32_MCE24_SOP_20240227_2502201121.apk",
+      "size": 2569985,
+      "sha256": "f4bb682a509cea0e2d5f0123e43960b82360348ed47c543c2f1eebef5a407202",
+      "fix": "1.8",
+      "versionCode": 1,
+      "stato": "non provata",
+      "modello": "SWI133",
+      "auto": "SWI133 R36 (MG4 Luxury MY24)",
+      "correzioni_saltate": [
+        "AF (cambio di frequenza della stessa stazione)",
+        "nomi RDS nella lista",
+        "lista FM solo con stazioni RDS",
+        "ricerca FM e DAB vera",
+        "sblocco dell'app Radio dopo la ricerca",
+        "impostazioni RDS",
+        "promemoria DAB senza ora",
+        "loghi e immagini DAB",
+        "ripresa all'avvio",
+        "memoria limitata"
+      ],
+      "note": {
+        "it": "Servizio offuscato: versione ridotta (lista FM che non si riduce a una stazione, liste DAB unite).",
+        "en": "Obfuscated service: reduced version (FM list no longer shrinks to one station, DAB lists merged)."
+      }
+    },
+    {
+      "servizio": "1.0.1_2401301922",
+      "pacchetto": "com.saicmotor.service.radio",
+      "originale_sha256": "fb50d6eea6ff71b12745c769382bc0ca1d6915a29018b2d0648d075d367d256d",
+      "versionCode_originale": 1,
+      "apk": "radiofix/MG4RadioFix-1.8-1.0.1_2401301922.apk",
+      "size": 2544541,
+      "sha256": "3cac24c59096c5a104adc2dd4d1c34c1d4c9974546d085118c372adb632e1762",
+      "fix": "1.8",
+      "versionCode": 1,
+      "stato": "non provata",
+      "modello": "SWI133",
+      "auto": "MY24 su base SWI68",
+      "correzioni_saltate": [
+        "AF (cambio di frequenza della stessa stazione)",
+        "nomi RDS nella lista",
+        "lista FM solo con stazioni RDS",
+        "ricerca FM e DAB vera",
+        "sblocco dell'app Radio dopo la ricerca",
+        "impostazioni RDS",
+        "promemoria DAB senza ora",
+        "loghi e immagini DAB",
+        "ripresa all'avvio",
+        "memoria limitata"
+      ],
+      "note": {
+        "it": "Servizio offuscato: versione ridotta (lista FM, liste DAB).",
+        "en": "Obfuscated service: reduced version (FM list, DAB lists)."
+      }
+    },
+    {
+      "servizio": "A9_Radio_V1.0.0.115",
+      "pacchetto": "com.saicmotor.radio",
+      "originale_sha256": "860c9873cc886d935741a8857c483f2f1cc924e975351ead67da429b1039025b",
+      "versionCode_originale": 2,
+      "apk": "radiofix/MG4RadioFix-1.8-A9_Radio_V1.0.0.115.apk",
+      "size": 8513130,
+      "sha256": "e85809abf1c37e05151ff61d20b37b72bfcaf181a03a783ac872ecfa486ee873",
+      "fix": "1.8",
+      "versionCode": 2,
+      "stato": "non provata",
+      "modello": "SWI69, SWI132",
+      "auto": "SWI69 R45 (Color Radio)",
+      "correzioni_saltate": [
+        "tutte le altre correzioni della Radio Fix: su questa app il difetto non c'e' o non e' ancora stato verificato"
+      ],
+      "note": {
+        "it": "App radio unica: corretta solo la lista FM che si riduce a una stazione. Va inclusa in MG4 Radio.",
+        "en": "Single radio app: only the FM list shrinking to one station is fixed. To be included in MG4 Radio."
+      },
+      "incluso_in_mg4_radio": true
+    },
+    {
+      "servizio": "A9_Radio_Merge_V1.0.0.151",
+      "pacchetto": "com.saicmotor.radio",
+      "originale_sha256": "c1045952d911e1e885542fc191b7fc51b53898aec793e7323dee964b21de73f9",
+      "versionCode_originale": 2,
+      "apk": "radiofix/MG4RadioFix-1.8-A9_Radio_Merge_V1.0.0.151.apk",
+      "size": 9929914,
+      "sha256": "233749df98cf13618777e342908e705cda0f5cb50612dbefea5b614ca9469084",
+      "fix": "1.8",
+      "versionCode": 2,
+      "stato": "non provata",
+      "modello": "SWI69, SWI132",
+      "auto": "SWI132 R43 (Color Radio)",
+      "correzioni_saltate": [
+        "tutte le altre correzioni della Radio Fix: su questa app il difetto non c'e' o non e' ancora stato verificato"
+      ],
+      "note": {
+        "it": "App radio unica: corretta solo la lista FM che si riduce a una stazione. Va inclusa in MG4 Radio.",
+        "en": "Single radio app: only the FM list shrinking to one station is fixed. To be included in MG4 Radio."
+      },
+      "incluso_in_mg4_radio": true
+    }
+  ]
+}

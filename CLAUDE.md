@@ -79,7 +79,9 @@
 - «Salta questa versione» dello Store: `Settings.Global mg4_salta_com.mg4.radio` = versione saltata → niente
   installazione automatica né proposta (una versione obbligatoria vince). `EsitoAggiornamento.saltata`.
 - Radio Fix (`RadioFix` + `RadioFixRegole` puro), in Impostazioni → Apertura «Correggi la radio originale». Elenco
-  `releases/radiofix.json` del repo MG4-Radio-Fix-SAIC1.0; per TUTTI i modelli la patch si scarica (decisione di
+  `radiofix/radiofix.json` di QUESTO repository (dalla 0.1.10: il repo della Radio Fix è privato e dall'auto risponde
+  404). Si riempie con `python3 tools/copia-radiofix.py <repo MG4-Radio-Fix-SAIC1.0>` (controlla dimensione e sha256,
+  percorsi `radiofix/<nome>`); MAI APK della Radio Fix in `releases/` (lo Store li prenderebbe per versioni). Per TUTTI i modelli la patch si scarica (decisione di
   Ernesto del 27/12: niente patch dentro l'APK). Si propone solo se modello, pacchetto, versionName E sha256 dell'APK
   originale in /system (MATCH_FACTORY_ONLY) combaciano. Solo a mano, auto ferma in P, conferma; «non provata» = avviso
   giallo (F5B335). Download Wi-Fi subito, dati con ok e peso; controllo dimensione, sha256, pacchetto e firma;
